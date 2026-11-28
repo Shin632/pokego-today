@@ -134,6 +134,7 @@ function leagueName(lg, label){
   if (lg.kind === "mega") return `${base}（メガエディション）`;
   // 特別ルールのカップ：英語の名前をなるべく日本語に
   let s = String(label || lg.title).replace(/:\s*(Great|Ultra|Master|Little) League Edition/i, (m, w) => `（${LEAGUE_JA[{Little: 500, Great: 1500, Ultra: 2500, Master: 10000}[w]]}版）`);
+  s = eventWordsJa(s);   // 「Mountain Cup」など、ほかのページと同じ訳
   s = s.replace(/\bMega\b/g, "メガ").replace(/\bCatch\b/g, "キャッチ").replace(/\bCup\b/g, "カップ").replace(/\bGO\b/g, "GO").trim();
   s = s.replace(/([ァ-ヶー])\s+(?=[ァ-ヶ])/g, "$1");   // 「メガ キャッチ カップ」→「メガキャッチカップ」
   return /リーグ/.test(s) ? s : `${s}（${base}）`;
@@ -211,7 +212,7 @@ function render(){
   const cur = live.flatMap(items).sort((a, b) => ORDER(a) - ORDER(b));
   html += cur.length ? cur.map(x => leagueCard(x.lg, x.label, x.ev, now)).join("") : `<div class="empty">今開催中のリーグの情報がありません</div>`;
   const unknown = live.flatMap(e => e.leagues.filter(l => !l.key || !DATA.leagues[l.key]).map(l => l.label));
-  if (unknown.length) html += `<div class="meta" style="margin-top:8px">ランキングが見つからなかったリーグ：${unknown.map(esc).join("、")}</div>`;
+  if (unknown.length) html += `<div class="meta" style="margin-top:8px">ランキングが見つからなかったリーグ：${unknown.map(l => esc(translateName({name: l, type: "go-battle-league"}))).join("、")}</div>`;
   if (next.length){
     html += `<details class="box"><summary>🔜 次に始まるリーグ（${next.length}件）</summary>`;
     for (const e of next){

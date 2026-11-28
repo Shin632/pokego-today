@@ -137,6 +137,8 @@ const LEAGUES = [
 ];
 
 const NAME_RULES = [
+  [/^Unannounced Raid Hour$/i, ()=>"レイドアワー（ポケモンは未発表）"],
+  [/^(?!.* in \d-star)(.+?) (\d)-star Raid Battles$/, (a, n)=>`${eventWordsJa(a)}：★${n}レイド`],
   [/^(.+?) Raid Hour$/, (a)=>`${jaMons(a)} レイドアワー`],
   [/^(.+?) Spotlight Hour$/, (a)=>`${jaMons(a)} スポットライトアワー`],
   [/^(.+?) in (\d)-star Raid Battles$/, (a,n)=>`★${n}レイド：${jaMons(a)}`],
@@ -174,12 +176,14 @@ const NAME_RULES = [
 const EVENT_WORDS = [
   [/\bGO Wild Area\b/g, "GOワイルドエリア"], [/\bPower Up!/g, "パワーアップ！"],
   [/\bDynamax Trails\b/g, "ダイマックス・トレイル"], [/\bTwilight Trails\b/g, "トワイライト・トレイル"], [/\bTwilight Wishes\b/g, "トワイライト・ウィッシュ"],
-  [/:\s*Mega Edition\b/g, "（メガエディション）"], [/\bMega Catch Cup\b/g, "メガキャッチカップ"], [/\s*\bEdition\b/g, "エディション"], [/\bCup\b/g, "カップ"],
+  [/:\s*Mega Edition\b/g, "（メガエディション）"], [/\bMega Catch Cup\b/g, "メガキャッチカップ"], [/\bMountain Cup\b/g, "マウンテンカップ"], [/\s*\bEdition\b/g, "エディション"], [/\bCup\b/g, "カップ"],
   [/\bPok[eé]mon GO and (\w+)/g, "ポケモンGO × $1"], [/\bPok[eé]mon GO(?! Tour)\b/g, "ポケモンGO"], [/\bPok[eé]mon(?! GO)/g, "ポケモン"],
   [/\b(?:Latin America|LAIC) International Championships\b/g, "ラテンアメリカ・インターナショナル・チャンピオンシップス"],
   [/\b(?:North America|NAIC) International Championships\b/g, "北アメリカ・インターナショナル・チャンピオンシップス"],
   [/\b(?:Europe|EUIC) International Championships\b/g, "ヨーロッパ・インターナショナル・チャンピオンシップス"],
   [/\bWorld Championships\b/g, "ワールドチャンピオンシップス"],
+  // 公式の日本語名を確かめられていないもの（カタカナに置き換えただけ）
+  [/(?:Pok[eé]mon|ポケモン) Champions Celebration( Event)?\b/g, "ポケモンチャンピオンズ記念イベント"], [/\bTropical Paradise\b/g, "トロピカル・パラダイス"],
   [/\bAlola\b/g, "アローラ"], [/\bTwilight\b/g, "トワイライト"], [/\bTrails\b/g, "トレイル"], [/\bWishes\b/g, "ウィッシュ"], [/\bDynamax\b/g, "ダイマックス"],
 ];
 function eventWordsJa(s){ for (const [re, ja] of EVENT_WORDS) s = s.replace(re, ja); return s.replace(/([^\x00-\x7F]): /g, "$1："); }
