@@ -164,12 +164,31 @@ const CATS = {
 // ScrapedDuck の type → 見出し
 const SD_TYPES = {event:"Event Tasks",catch:"Catching Tasks",throw:"Throwing Tasks",battle:"Battling Tasks",explore:"Exploring Tasks",
   training:"Training Tasks",rocket:"Team GO Rocket Tasks",buddy:"Buddy & Friendship Tasks",ar:"AR Scanning Tasks",sponsored:"Sponsored Tasks"};
+// イベントのタスクの見出しの末尾の日付（「Twilight Wishes - November 26–30」など。期間の途中でタスクが入れ替わるとき LeekDuck が付ける）
+const MONTHS_EN = {january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12};
+const MON_RE_SRC = "(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\.?";
+const CAT_DATE_RE = new RegExp(`^(.+?)\\s+[-–—:]\\s+${MON_RE_SRC}\\s+(\\d{1,2})(?:\\s*[-–—]\\s*(?:${MON_RE_SRC}\\s+)?(\\d{1,2}))?$`, "i");
+const monNum = (w) => { const k = String(w || "").toLowerCase().replace(/\.$/, ""); if (k.length < 3) return 0; return MONTHS_EN[k] || Object.entries(MONTHS_EN).find(([n]) => n.startsWith(k.slice(0, 3)))?.[1] || 0; };
+/** 見出し（「〇〇 Tasks」の〇〇）を、イベント名と日付の範囲に分ける。日付が無ければ range は null
+ *  年は書かれていないので、今日に近いほう（半年以上前の月なら来年）とみなす。範囲はその日の0時〜最後の日の終わり（各地の時刻） */
+function splitCatDate(raw, now = new Date()){
+  const m = String(raw || "").match(CAT_DATE_RE);
+  if (!m) return {base: raw, range: null};
+  const m1 = monNum(m[2]), d1 = +m[3], m2 = m[5] ? monNum(m[4]) || m1 : m1, d2 = m[5] ? +m[5] : d1;
+  if (!m1 || !m2) return {base: raw, range: null};
+  let y = now.getFullYear();
+  if (m1 - (now.getMonth() + 1) > 6) y--; else if ((now.getMonth() + 1) - m1 > 6) y++;
+  const start = new Date(y, m1 - 1, d1), end = new Date(m2 < m1 ? y + 1 : y, m2 - 1, d2 + 1);
+  return {base: m[1].trim(), range: [start.getTime(), end.getTime() - 1], label: `${m1}/${d1}${m[5] ? `〜${m2 !== m1 ? m2 + "/" : ""}${d2}` : ""}`};
+}
 function catInfo(name){
   if (CATS[name]) return {ja: CATS[name][0], icon: CATS[name][1], event: name === "Event Tasks"};
   const m = String(name).match(/^(.+?) Tasks$/);
   // イベント名はイベントページと同じ訳し方（translateName）にそろえる
   const raw = m ? m[1] : (name || "");
-  return {ja: raw ? translateName({name: raw, type: "event"}) : "その他", icon: "🎉", event: true};
+  const sd = splitCatDate(raw);
+  const ja = sd.base ? translateName({name: sd.base, type: "event"}) : "その他";
+  return {ja: sd.range ? `${ja}（${sd.label}）` : ja, icon: "🎉", event: true, base: sd.base, range: sd.range};
 }
 
 // ===== 報酬名の翻訳 =====
@@ -205,6 +224,7 @@ const EFFORT_RULES = [
   [/^Take (?:a|\d+) snapshots?/i, () => [1, "写真を撮るだけ"]],
   [/^Spin (\d+|an?) PokéStops?(?: or Gyms?)?$/i, (n) => [num(n) <= 3 ? 1 : num(n) <= 5 ? 1.5 : 2.5, "ポケストップを回すだけ"]],
   [/^Spin (\d+|an?) PokéStops? you haven't visited before$/i, () => [2.5, "近くにまだ回していないポケストップがあるかしだい。場所によっては遠出が必要"]],
+  [/^Use (\d+|an?) Incenses?$/i, (n) => [num(n) <= 1 ? 2 : 3, "おこうが必要。持っていなければ買うことになる"]],
   [/^Use (\d+|an?) Lure Modules?/i, (n) => [num(n) <= 1 ? 2.5 : 3.5, "ルアーモジュールが必要。持っていなければ買うことになる"]],
   [/^Evolve (\d+|an?) Pokémon$/i, (n) => [num(n) <= 1 ? 1.5 : 2.5, "進化させるだけ（アメを使う）"]],
   [/^Power up Pokémon (\d+) times$/i, (n) => [num(n) <= 3 ? 1.5 : num(n) <= 5 ? 2 : num(n) <= 8 ? 2.5 : 3, "強化するだけ（ほしのすなを使う）"]],
@@ -339,7 +359,11 @@ const evKey = (n) => String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").t
 function catEnded(c, now = Date.now()){
   const m = c.name.match(/^(.+?) Tasks$/);
   if (!m || !c.info.event) return false;
-  const sp = EVENT_SPANS && EVENT_SPANS[evKey(m[1])];
+  // 日付つきの見出し（「〇〇 - November 26–30」）は、その日付の範囲の外なら隠す
+  if (c.info.range && (c.info.range[1] < now || c.info.range[0] > now)) return true;
+  // 日付の無い見出しは、同じイベントの日付つきの見出しがもう始まっていたら、入れ替わる前のタスクとみなして隠す
+  if (!c.info.range && (CATS_DATA || []).some(o => o !== c && o.info.range && evKey(o.info.base) === evKey(c.info.base || m[1]) && o.info.range[0] <= now)) return true;
+  const sp = EVENT_SPANS && EVENT_SPANS[evKey(c.info.base || m[1])];
   let start = sp ? sp[0] : NaN, end = sp ? sp[1] : NaN;
   if (c.start){ const t = new Date(c.start).getTime(); if (!isNaN(t)) start = isNaN(start) ? t : Math.min(start, t); }
   if (c.end){ const t = new Date(c.end).getTime(); if (!isNaN(t)) end = isNaN(end) ? t : Math.max(end, t); }

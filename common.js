@@ -243,6 +243,7 @@ const TASK_RULES = [
   [/^Spin (\d+|an?) PokéStops?$/i, (n) => `ポケストップを${N(n)}回まわす`],
   [/^Spin (\d+|an?) PokéStops? you haven't visited before$/i, (n) => `まだ回したことのないポケストップを${N(n)}回まわす`],
   [/^Use (\d+|an?) Lure Modules? at (?:a )?PokéStops?$/i, (n) => `ポケストップでルアーモジュールを${N(n)}個使う`],
+  [/^Use (\d+|an?) Incenses?$/i, (n) => `おこうを${N(n)}個使う`],
   [/^Take a snapshot of a wild Pokémon$/i, () => "野生のポケモンのGOスナップショットを撮る"],
   [/^Take (\d+|an?) snapshots? of (.+)$/i, (n, w) => `${jaMons(w)}のGOスナップショットを${N(n)}回撮る`],
   [/^Evolve (\d+|an?) Pokémon$/i, (n) => `ポケモンを${N(n)}匹進化させる`],

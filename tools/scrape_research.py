@@ -151,7 +151,9 @@ def mark_events(cats, events=None):
     out = []
     for c in cats:
         m = re.match(r"^(.+?) Tasks$", c.get("name") or "")
-        evs = by_name.get(norm_event(m.group(1))) if m else None
+        # 「Twilight Wishes - November 26–30」のような日付つきの見出しは、日付を除いたイベント名で探す
+        base = re.sub(r"\s+[-–—:]\s+[A-Z][a-z]+\.?\s+\d{1,2}(?:\s*[-–—]\s*(?:[A-Z][a-z]+\.?\s+)?\d{1,2})?$", "", m.group(1)) if m else ""
+        evs = by_name.get(norm_event(base)) if m else None
         if evs:
             ends = [(parse_time(e.get("end") or ""), e.get("end")) for e in evs]
             ends = [x for x in ends if x[0]]

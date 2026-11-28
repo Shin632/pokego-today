@@ -319,6 +319,16 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     check('research: ハイパーボールはグレー', r.rw.some(x => /ハイパーボール/.test(x.t) && x.low), JSON.stringify(r.rw));
     check('research: パッチールはグレー', r.rw.some(x => /パッチール/.test(x.t) && x.low), JSON.stringify(r.rw));
     check('research: 金のズリのみはグレーにしない', r.rw.some(x => /金のズリのみ/.test(x.t) && !x.low), JSON.stringify(r.rw));
+    // 11/28：日付つきのイベントの見出し（「Twilight Wishes - November 26–30」）
+    const sd = await p.evaluate(() => {
+      const now = new Date(2026, 10, 28);
+      const f = (x) => { const r = splitCatDate(x, now); return r.range ? `${r.base}|${r.label}|${new Date(r.range[0]).toDateString()}|${new Date(r.range[1]).toDateString()}` : `${r.base}|none`; };
+      return [f('Twilight Wishes - November 26–30'), f('Holiday Part 2 - December 30–January 3'), f('Spring Event - Mar. 5'), f('Twilight Wishes'), f('Max Battle Weekend - 3')];
+    });
+    check('research: 日付つきの見出しを読む（同じ月）', sd[0] === 'Twilight Wishes|11/26〜30|Thu Nov 26 2026|Mon Nov 30 2026', sd[0]);
+    check('research: 日付つきの見出しを読む（年をまたぐ）', sd[1] === 'Holiday Part 2|12/30〜1/3|Wed Dec 30 2026|Sun Jan 03 2027', sd[1]);
+    check('research: 日付つきの見出しを読む（1日だけ・略した月）', /^Spring Event\|3\/5\|Fri Mar 05 2027/.test(sd[2]), sd[2]);
+    check('research: 日付の無い見出しはそのまま', sd[3] === 'Twilight Wishes|none' && sd[4] === 'Max Battle Weekend - 3|none', sd.slice(3).join(' / '));
     await close(p, 'research');
   }
 
