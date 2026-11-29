@@ -758,21 +758,54 @@ def usefulness_index(lists, max_rank=20):
     return out
 
 
-def build_raids(pokemon, pve, move_ja, move_en, lists, mega):
+# ===== レイドの日程（ScrapedDuck のイベント一覧の「〇〇 in 5-star Raid Battles」など） =====
+RAID_EVENT_RE = re.compile(r"^(.+?) in (?:(\d)-star Raid Battles|(Mega|Shadow|Elite|Primal) Raids)$", re.I)
+
+
+def parse_raid_event(name):
+    """イベント名 → (tier, [ボス名])。ボス名は ScrapedDuck のレイド一覧と同じ形（"Mega Slowbro" "Deoxys (Defense)" など）。
+    読めないもの（「Pokémon Champions Celebration 5-star Raid Battles」のようにボスが書かれていないもの）は (tier, [])"""
+    m = RAID_EVENT_RE.match((name or "").strip())
+    if not m:
+        m2 = re.search(r"(\d)-star Raid Battles$", name or "", re.I)
+        return (f"{m2.group(1)}-Star Raids", []) if m2 else (None, [])
+    subj, star, kind = m.group(1), m.group(2), m.group(3)
+    tier = f"{star}-Star Raids" if star else ("5-Star Shadow Raids" if kind.lower() == "shadow" else f"{kind.title()} Raids")
+    pre = ""
+    pm = re.match(r"^(Shadow|Mega|Primal) (.+)$", subj)
+    if pm:
+        pre, subj = pm.group(1) + " ", pm.group(2)
+    forms = [""]
+    fm = re.match(r"^(.+?) \(([^()]+)\)$", subj)
+    if fm:
+        subj = fm.group(1)
+        inner = re.sub(r"\s*Formes?$", "", fm.group(2).strip())
+        forms = [f.strip() for f in re.split(r",\s*(?:and\s+)?|\s+and\s+", inner) if f.strip()]
+    names = [n.strip() for n in re.split(r",\s*(?:and\s+)?|\s+and\s+", subj) if n.strip()]
+    out = []
+    for n in names:
+        for f in forms:
+            out.append(pre + n + (f" ({f})" if f and f.lower() != "normal" else ""))
+    return tier, out
+
+
+def build_raids(pokemon, pve, move_ja, move_en, lists, mega, events=None):
     raw = json.loads(get(RAIDS_URL))
     by_name = {}
     for p in pokemon:
         by_name.setdefault(p["speciesName"], p)
     useful = usefulness_index(lists)
     bosses = []
-    for r in raw:
+
+    def make_boss(r, quiet=False):
         tier = r.get("tier") or ""
         if not HIGH_TIER.search(tier):
-            continue
+            return None
         p = next((by_name[c] for c in raid_name_candidates(r["name"]) if c in by_name), None)
         if not p:
-            print(f"::warning::レイドボスが見つかりません: {r['name']}")
-            continue
+            if not quiet:
+                print(f"::warning::レイドボスが見つかりません: {r['name']}")
+            return None
         tags = set(p.get("tags", []))
         shadow = r["name"].startswith("Shadow ")
         is_mega_raid = bool(re.search(r"Mega|Primal", tier, re.I)) or "mega" in tags
@@ -835,18 +868,58 @@ def build_raids(pokemon, pve, move_ja, move_en, lists, mega):
             reasons.append("攻撃・ジムのランキングには入っていない")
         stars = 1 if pts < 1.5 else 2 if pts < 2.5 else 3 if pts < 3.5 else 4 if pts < 4.5 else 5
         cp = r.get("combatPower") or {}
-        bosses.append({
+        return {
             "name": r["name"], "id": p["speciesId"], "speciesName": p["speciesName"], "tier": tier, "shadow": shadow, "mega": is_mega_raid,
             "types": boss_types, "shiny": bool(r.get("canBeShiny")), "image": r.get("image"),
             "weather": [WEATHER_JA.get((w.get("name") or "").lower(), w.get("name")) for w in r.get("boostedWeather", [])],
             "cp": cp.get("normal"), "cpBoosted": cp.get("boosted"),
             "rating": {"stars": stars, "points": round(pts, 2), "reasons": reasons},
             "counters": counters,
-        })
+        }
+    for r in raw:
+        b = make_boss(r)
+        if b:
+            bosses.append(b)
+    # レイドの日程：今のボスがいつまでいるか、次のボスは誰か
+    schedule = []
+    try:
+        evs = events if events is not None else json.loads(get(EVENTS_URL))
+        now = dt.datetime.now(dt.timezone.utc)
+        for e in evs:
+            et = e.get("eventType") or ""
+            if et not in ("raid-battles", "raid-hour", "raid-day", "raid-weekend", "elite-raids"):
+                continue
+            end_t = parse_iso_local(e.get("end"))
+            if not e.get("start") or not end_t or end_t < now - dt.timedelta(days=1):
+                continue
+            tier, names = parse_raid_event(e.get("name"))
+            item = {"name": e.get("name"), "type": et, "start": e.get("start"), "end": e.get("end"), "tier": tier, "link": e.get("link"), "bosses": []}
+            if et == "raid-battles":
+                for n in names:
+                    b = next((x for x in bosses if x["name"] == n), None) or make_boss({"name": n, "tier": tier or "5-Star Raids"}, quiet=True)
+                    if b:
+                        item["bosses"].append(b if b in bosses else {**b, "counters": b["counters"][:12]})
+                    else:
+                        print(f"::warning::日程のレイドボスが見つかりません: {n}（{e.get('name')}）")
+                        item["bosses"].append({"name": n, "unknown": True})
+            schedule.append(item)
+        schedule.sort(key=lambda x: (x["start"] or "", x["name"]))
+        print("raid schedule:", [(x["start"][:10], x["type"], [b.get("id") or b["name"] for b in x["bosses"]]) for x in schedule])
+    except Exception as ex:
+        print(f"::warning::レイドの日程: {ex}")
     order = {"5": 0, "Mega": 1}
     bosses.sort(key=lambda b: (-b["rating"]["stars"], b["mega"], b["name"]))
     return {"schema": SCHEMA, "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-            "bosses": bosses}
+            "bosses": bosses, "schedule": [dict(x, bosses=[{k: v for k, v in b.items() if k != "counters"} | {"counters": b.get("counters", [])[:12]} if not b.get("unknown") else b for b in x["bosses"]]) for x in schedule]}
+
+
+def parse_iso_local(s):
+    """ScrapedDuck の日時。末尾に Z があれば UTC、無ければ現地時刻（日本向けなので日本時間とみなす）"""
+    try:
+        t = dt.datetime.fromisoformat((s or "").replace("Z", "+00:00"))
+    except Exception:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone(dt.timedelta(hours=9)))
 
 
 ROCKET_URL = "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/rocketLineups.json"

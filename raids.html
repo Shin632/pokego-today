@@ -41,6 +41,18 @@ h1{font-size:20px;margin:0}
 .tier.t5{background:#1f6feb}.tier.tm{background:#7c3aed}.tier.ts{background:#6b21a8}.tier.te{background:#b45309}
 .tp{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;border-radius:5px;padding:0 6px;margin-left:4px;vertical-align:2px}
 .meta{font-size:12px;color:var(--sub);margin-top:3px}
+.until{display:inline-block;font-size:12.5px;font-weight:700;margin-top:4px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#1f6feb 12%,var(--panel));color:var(--text)}
+.until.soon{background:color-mix(in srgb,#dc2626 16%,var(--panel))}
+.until.unk{font-weight:400;color:var(--sub);background:transparent;padding:0}
+h2.sch{font-size:16px;margin:22px 2px 4px}
+.week{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-top:10px}
+.week .wh{font-size:14px;font-weight:800;margin-bottom:4px}
+.nb{padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+.nb:first-of-type{border-top:none}
+.nb .nn{font-weight:700}
+.nb .nc{font-size:12px;color:var(--sub);margin-top:2px}
+.nb .nt{font-size:12px;color:var(--sub)}
+.sch-note{font-size:12px;color:var(--sub);margin:4px 2px}
 .rate{margin-top:10px;border-radius:10px;padding:8px 10px;background:var(--bg)}
 .rate .st{font-size:18px;letter-spacing:2px;color:#d97706}
 .rate .lb{font-weight:800;margin-left:6px}
@@ -108,7 +120,7 @@ details.box>summary{padding:10px 0}
     </ul>
   </details>
   <footer>
-    <div>※ 非公式のファンツールです。レイドボスの一覧は <a href="https://leekduck.com/raid-bosses/" target="_blank" rel="noopener">LeekDuck</a> の内容を <a href="https://github.com/bigfoott/ScrapedDuck" target="_blank" rel="noopener">ScrapedDuck</a> 経由で取得しています。★1・★3 のレイドは表示していません。</div>
+    <div>※ 非公式のファンツールです。レイドボスの一覧と日程は <a href="https://leekduck.com/raid-bosses/" target="_blank" rel="noopener">LeekDuck</a> の内容を <a href="https://github.com/bigfoott/ScrapedDuck" target="_blank" rel="noopener">ScrapedDuck</a> 経由で取得しています。★1・★3 のレイドは表示していません。</div>
     <div id="lastUpdated"></div>
   </footer>
 </div>
@@ -136,6 +148,70 @@ function tierBadge(b){
   if (b.shadow) return `<span class="tier ts">シャドウ★5</span>`;
   const m = b.tier.match(/(\d)-Star/); return `<span class="tier t5">★${m ? m[1] : "5"}</span>`;
 }
+// ===== レイドの日程（いつまでいるか・次は誰か） =====
+// 日時は ScrapedDuck の書き方（末尾に Z が無いものは各地の現地時刻）をそのままブラウザの時刻として読む
+const tOf = (s) => { const t = new Date(s || "").getTime(); return isNaN(t) ? NaN : t; };
+const fmtDT = (t) => { const d = new Date(t); return `${fmtD(d)} ${fmtT(d)}`; };
+/** 今のボスが出ている期間（日程の中で、今開催中でこのボスを含むもの）。見つからなければ null */
+function bossSpan(b, now = Date.now()){
+  const hits = ((DATA && DATA.schedule) || []).filter(x => x.type === "raid-battles" && tOf(x.start) <= now && now < tOf(x.end) && x.bosses.some(y => y.id && y.id === b.id));
+  if (!hits.length) return null;
+  return hits.reduce((a, x) => tOf(x.end) > tOf(a.end) ? x : a);
+}
+function untilHtml(b, now = Date.now()){
+  const sp = bossSpan(b, now);
+  if (!sp) return `<div class="until unk">⏰ いつまでいるかは発表されていません（イベント中だけのボスなど）</div>`;
+  const left = tOf(sp.end) - now, days = Math.floor(left / 86400000), hours = Math.floor(left / 3600000);
+  const rest = days >= 1 ? `あと${days}日` : hours >= 1 ? `あと${hours}時間` : "まもなく終了";
+  return `<div class="until${left < 86400000 ? " soon" : ""}">⏰ ${fmtDT(tOf(sp.end))}まで（${rest}）</div>`;
+}
+const TIER_JA = (x) => /Shadow/i.test(x.tier || "") ? "シャドウ★5" : /Mega|Primal/i.test(x.tier || "") ? "メガ" : /Elite/i.test(x.tier || "") ? "エリート" : (x.tier || "").match(/(\d)-Star/) ? `★${(x.tier || "").match(/(\d)-Star/)[1]}` : "";
+/** これからのレイド（まだ始まっていないもの）を、始まる日ごとにまとめる */
+function scheduleHtml(now = Date.now()){
+  const sch = ((DATA && DATA.schedule) || []).filter(x => tOf(x.start) > now);
+  if (!DATA || !DATA.schedule) return "";
+  if (!sch.length) return `<h2 class="sch">🔜 これからのレイド</h2><div class="sch-note">次のレイドボスはまだ発表されていません</div>`;
+  const groups = new Map();
+  for (const x of sch){
+    const d = new Date(tOf(x.start)); const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(x);
+  }
+  const mv = (m) => `${esc(m.ja || m.en)}${m.elite ? `<span class="el">★</span>` : ""}`;
+  let html = `<h2 class="sch">🔜 これからのレイド</h2><div class="sch-note">発表済みの予定です（予定は変わることがあります）。有利なポケモンは上の「含める」の設定に合わせて3匹まで</div>`;
+  let gi = 0;
+  const OPEN = 3;   // 最初の3つの日付は開いて出し、それより先はたたむ
+  for (const xs of groups.values()){
+    if (gi++ === OPEN) html += `<details class="box"><summary>さらに先の予定（${groups.size - OPEN}日分）</summary>`;
+    const st = tOf(xs[0].start);
+    html += `<div class="week"><div class="wh">${esc(fmtDT(st))}から</div>`;
+    for (const x of xs){
+      if (x.type === "raid-battles"){
+        const span = `${fmtDT(tOf(x.start))}〜${fmtDT(tOf(x.end))}`;
+        if (!x.bosses.length || x.bosses.every(b => b.unknown)){
+          html += `<div class="nb"><span class="tier ${/Mega/i.test(x.tier || "") ? "tm" : "t5"}">${TIER_JA(x) || "レイド"}</span><span class="nn">${esc(translateName({name: x.name, type: "raid-battles"}))}</span>
+            <div class="nt">${esc(span)} ・ ボスはまだ発表されていません</div></div>`;
+          continue;
+        }
+        for (const b of x.bosses){
+          if (b.unknown){ html += `<div class="nb"><span class="nn">${esc(jaMons(b.name))}</span><div class="nt">${esc(span)}</div></div>`; continue; }
+          const cs = (b.counters || []).filter(c => (show.mega || !c.mega) && (show.shadow || !c.shadow) && (show.legendary || !(c.legendary || c.mythical || c.ultrabeast))).slice(0, 3);
+          html += `<div class="nb">${tierBadge(b)}<span class="nn">${esc(nameJa(b.speciesName))}</span>${typeBadges(b.types || [])}${b.shiny ? `<span class="tag leg">✨</span>` : ""}
+            <div class="nt">${esc(span)}${b.rating ? ` ・ 周回おすすめ度 ${"★".repeat(b.rating.stars)}${"☆".repeat(5 - b.rating.stars)}` : ""}</div>
+            ${cs.length ? `<div class="nc">有利：${cs.map(c => `${esc(nameJa(c.name))}（${mv(c.fast)}／${mv(c.charged)}）`).join("、")}</div>` : ""}</div>`;
+        }
+      } else {
+        const label = {"raid-hour": "レイドアワー", "raid-day": "レイド・デイ", "raid-weekend": "レイド・ウィークエンド", "elite-raids": "エリートレイド"}[x.type] || "レイド";
+        const nm = translateName({name: x.name, type: x.type});
+        html += `<div class="nb">${nm.includes(label) ? "" : `<span class="tier te">${label}</span>`}<span class="nn">⏱ ${esc(nm)}</span>
+          <div class="nt">${esc(fmtDT(tOf(x.start)))}〜${esc(fmtT(new Date(tOf(x.end))))}${x.type === "raid-hour" ? " ・ ジムに★5レイドがたくさん出ます" : ""}</div></div>`;
+      }
+    }
+    html += `</div>`;
+  }
+  if (groups.size > OPEN) html += `</details>`;
+  return html;
+}
 function render(){
   document.getElementById("toggles").innerHTML = [["mega", "メガ・ゲンシ"], ["shadow", "シャドウ"], ["legendary", "伝説・幻"]]
     .map(([k, l]) => `<button type="button" class="tg${show[k] ? "" : " off"}" data-show="${k}">${show[k] ? "✓ " : ""}${l}を有利なポケモンに含める</button>`).join("");
@@ -143,7 +219,7 @@ function render(){
   showStale(DATA ? staleText(DATA.generatedAt, 12, "計算に使ったデータ") : "");
   const main = document.getElementById("main");
   if (!DATA) return;
-  if (!DATA.bosses.length){ main.innerHTML = `<div class="empty">今は高ランクのレイドボスの情報がありません</div>`; return; }
+  if (!DATA.bosses.length){ main.innerHTML = `<div class="empty">今は高ランクのレイドボスの情報がありません</div>` + scheduleHtml(); return; }
   main.innerHTML = DATA.bosses.map(b => {
     const r = b.rating && b.rating.stars >= 1 && b.rating.stars <= 5 ? {reasons: [], ...b.rating} : {stars: 1, reasons: ["周回おすすめ度のデータがありません"]};
     const cp = b.cp && b.cp.max > 0 ? `捕獲CP ${b.cp.min}〜<b>${b.cp.max}</b>${b.cpBoosted && b.cpBoosted.max > 0 ? `（天候ブースト ${b.cpBoosted.min}〜<b>${b.cpBoosted.max}</b>）` : ""}` : "";
@@ -161,12 +237,13 @@ function render(){
         <div>${tierBadge(b)}${b.shiny ? `<span class="tag leg">✨色違いあり</span>` : ""}</div>
         <div class="bname">${esc(nameJa(b.speciesName))}${typeBadges(b.types)}</div>
         <div class="meta">${cp}</div><div class="meta">${weather}</div>
+        ${untilHtml(b)}
       </div></div>
       <div class="rate r${r.stars}"><span>周回おすすめ度</span> <span class="st">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span><span class="lb">${RATE_LABEL[r.stars]}</span>
         <ul>${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
       <div class="ct"><h3>有利なポケモン TOP3</h3>${ct}</div>
     </article>`;
-  }).join("");
+  }).join("") + scheduleHtml();
 }
 async function refresh(){
   const btn = document.getElementById("reload"); btn.disabled = true; btn.textContent = "更新中…";
@@ -185,6 +262,12 @@ async function refresh(){
 }
 document.getElementById("toggles").addEventListener("click", e => { const b = e.target.closest("[data-show]"); if (b){ show[b.dataset.show] = !show[b.dataset.show]; render(); } });
 document.getElementById("reload").addEventListener("click", refresh);
+let schSig = "";
+setInterval(() => {
+  if (!DATA || document.hidden) return;
+  const now = Date.now(), sig = (DATA.schedule || []).map(x => (tOf(x.start) > now ? 1 : 0) + (tOf(x.end) > now ? 2 : 0)).join("") + Math.floor(now / 3600000);
+  if (sig !== schSig){ schSig = sig; render(); }
+}, 60000);
 try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if (c && Array.isArray(c.bosses)) DATA = c; } catch {}
 render();
 refresh();

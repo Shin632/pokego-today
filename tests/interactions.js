@@ -274,6 +274,36 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     await close(p2, 'ranks hash');
   }
 
+  // ===== raids.html：いつまでいるか・これからのレイド（11/29）=====
+  {
+    const p = await open(b, 'raids.html');
+    const r = await p.evaluate(() => {
+      const now = Date.now(), H = 3600000, iso = (t) => { const d = new Date(t); const z = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:00.000`; };
+      const boss = DATA.bosses[0], other = DATA.bosses[DATA.bosses.length - 1];
+      DATA.schedule = [
+        { name: 'X in 5-star Raid Battles', type: 'raid-battles', tier: '5-Star Raids', start: iso(now - 50 * H), end: iso(now + 30 * H), bosses: [{ id: boss.id, name: boss.name }] },
+        { name: 'Old in 5-star Raid Battles', type: 'raid-battles', tier: '5-Star Raids', start: iso(now - 90 * H), end: iso(now - H), bosses: [{ id: other.id, name: other.name }] },
+        { name: 'Mega Slowbro in Mega Raids', type: 'raid-battles', tier: 'Mega Raids', start: iso(now + 40 * H), end: iso(now + 200 * H), bosses: [{ ...boss, id: 'slowbro_mega', speciesName: 'Slowbro (Mega)', name: 'Mega Slowbro' }] },
+        { name: 'Pokémon Champions Celebration 5-star Raid Battles', type: 'raid-battles', tier: '5-Star Raids', start: iso(now + 40 * H), end: iso(now + 200 * H), bosses: [] },
+        { name: 'Regidrago Raid Hour', type: 'raid-hour', start: iso(now + 52 * H), end: iso(now + 53 * H), bosses: [] },
+        ...[1, 2, 3, 4].map(i => ({ name: 'Raid Day', type: 'raid-day', start: iso(now + (100 + i * 30) * H), end: iso(now + (103 + i * 30) * H), bosses: [] })),
+      ];
+      render();
+      const cards = [...document.querySelectorAll('article.boss')].map(e => e.innerText);
+      const sch = document.getElementById('main').innerText.split('これからのレイド')[1] || '';
+      const folded = document.querySelector('#main details.box') ? document.querySelector('#main details.box').innerText : '';
+      return { first: cards[0], last: cards[cards.length - 1], sch, folded };
+    });
+    check('raids: 今のボスに「〜まで（あと◯日/時間）」が出る', /⏰ .+まで（あと(1日|\d+時間)）/.test(r.first), r.first.slice(0, 120));
+    check('raids: 終わった日程しか無いボスは「発表されていません」', /いつまでいるかは発表されていません/.test(r.last), r.last.slice(0, 120));
+    check('raids: これからのレイドにボスの名前と有利なポケモンが出る', /メガヤドラン/.test(r.sch) && /有利：/.test(r.sch), r.sch.slice(0, 120));
+    check('raids: ボスが未発表のレイドは「まだ発表されていません」', /ポケモンチャンピオンズ記念イベント[\s\S]*ボスはまだ発表されていません/.test(r.sch), '');
+    check('raids: レイドアワーも出る（ラベルが重ならない）', /⏱ レジドラゴ レイドアワー/.test(r.sch) && !/レイドアワー⏱/.test(r.sch), '');
+    check('raids: 4つ目の日付からはたたむ', /さらに先の予定/.test(r.folded), r.folded.slice(0, 40));
+    check('raids: JavaScriptエラーなし', !p.errors.length, p.errors.join(' / '));
+    await close(p, 'raids schedule');
+  }
+
   // ===== research.html =====
   {
     const p = await open(b, 'research.html');
