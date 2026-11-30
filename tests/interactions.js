@@ -128,6 +128,13 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
       const t = await p.$eval('#main', e => e.innerText);
       check(`search: ${id} の地域限定・進化の表示`, (!want || want.test(t)) && (!ng || !ng.test(t)), t.slice(0, 80));
     }
+    // 11/30：シャドウのポケモンは、シャドウのままの使い道を活躍の場にし、メガシンカは「リトレーンすると」に分ける
+    for (const id of ['gardevoir_shadow', 'gallade_shadow']) {
+      await p.evaluate(i => show(i), id); await p.waitForTimeout(150);
+      const t = await p.$eval('#main', e => e.innerText), act = t.split('🔁')[0].split('🏟 活躍の場')[1] || '';
+      check(`search: ${id} の活躍の場にメガシンカ後の姿が入らない`, !/メガ/.test(act) && /シャドウのままで/.test(act), act.slice(0, 120));
+      check(`search: ${id} は「リトレーンすると」にメガシンカの使い道が出る`, /リトレーンすると[\s\S]*メガ/.test(t), '');
+    }
     await close(p, 'search');
     // ハッシュ付きで開く
     const p2 = await open(b, 'search.html#metagross');

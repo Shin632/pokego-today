@@ -222,8 +222,10 @@ function useForms(sp){
   const bases = new Set(fam.map(x => x.id));
   return {fam, ids: new Set(SPECIES.filter(x => bases.has(baseId(x.id))).map(x => x.id))};
 }
-function activities(sp){
-  const {fam, ids} = useForms(sp);
+/** only："shadow" ならシャドウの姿だけ、"noShadow" ならシャドウ以外（通常の姿・メガ）だけで数える */
+function activities(sp, only = ""){
+  const {fam, ids: allIds} = useForms(sp);
+  const ids = only ? new Set([...allIds].filter(i => /_shadow$/.test(i) === (only === "shadow"))) : allIds;
   const R = DATA.rankings || {};
   const rows = [];
   const nm = (x) => x.id === sp.id ? "" : `（${esc(nameJa(x.name))}）`;
@@ -249,7 +251,7 @@ function activities(sp){
   if (pvp.length) rows.push({key: "pvp", m: pvp[0].rank <= 30 ? "◎" : "○", title: shadowOnly(sp, pvp.map(r => r.x)) ? "PvP（シャドウなら）" : "PvP（トレーナーバトル）",
     body: pvp.slice(0, 3).map(r => `${esc(r.lg)} ${r.rank}位${nm(r.x)}`).join("、"), sub: "PvPoke のランキング"});
   // マックスバトル（ダイマックス・キョダイマックス）
-  const dm = fam.filter(x => x.dmax);
+  const dm = only === "shadow" ? [] : fam.filter(x => x.dmax);
   if (dm.length){
     const fin = dm.filter(x => !(x.evo || []).some(e => BY_ID[e] && BY_ID[e].dmax));
     const MR = {n: maxBattlePool().n};
@@ -282,13 +284,23 @@ function activities(sp){
 /** ランキングに入っているのがシャドウの姿だけなら true（このポケモン自身がシャドウのときは除く） */
 const shadowOnly = (sp, xs) => !/_shadow$/.test(sp.id) && xs.length > 0 && xs.every(x => /_shadow$/.test(x.id));
 function activityHtml(sp){
-  const {rows, gap, evoGap} = activities(sp);
+  // シャドウのポケモンは、シャドウのままの使い道だけを数える（シャドウのままではメガシンカ・ダイマックスできない）。
+  // 通常の姿・メガシンカの使い道は「リトレーンすると」として別に出す
+  const isShadow = /_shadow$/.test(sp.id) && BY_ID[sp.id.replace(/_shadow$/, "")];
+  const {rows, gap, evoGap} = activities(sp, isShadow ? "shadow" : "");
+  const pur = isShadow ? activities(BY_ID[sp.id.replace(/_shadow$/, "")], "noShadow").rows.filter(r => r.m !== "△") : [];
   const good = rows.filter(r => r.m !== "△");
-  let html = good.length ? `<div class="act ok">活躍の場が<b>${good.length}つ</b>あります</div>`
+  let html = good.length ? `<div class="act ok">${isShadow ? "シャドウのままで" : ""}活躍の場が<b>${good.length}つ</b>あります</div>`
+    : isShadow ? `<div class="act ${pur.length ? "weak" : "none"}">シャドウのままでは目立った活躍の場はありません${pur.length ? "（リトレーンすると下の使い道があります）" : ""}</div>`
     : rows.length ? `<div class="act weak">目立った活躍の場はありません（マックスバトルには出せますが、強い方ではありません）</div>`
     : `<div class="act none">活躍の場はありません。レイド・ジム・PvPの上位にも入らず、ダイマックス・メガシンカもできません</div>`;
   html += rows.map(r => `<div class="row">${mk(r.m)}<b>${esc(r.title)}</b>：${r.body}<span class="s">${r.sub}${/シャドウなら/.test(r.title) ? "。ランキングに入っているのはシャドウの姿だけです（GOロケット団・シャドウレイドで手に入ります）" : ""}</span></div>`).join("");
   if (gap.length) html += `<div class="row">🔮 <b>メガシンカの解禁待ち</b>：本編（${esc([...new Set(gap.map(g => g.game))].join("・"))}）には ${esc(gap.map(g => g.name).join("・"))} がいますが、ポケモンGOではまだ解禁されていません<span class="s">解禁されるとアメ集めやレイドで使える可能性があります（今は活躍の場に数えていません）</span></div>`;
+  if (pur.length){
+    html += `<div class="row">🔁 <b>リトレーンすると</b>（通常の姿に戻り、メガシンカ${(DATA.megas && DATA.megas.megas || []).some(m => useForms(sp).ids.has(m.id)) ? "も" : "は"}できる${(DATA.megas && DATA.megas.megas || []).some(m => useForms(sp).ids.has(m.id)) ? "ようになる" : "ないまま"}）` +
+      `<span class="s">${pur.map(r => `${r.m} ${esc(r.title)}：${r.body}`).join("<br>")}</span>` +
+      `<span class="s">リトレーンすると個体値が各+2されますが、シャドウの攻撃1.2倍は無くなります。どちらが良いかは育成判定のページで個体値を入れると比べられます</span></div>`;
+  }
   if (evoGap.length){
     const names = evoGap.map(e => e.ja || nameJa(e.name)).join("・");
     const notes = [...new Set(evoGap.map(e => e.note).filter(Boolean))];
@@ -375,9 +387,9 @@ function show(id){
   const dust = M.catchDust && M.catchDust[key];
   if (dust) memo.push(`✨ 捕まえたときのほしのすな +${dust}${dust >= 600 ? "（通常より多い・ほしのすな稼ぎ向き）" : ""}`);
   const megas = (M.megas || []).filter(m => baseId(m.id) === baseId(sp.id));
-  if (megas.length) memo.push(`⚡ メガシンカ・ゲンシカイキ：${megas.map(m => esc(nameJa(m.name)) + (m.level4 ? "（メガレベル4対応）" : "")).join("、")}`);
+  if (megas.length) memo.push(`⚡ メガシンカ・ゲンシカイキ：${megas.map(m => esc(nameJa(m.name)) + (m.level4 ? "（メガレベル4対応）" : "")).join("、")}${/_shadow$/.test(sp.id) ? "（シャドウのままではできません。リトレーンしてから）" : ""}`);
   const ev = M.evoUse && M.evoUse[key];
-  if (ev && ev.use) memo.push(`📈 いちばん役立つ姿：${esc(nameJa(ev.best))}（${esc(ev.use)}）`);
+  if (ev && ev.use) memo.push(`📈 いちばん役立つ姿：${esc(nameJa(ev.best))}（${esc(ev.use)}）${/_shadow$/.test(sp.id) && /\((Mega|Primal)/.test(ev.best) ? "※ シャドウはリトレーンしてからメガシンカ" : ""}`);
   if (PRIZE_MONS.has(sp.name.replace(/ \(.*\)$/, ""))) memo.push("🎯 人気・貴重なポケモン（このアプリの判断）");
   const buddyRank = R && R.buddy && R.buddy.list ? R.buddy.list.findIndex(x => x.id === baseId(sp.id)) : -1;
   if (buddyRank >= 0) memo.push(`🏆 連れ歩きランキング ${buddyRank + 1}位`);
