@@ -318,7 +318,33 @@ function actRes(phrase){
   if (!res) return null;
   return act ? `${act}の${res}` : res;
 }
+/** 「December 4 at 4:00 p.m.」＋「PST (GMT −8)」→ 端末の時刻（日本なら日本時間）の Date */
+const MONTH_N = {january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
+function zonedDate(mon, d, h, mi, ap, off){
+  const now = new Date(), M = MONTH_N[String(mon).toLowerCase()];
+  if (M === undefined) return null;
+  let y = now.getFullYear(); if (M - now.getMonth() > 6) y--; else if (now.getMonth() - M > 6) y++;
+  const H = (+h % 12) + (/p/i.test(ap) ? 12 : 0);
+  return new Date(Date.UTC(y, M, +d, H + (+off), +mi));   // 現地時刻 = UTC − off 時間
+}
 const BONUS_RULES = [
+  // 12/1 追加：新しいイベントの書き方
+  [/^All Power Spots will host Gigantamax Battles$/i, () => "すべてのパワースポットでキョダイマックスバトル"],
+  [/^(?:Additional|More) Power Spots will be active.*$/i, () => "パワースポットが増える"],
+  [/^Up to (\w+) Special Trades? for the day$/i, (n) => `スペシャル交換がその日は${toNum(n)}回までできる`],
+  [/^From (\w+) (\d+) at (\d+):(\d+) ([ap])\.?m\.? to (\w+) (\d+) at (\d+):(\d+) ([ap])\.?m\.? P[SD]T \(GMT\s*[−-](\d+)\), the daily Remote Raid limit will increase from (\d+) to (\d+)$/i,
+    (m1, d1, h1, mi1, a1, m2, d2, h2, mi2, a2, off, from, to) => {
+      const s = zonedDate(m1, d1, h1, mi1, a1, off), e = zonedDate(m2, d2, h2, mi2, a2, off);
+      return `リモートレイドの1日の上限が${from}回→${to}回` + (s && e ? `（${fmtD(s)} ${fmtT(s)}〜${fmtD(e)} ${fmtT(e)}）` : "");
+    }],
+  [/^(1\/2|1\/4|half|quarter) Adventuring distance to (?:receive|earn|get) Max Particles$/i,
+    (f) => `マックス粒子をもらうのに必要な歩く距離 ${/half/i.test(f) ? "1/2" : /quarter/i.test(f) ? "1/4" : f}`],
+  [/^(\d+(?:\.\d+)?)\s*[x×]\s+Friendship bonus damage in raids$/i, (n) => `レイドでのフレンドボーナス（攻撃が上がる分） ${n}倍`],
+  [/^Increased chance (?:to|of) (?:encounter|encountering) (.+?) at PokéStops$/i, (who) => `ポケストップで${jaMons(who)}に出会いやすい`],
+  [/^(\d+(?:\.\d+)?)\s*[x×]\s+GO Transporter Energy gained per hour.*$/i, (n) => `GOトランスポーターのエネルギーがたまる速さ ${n}倍（ポケモンHOMEへ送るとき）`],
+  [/^([\d,]+) additional (XP|Stardust) from completing (.+)$/i,
+    (n, what, from) => { const a = findIn(ACTIONS, from) || from; return `${a}${/とき$/.test(a) ? "に" : "で"}${what === "XP" ? "XP" : "ほしのすな"} +${n}`; }],
+  [/^Receive up to (\w+) free Raid Pass(?:es)? per day from spinning (?:Gym )?Photo Discs$/i, (n) => `ジムのフォトディスクを回すと、無料のレイドパスを1日${toNum(n)}枚までもらえる`],
   // 倍率系：「2× Catch Stardust」「2x XP for spinning PokéStops」「Double Stardust from raids」
   [/^(\d+(?:\.\d+)?|double|triple)\s*(?:[x×]\s+|\s+)(?!chance)(.+)$/i, (n, rest) => { const p = actRes(rest); return p ? `${p} ${toNum(n)}倍` : null; }],
   // TL31以上のアメXL
@@ -410,13 +436,14 @@ function bonusCat(text){ for (const [k, icon, re] of BONUS_CATS) if (re.test(tex
 function translateBonus(text){
   const raw = String(text || "").trim();
   const star = /\*\s*$/.test(raw);
+  const deluxe = /^GO Pass Deluxe:/i.test(raw);
   const t = raw.replace(/\*+\s*$/, "").replace(/\.\s*$/, "").replace(/^GO Pass Deluxe:\s*/i, "").trim();
   const cat = bonusCat(t);
   for (const [re, fn] of BONUS_RULES){
     const m = t.match(re);
     if (!m) continue;
     const ja = fn(...m.slice(1));
-    if (ja) return {ja: ja + (star ? "※" : ""), ok: true, cat};
+    if (ja) return {ja: (deluxe ? "GOパス デラックス：" : "") + ja + (star ? "※" : ""), ok: true, cat};
   }
   return {ja: jaMons(raw), ok: false, cat};
 }

@@ -138,6 +138,7 @@ const LEAGUES = [
 
 const NAME_RULES = [
   [/^Unannounced Raid Hour$/i, ()=>"レイドアワー（ポケモンは未発表）"],
+  [/^Choose Your Path: (.+?) \((\w+) (\d+), \d{4}\)$/i, (a, m, d)=>`えらべる道：${eventWordsJa(a)}（${({january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12})[m.toLowerCase()] || m}/${d}）`],
   [/^(?!.* in \d-star)(.+?) (\d)-star Raid Battles$/, (a, n)=>`${eventWordsJa(a)}：★${n}レイド`],
   [/^(.+?) Raid Hour$/, (a)=>`${jaMons(a)} レイドアワー`],
   [/^(.+?) Spotlight Hour$/, (a)=>`${jaMons(a)} スポットライトアワー`],
@@ -176,7 +177,7 @@ const NAME_RULES = [
 const EVENT_WORDS = [
   [/\bGO Wild Area\b/g, "GOワイルドエリア"], [/\bPower Up!/g, "パワーアップ！"],
   [/\bDynamax Trails\b/g, "ダイマックス・トレイル"], [/\bTwilight Trails\b/g, "トワイライト・トレイル"], [/\bTwilight Wishes\b/g, "トワイライト・ウィッシュ"],
-  [/:\s*Mega Edition\b/g, "（メガエディション）"], [/\bMega Catch Cup\b/g, "メガキャッチカップ"], [/\bMountain Cup\b/g, "マウンテンカップ"], [/\s*\bEdition\b/g, "エディション"], [/\bCup\b/g, "カップ"],
+  [/:\s*Mega Edition\b/g, "（メガエディション）"], [/\bMega Catch Cup\b/g, "メガキャッチカップ"], [/\b(Holiday|Fighting|Jungle|Love) Cup\b/g, (m, w) => ({Holiday: "ホリデー", Fighting: "ファイティング", Jungle: "ジャングル", Love: "ラブ"})[w] + "カップ"], [/\bMountain Cup\b/g, "マウンテンカップ"], [/\s*\bEdition\b/g, "エディション"], [/\bCup\b/g, "カップ"],
   [/\bPok[eé]mon GO and (\w+)/g, "ポケモンGO × $1"], [/\bPok[eé]mon GO(?! Tour)\b/g, "ポケモンGO"], [/\bPok[eé]mon(?! GO)/g, "ポケモン"],
   [/\b(?:Latin America|LAIC) International Championships\b/g, "ラテンアメリカ・インターナショナル・チャンピオンシップス"],
   [/\b(?:North America|NAIC) International Championships\b/g, "北アメリカ・インターナショナル・チャンピオンシップス"],
@@ -184,6 +185,10 @@ const EVENT_WORDS = [
   [/\bWorld Championships\b/g, "ワールドチャンピオンシップス"],
   // 公式の日本語名を確かめられていないもの（カタカナに置き換えただけ）
   [/(?:Pok[eé]mon|ポケモン) Champions Celebration( Event)?\b/g, "ポケモンチャンピオンズ記念イベント"], [/\bTropical Paradise\b/g, "トロピカル・パラダイス"],
+  // 12/1 追加（公式の日本語名は確かめられていない。カタカナにしたもの）
+  [/\bDaydream Destinations\b/g, "デイドリーム・デスティネーション"], [/\bWinter Holiday\b/g, "ウィンターホリデー"], [/\bNew Year's\b/g, "ニューイヤー"],
+  [/\bClone Special\b/g, "コピーポケモン"], [/\bHoliday Cup\b/g, "ホリデーカップ"], [/\bFighting Cup\b/g, "ファイティングカップ"],
+  [/\bJungle Cup\b/g, "ジャングルカップ"], [/\bLove Cup\b/g, "ラブカップ"],
   [/\bAlola\b/g, "アローラ"], [/\bTwilight\b/g, "トワイライト"], [/\bTrails\b/g, "トレイル"], [/\bWishes\b/g, "ウィッシュ"], [/\bDynamax\b/g, "ダイマックス"],
 ];
 function eventWordsJa(s){ for (const [re, ja] of EVENT_WORDS) s = s.replace(re, ja); return s.replace(/([^\x00-\x7F]): /g, "$1："); }
@@ -252,6 +257,7 @@ const TASK_RULES = [
   [/^Take (\d+|an?) snapshots? of (.+)$/i, (n, w) => `${jaMons(w)}のGOスナップショットを${N(n)}回撮る`],
   [/^Evolve (\d+|an?) Pokémon$/i, (n) => `ポケモンを${N(n)}匹進化させる`],
   [/^Power up Pokémon (\d+) times$/i, (n) => `ポケモンを${n}回強化する`],
+  [/^Power up (\w+)-type Pokémon (\d+) times$/i, (t, n) => TYPES_JA[t] ? `${TYPES_JA[t]}タイプのポケモンを${n}回強化する` : null],
   [/^Send (\d+|an?) Gifts? and add a sticker to each$/i, (n) => `ステッカーを付けてギフトを${N(n)}個送る`],
   [/^Send (\d+|an?) Gifts? to friends$/i, (n) => `フレンドにギフトを${N(n)}個送る`],
   [/^Trade (\d+|an?) Pokémon$/i, (n) => `ポケモンを${N(n)}回交換する`],
