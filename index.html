@@ -707,7 +707,8 @@ function cardHtml(ev, now, opts = {}){
 
   const x = ev.extra || {};
   let mons = "";
-  if (x.raidbattles && x.raidbattles.bosses) mons += monChips(x.raidbattles.bosses);
+  // シャドウレイドは、元データのボス名に「Shadow」が付いていないことがある（「ディアルガ」とだけ出てしまう）
+  if (x.raidbattles && x.raidbattles.bosses) mons += monChips(/Shadow Raids?/i.test(ev.name) ? x.raidbattles.bosses.map(p => p && p.name && !/^Shadow /i.test(p.name) ? {...p, name: "Shadow " + p.name} : p) : x.raidbattles.bosses);
   if (x.communityday && x.communityday.spawns) mons += monChips(x.communityday.spawns);
   if (x.spotlight) mons += monChips(x.spotlight.list && x.spotlight.list.length ? x.spotlight.list : [x.spotlight]);
   const megaHtml = st !== "cancel" && st !== "over" ? megaSuggestHtml(ev) : "";
@@ -955,7 +956,7 @@ function render(){
       if (key !== lastKey){ rows += `<div class="dhead">${key}</div>`; lastKey = key; }
       const diff = Math.round((startOfDay(ev.start) - today) / DAY_MS);
       rows += `<div class="row${ev.canceled ? " canceled" : ""} cat-${ev.info.cat}" data-day="${diff}" role="button" tabindex="0">
-        <span class="t">${fmtT(ev.start)}〜${sameDay(ev.start, ev.end) ? fmtT(ev.end) : fmtD(ev.end)}</span>
+        <span class="t">${fmtT(ev.start)}〜${sameDay(ev.start, ev.end) ? fmtT(ev.end) : fmtD(ev.end) + " " + fmtT(ev.end)}</span>
         <span class="n"><span class="badge">${esc(ev.info.label)}</span>${esc(ev.ja)}${ev.canceled ? "（中止）" : ""}${!ev.canceled && ev.legacy && ev.legacy.length ? `<span class="lgmark">📚 レガシー技あり</span>` : ""}</span></div>`;
     }
     html += `<div class="list">${rows}</div>`;
