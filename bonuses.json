@@ -1,0 +1,704 @@
+{
+ "events": {
+  "december-communityday2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Increased Spawns"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2x XP for catching Pokémon"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2x Stardust for catching Pokémon"
+    },
+    {
+     "section": "Bonuses",
+     "text": "1/2 Hatch Distance when Eggs are placed into Incubators during the event period"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2x Catch Candy"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon"
+    },
+    {
+     "section": "Bonuses",
+     "text": "3-hour Incense**"
+    },
+    {
+     "section": "Bonuses",
+     "text": "1-hour Lures*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Up to two Special Trades can be made per day*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Trades made will require 50% less Stardust*"
+    }
+   ],
+   "fetchedAt": "2026-12-05T18:13:47Z",
+   "moves": [
+    {
+     "section": "Moves",
+     "text": "The following featured attacks will be available when evolving these Pokémon from Saturday, December 12, 2026, at 9:00 a.m. local time to Sunday, December 13, 2026, at 9:00 p.m. local time."
+    },
+    {
+     "section": "Moves",
+     "text": "Ninetales"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Vulpix to get a Ninetales that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Energy Ball"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Vulpix"
+    },
+    {
+     "section": "Moves",
+     "text": "Alolan Ninetales"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Alolan Vulpix to get an Alolan Ninetales that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Chilling Water"
+    },
+    {
+     "section": "Moves",
+     "text": "Alolan Vulpix"
+    },
+    {
+     "section": "Moves",
+     "text": "Empoleon"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Prinplup (Piplup’s Evolution) to get an Empoleon that knows the Charged Attack"
+    }
+   ],
+   "notes": [
+    "* While most bonuses are only active on December 12 and 13 from 2:00 p.m. to 5:00 p.m. local time, these bonuses will be active from Saturday, December 12, at 9:00 a.m. to Sunday, December 13, at 9:00 p.m. local time.",
+    "** The three-hour Incense bonus excludes Daily Adventure Incense."
+   ],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2><p>A different set of Pokémon will be featured on each event day—Saturday, December 12, and Sunday, December 13, 2026—from 2:00 p.m. to 5:00 p.m. local time.</p><p>The Pokémon that appear during this time will have the same chance of appearing as a Shiny Pokémon as those that appeared during their original Community Days, and they may also appear with a Special Background. Outside of these times, any of the featured Pokémon may appear from 9:00 a.m. to 9:00 p.m. local time on either Saturday or Sunday!</p><p><strong>The following Pokémon will be featured on Saturday, December 12, 2026, from 2:00 p.m. to 5:00 p.m. local time.</strong></p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img fire\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Vulpix</div></li><li class=\"pkmn-list-item\" style=\"z-index: 255;\"><div class=\"pkmn-list-img ice\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Alolan Vulpix</div></li><li class=\"pkmn-list-item\" style=\"z-index: 254;\"><div class=\"pkmn-list-img grass\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons<p><strong>You might even encounter Piplup!</strong></p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img water\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Piplup</div></li></ul><hr/><p><br/><strong>The following Pokémon will be featured on Sunday, December 13, 2026, from 2:00 p.m. to 5:00 p.m. local time.</strong></p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img dark\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.icon.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Zorua</div></li><li class=\"pkmn-list-item\" style=\"z-index: 255",
+   "spawns": [
+    {
+     "context": [
+      "A different set of Pokémon will be featured on each event day—Saturday, December 12, and Sunday, December 13, 2026—from 2:00 p.m. to 5:00 p.m. local time.",
+      "The Pokémon that appear during this time will have the same chance of appearing as a Shiny Pokémon as those that appeared during their original Community Days, and they may also appear with a Special Background. Outside of these times, any of the featured Pokémon may appear from 9:00 a.m. to 9:00 p.",
+      "The following Pokémon will be featured on Saturday, December 12, 2026, from 2:00 p.m. to 5:00 p.m. local time."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00.png",
+       "name": "Vulpix",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png",
+       "name": "Alolan Vulpix",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.icon.png",
+       "name": "Grookey",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm813.icon.png",
+       "name": "Scorbunny",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm915.icon.png",
+       "name": "Lechonk",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm957.icon.png",
+       "name": "Tinkatink",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    },
+    {
+     "context": [
+      "You might even encounter Piplup!"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00.png",
+       "name": "Piplup",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    },
+    {
+     "context": [
+      "The following Pokémon will be featured on Sunday, December 13, 2026, from 2:00 p.m. to 5:00 p.m. local time."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.icon.png",
+       "name": "Zorua",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_624_00.png",
+       "name": "Pawniard",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm816.icon.png",
+       "name": "Sobble",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm827.icon.png",
+       "name": "Nickit",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm996.icon.png",
+       "name": "Frigibax",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    },
+    {
+     "context": [
+      "You might even encounter the following Pokémon!"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00.png",
+       "name": "Gible",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_633_00.png",
+       "name": "Deino",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    }
+   ]
+  },
+  "duolingo-timed-research-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:55Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:50Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-1": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:42Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "gigantamax-inteleon-max-battle-day-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Max Particle collection limit increased to 1,600"
+    },
+    {
+     "section": "Bonuses",
+     "text": "All Power Spots will host Gigantamax Battles"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Power Spots will refresh more frequently"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Additional Power Spots will be active"
+    },
+    {
+     "section": "Bonuses",
+     "text": "8× Max Particles from Power Spots"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Up to three Special Trades for the day"
+    },
+    {
+     "section": "Bonuses",
+     "text": "From December 4 at 4:00 p.m. to December 5 at 8:00 p.m. PST (GMT −8), the daily Remote Raid limit will increase from 10 to 20"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2× Max Particles from exploring*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "1/4 Adventuring distance to receive Max Particles**"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "2× XP from Max Battles"
+    }
+   ],
+   "fetchedAt": "2026-12-05T18:13:38Z",
+   "moves": [],
+   "notes": [
+    "The following bonuses will be active on December 5, 2026, from 12:00 a.m. to 5:00 p.m. local time.",
+    "*Trainers can collect Max Particles via the Nearby menu each day by exploring. Adventure Sync can help make sure your distance counts! Keep an eye on the Nearby menu for the icon that shows when Max Particles are ready to collect.",
+    "**For these bonuses to apply, Trainers must first collect all Max Particles available in the Nearby menu.",
+    "This Timed Research will be effective on Saturday, December 5, 2026, from 2:00 p.m. to 5:00 p.m. local time."
+   ],
+   "spawns": []
+  },
+  "go-pass-december-2026": {
+   "bonuses": [
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "1.5× XP from increasing Friendship levels"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Friendship bonus damage in raids"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 40 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 125 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold 10 more Gifts in your Item Bag"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Daily Adventure Incense duration"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Increased XP and Stardust from hatching Eggs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 50 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 150 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold up to 20 more Gifts in your Item Bag"
+    }
+   ],
+   "fetchedAt": "2026-12-05T18:13:56Z",
+   "moves": [],
+   "notes": [
+    "Upgrade to the GO Pass Deluxe to strengthen the following bonus:"
+   ],
+   "spawns": []
+  },
+  "max-mondays-2026-12-07": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:40Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "max-mondays-2026-12-14": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:49Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "mega-gengar-in-mega-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:51Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "mega-slowbro-in-mega-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:43Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "minior-showers-geminids-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Increased Stardust for catching Minior"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day"
+    }
+   ],
+   "fetchedAt": "2026-12-05T18:13:54Z",
+   "moves": [],
+   "notes": [],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2>",
+   "spawns": [
+    {
+     "context": [
+      "You may encounter Minior in its Meteor Form in the wild during the event. You’ll receive 1,000 Stardust for catching Minior ."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_000_uk_n_00000000_f_n.png",
+       "name": "Minior (Meteor Form)",
+       "shiny": false
+      }
+     ],
+     "section": "Wild Encounters"
+    }
+   ]
+  },
+  "pokemon-champions-celebration-5-star-raid-battles-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:53Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "pokemon-champions-celebration-event-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Increased chance to encounter Kecleon at PokéStops"
+    },
+    {
+     "section": "Bonuses",
+     "text": "7× GO Transporter Energy gained per hour to send a Pokémon from Pokémon GO to Pokémon HOME"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2× Candy for catching Pokémon*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "3,000 additional XP from completing Raid Battles"
+    },
+    {
+     "section": "Bonuses",
+     "text": "GO Pass Deluxe: Receive up to two free Raid Passes per day from spinning Gym Photo Discs"
+    }
+   ],
+   "fetchedAt": "2026-12-05T18:13:48Z",
+   "moves": [
+    {
+     "section": "Featured Pokémon and Rewards",
+     "text": "Elite Charged TM"
+    }
+   ],
+   "notes": [
+    "Reach Major Milestones on your event GO Pass to unlock the following bonuses.",
+    "Upgrade to the GO Pass Deluxe to also get the following bonus:",
+    "Keep an eye out for additional bonus tasks for this GO Pass during the event!"
+   ],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2>",
+   "spawns": [
+    {
+     "context": [
+      "During the event, Trainers may encounter the following Pokémon and more in the wild."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_004_00.png",
+       "name": "Charmander",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_396_00.png",
+       "name": "Starly",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.icon.png",
+       "name": "Grookey",
+       "shiny": true
+      }
+     ],
+     "section": "Wild Encounters"
+    },
+    {
+     "context": [
+      "If you’re lucky, you might even encounter the following and others!"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_359_00.png",
+       "name": "Absol",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00.png",
+       "name": "Gible",
+       "shiny": true
+      }
+     ],
+     "section": "Wild Encounters"
+    }
+   ]
+  },
+  "pokemon-x-adidas-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:58Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "pokemonspotlighthour2026-12-10": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:46Z",
+   "moves": [],
+   "notes": [],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2><p>The following Pokémon will appear more frequently in the wild.</p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img normal\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_396_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Starly</div></li></ul>",
+   "spawns": [
+    {
+     "context": [
+      "The following Pokémon will appear more frequently in the wild."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_396_00.png",
+       "name": "Starly",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    }
+   ]
+  },
+  "raidhour20261209": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:45Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "regidrago-in-5-star-raid-battles-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:44Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "season-25-daydream-destinations": {
+   "bonuses": [
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased XP from going up a Friendship level"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "2× Friendship bonus damage in raids"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased limits on opening Gifts, receiving Gifts from PokéStop and Gym Photo Discs, and storing Gifts"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "2× Daily Adventure Incense duration"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased XP and Stardust from hatching Eggs"
+    }
+   ],
+   "fetchedAt": "2026-12-05T18:13:59Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "shadow-dialga-in-shadow-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-05T18:13:57Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "tropical-paradise-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "2× Raid XP"
+    },
+    {
+     "section": "Bonuses",
+     "text": "5× Mega Energy for exploring with Slowpoke, Slowbro, or Slowking as your buddy after Mega Evolving Slowbro at least once"
+    }
+   ],
+   "fetchedAt": "2026-12-05T18:13:39Z",
+   "moves": [
+    {
+     "section": "Attack Availability Update",
+     "text": "Starting with this event, Pyukumuku can learn the Fast Attack"
+    },
+    {
+     "section": "Attack Availability Update",
+     "text": "Soak"
+    },
+    {
+     "section": "Attack Availability Update",
+     "text": "."
+    },
+    {
+     "section": "Attack Availability Update",
+     "text": "Trainer Battles:"
+    },
+    {
+     "section": "Attack Availability Update",
+     "text": "6 power"
+    },
+    {
+     "section": "Attack Availability Update",
+     "text": "Raid Battles:"
+    },
+    {
+     "section": "Attack Availability Update",
+     "text": "Starting with this event, Pyukumuku can learn the Fast Attack Soak ."
+    }
+   ],
+   "notes": [],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2><p>The following Pokémon will appear in the wild, along with other event-themed Pokémon.</p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\"><div class=\"pkmn-list-img pokemon-cutout water pokemon-cutout--sprite\"><img alt=\"Slowpoke\" loading=\"lazy\" src=\"https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_079_00.png\"/><span aria-label=\"Can be Shiny\" class=\"pokemon-cutout-shiny\" role=\"img\"><svg aria-hidden=\"true\" viewbox=\"0 0 250 250\"><use href=\"#shiny-icon\"></use></svg></span></div><div class=\"pkmn-name\">Slowpoke</div></li><li class=\"pkmn-list-item\"><div class=\"pkmn-list-img pokemon-cutout water pokemon-cutout--sprite\"><img alt=\"Shellder\" loading=\"lazy\" src=\"https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_090_00.png\"/><span aria-label=\"Can be Shiny\" class=\"pokemon-cutout-shiny\" role=\"img\"><svg aria-hidden=\"true\" viewbox=\"0 0 250 250\"><use hre<p>You might even encounter Snorlax!</p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\"><div class=\"pkmn-list-img pokemon-cutout normal pokemon-cutout--sprite\"><img alt=\"Snorlax\" loading=\"lazy\" src=\"https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_143_00.png\"/><span aria-label=\"Can be Shiny\" class=\"pokemon-cutout-shiny\" role=\"img\"><svg aria-hidden=\"true\" viewbox=\"0 0 250 250\"><use href=\"#shiny-icon\"></use></svg></span></div><div class=\"pkmn-name\">Snorlax</div></li></ul><p>Additional Pokémon will be featured at different times during the event.</p><h3 id=\"december-4-at-1000-am-to-december-7-at-800-pm-local-time\">December 4 at 10:00 a.m. to December 7 at 8:00 p.m. local time</h3><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\"><div class=\"pkmn-list-img pokemon-cutout grass pokemon-cutout--sprite\"><img alt=\"Hoppip\" loading=\"lazy\" src=\"https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_187_00.png\"/><span aria-label=\"Can be Shiny\" class=\"pokemon-cutout-shiny\" role=\"img\"><svg aria-hidden=\"true\" viewbox=\"0 0 250 250\"><use href=\"#shiny-icon\"></use></svg></span></div><div class=\"pkmn-name\">Hoppip</div></li><li class=\"pkmn-list-item\"><div class=\"pkmn-list-img pokemon-cutout water pokemon-cutout--sprite\"><img alt=\"Lotad\" loading=\"lazy\" src=\"https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_270_00.png\"/><span aria-label=\"Can be Shiny\" class=\"pokemon-cutout-shiny\" role=\"img\"><svg aria-hidden=\"true\"",
+   "spawns": [
+    {
+     "context": [
+      "The following Pokémon will appear in the wild, along with other event-themed Pokémon."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_079_00.png",
+       "name": "Slowpoke",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_090_00.png",
+       "name": "Shellder",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_278_00.png",
+       "name": "Wingull",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_287_00.png",
+       "name": "Slakoth",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm722.icon.png",
+       "name": "Rowlet",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm725.icon.png",
+       "name": "Litten",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm728.icon.png",
+       "name": "Popplio",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm769.icon.png",
+       "name": "Sandygast",
+       "shiny": false
+      }
+     ],
+     "section": "Spawns"
+    },
+    {
+     "context": [
+      "You might even encounter Snorlax!"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_143_00.png",
+       "name": "Snorlax",
+       "shiny": false
+      }
+     ],
+     "section": "Spawns"
+    },
+    {
+     "context": [
+      "Additional Pokémon will be featured at different times during the event.",
+      "December 4 at 10:00 a.m. to December 7 at 8:00 p.m. local time"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_187_00.png",
+       "name": "Hoppip",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_270_00.png",
+       "name": "Lotad",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_285_00.png",
+       "name": "Shroomish",
+       "shiny": false
+      }
+     ],
+     "section": "Spawns"
+    },
+    {
+     "context": [
+      "You might even encounter Alolan Exeggutor!"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pokemon_icon_103_61.png",
+       "name": "Alolan Exeggutor",
+       "shiny": false
+      }
+     ],
+     "section": "Spawns"
+    }
+   ]
+  }
+ },
+ "updatedAt": "2026-12-05T18:13:59Z"
+}
