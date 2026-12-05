@@ -165,6 +165,12 @@ function untilHtml(b, now = Date.now()){
   const rest = days >= 1 ? `あと${days}日` : hours >= 1 ? `あと${hours}時間` : "まもなく終了";
   return `<div class="until${left < 86400000 ? " soon" : ""}">⏰ ${fmtDT(tOf(sp.end))}まで（${rest}）</div>`;
 }
+/** レイドアワーなどの時間。0:00〜23:59 は時間がまだ発表されていない仮の値（LeekDuck が日付だけ先に載せる）とみなす */
+function timeText(x){
+  const s = new Date(tOf(x.start)), e = new Date(tOf(x.end));
+  if (s.getHours() === 0 && s.getMinutes() === 0 && e.getHours() === 23 && e.getMinutes() === 59) return `${fmtD(s)}（時間はまだ発表されていません）`;
+  return `${fmtDT(s.getTime())}〜${fmtT(e)}`;
+}
 const TIER_JA = (x) => /Shadow/i.test(x.tier || "") ? "シャドウ★5" : /Mega|Primal/i.test(x.tier || "") ? "メガ" : /Elite/i.test(x.tier || "") ? "エリート" : (x.tier || "").match(/(\d)-Star/) ? `★${(x.tier || "").match(/(\d)-Star/)[1]}` : "";
 /** これからのレイド（まだ始まっていないもの）を、始まる日ごとにまとめる */
 function scheduleHtml(now = Date.now()){
@@ -204,7 +210,7 @@ function scheduleHtml(now = Date.now()){
         const label = {"raid-hour": "レイドアワー", "raid-day": "レイド・デイ", "raid-weekend": "レイド・ウィークエンド", "elite-raids": "エリートレイド"}[x.type] || "レイド";
         const nm = translateName({name: x.name, type: x.type});
         html += `<div class="nb">${nm.includes(label) ? "" : `<span class="tier te">${label}</span>`}<span class="nn">⏱ ${esc(nm)}</span>
-          <div class="nt">${esc(fmtDT(tOf(x.start)))}〜${esc(fmtT(new Date(tOf(x.end))))}${x.type === "raid-hour" ? " ・ ジムに★5レイドがたくさん出ます" : ""}</div></div>`;
+          <div class="nt">${esc(timeText(x))}${x.type === "raid-hour" ? " ・ ジムに★5レイドがたくさん出ます" : ""}</div></div>`;
       }
     }
     html += `</div>`;
