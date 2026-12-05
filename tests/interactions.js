@@ -356,6 +356,10 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     check('research: ハイパーボールはグレー', r.rw.some(x => /ハイパーボール/.test(x.t) && x.low), JSON.stringify(r.rw));
     check('research: パッチールはグレー', r.rw.some(x => /パッチール/.test(x.t) && x.low), JSON.stringify(r.rw));
     check('research: 金のズリのみはグレーにしない', r.rw.some(x => /金のズリのみ/.test(x.t) && !x.low), JSON.stringify(r.rw));
+    // 12/6：手間の説明に括弧が二重にならない（「（強化するだけ（ほしのすなを使う））」など）
+    await p.evaluate(() => { CATS_DATA = null; }); await p.reload(); await p.waitForTimeout(1500);
+    const nested = await p.$$eval('.meta', es => es.map(e => e.innerText).filter(t => /（[^（）]*（[^（）]*）[^（）]*）/.test(t)));
+    check('research: 手間・見返りの説明に二重の括弧が無い', !nested.length, nested.slice(0, 2).join(' / '));
     // 11/28：日付つきのイベントの見出し（「Twilight Wishes - November 26–30」）
     const sd = await p.evaluate(() => {
       const now = new Date(2026, 10, 28);
