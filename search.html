@@ -127,8 +127,12 @@ function search(q){
   if (!n) return [];
   const hits = [];
   for (const sp of SPECIES){
-    const ja = norm(sp.ja), en = norm(sp.name);
-    const score = ja === n || en === n ? 0 : ja.startsWith(n) || en.startsWith(n) ? 1 : ja.includes(n) || en.includes(n) ? 2 : 9;
+    let ja = norm(sp.ja);
+    const en = norm(sp.name);
+    // 「メガ」「シャドウ」「ゲンシ」の付いた名前は、途中一致を名前の部分だけで見る（「ガブ」で「メ"ガブ"リガロン」が出ないように）
+    const pm = sp.ja.match(/^(メガ|シャドウ|ゲンシ)(.+)$/);
+    const jaIn = pm && !n.startsWith(norm(pm[1])) ? norm(pm[2]) : ja;
+    const score = ja === n || en === n ? 0 : ja.startsWith(n) || en.startsWith(n) ? 1 : jaIn.includes(n) || en.includes(n) ? 2 : 9;
     if (score < 9) hits.push([score, sp]);
   }
   hits.sort((a, b) => a[0] - b[0] || a[1].dex - b[1].dex || a[1].id.length - b[1].id.length);

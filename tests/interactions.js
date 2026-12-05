@@ -128,6 +128,9 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
       const t = await p.$eval('#main', e => e.innerText);
       check(`search: ${id} の地域限定・進化の表示`, (!want || want.test(t)) && (!ng || !ng.test(t)), t.slice(0, 80));
     }
+    // 12/6：「ガブ」で「メ"ガブ"リガロン」が候補に出ない
+    const gab = await p.evaluate(() => search('ガブ').map(x => x.ja));
+    check('search: 「ガブ」でメガブリガロンが出ない', gab.length && !gab.some(x => /ブリガロン/.test(x)), gab.join(','));
     // 11/30：シャドウのポケモンは、シャドウのままの使い道を活躍の場にし、メガシンカは「リトレーンすると」に分ける
     for (const id of ['gardevoir_shadow', 'gallade_shadow']) {
       await p.evaluate(i => show(i), id); await p.waitForTimeout(150);
