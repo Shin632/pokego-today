@@ -9,11 +9,11 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const CACHE = path.join(__dirname, '.cache');
 const FILES = {
-  'ScrapedDuck/data/events.json': 'sd_events.json', 'ScrapedDuck/data/research.json': 'sd_research.json',
+  'ScrapedDuck/data/events.json': 'sd_events.json', 'ScrapedDuck/data/research.json': 'sd_research.json', 'ScrapedDuck/data/eggs.json': 'sd_eggs.json',
   '/data/bonuses.json': 'bonuses.json', '/data/research.json': 'research.json', '/data/rankings.json': 'rankings.json',
   '/data/megas.json': 'megas.json', '/data/raids.json': 'raids.json', '/data/pokedex.json': 'pokedex.json', '/data/gbl.json': 'gbl.json',
 };
-const PAGES = ['index.html', 'search.html', 'iv.html', 'spawns.html', 'raids.html', 'rocket.html', 'research.html', 'gbl.html', 'shop.html', 'ranks.html'];
+const PAGES = ['index.html', 'search.html', 'iv.html', 'spawns.html', 'eggs.html', 'shiny.html', 'raids.html', 'rocket.html', 'research.html', 'gbl.html', 'shop.html', 'ranks.html'];
 const fails = [], passes = [];
 function check(name, ok, detail = '') { (ok ? passes : fails).push(name + (ok ? '' : ` → ${detail}`)); }
 

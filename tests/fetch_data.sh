@@ -10,4 +10,5 @@ for f in bonuses research rankings megas raids pokedex gbl; do
 done
 curl -fsS -o .cache/sd_events.json "$S/events.json" || echo "取得失敗: events"
 curl -fsS -o .cache/sd_research.json "$S/research.json" || echo "取得失敗: sd research"
+curl -fsS -o .cache/sd_eggs.json "$S/eggs.json" || echo "取得失敗: eggs"
 ls -la .cache

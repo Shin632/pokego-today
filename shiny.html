@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6feb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>色違いを狙えるポケモン｜今日のポケGOイベント</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#ffffff;--text:#14171c;--sub:#5b6472;--line:#e3e7ee;--accent:#1f6feb;--muted:#9aa3b1;--radius:14px}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1115;--panel:#1a1d24;--text:#eceff4;--sub:#a3acba;--line:#2b303a;--muted:#6c7584}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+.nav{display:flex;gap:8px;margin:2px 0 6px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px}
+.nav a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 2px 4px}
+h1{font-size:20px;margin:0}
+.lead{font-size:13px;color:var(--sub);margin:2px 0 0}
+.btn{appearance:none;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn[disabled]{opacity:.5}
+.notice{background:#fff4d6;color:#6b4b00;border-radius:10px;padding:8px 12px;font-size:13px;margin:8px 0}
+.notice.err{background:#ffe1e1;color:#8a1c1c}
+@media (prefers-color-scheme: dark){.notice{background:#3a2f12;color:#f3d999}.notice.err{background:#3f1a1a;color:#ffb4b4}}
+section{margin-top:16px}
+section>h2{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.count{font-size:12px;font-weight:500;color:var(--sub)}
+.sub2{font-size:12px;color:var(--sub);margin:-4px 2px 8px}
+/* ピックアップ */
+.pick{display:grid;gap:8px}
+.megas{display:grid;gap:8px}
+.mrow{background:var(--panel);border:1px solid var(--line);border-left:4px solid #8e4ec6;border-radius:12px;padding:9px 11px}
+.mname{font-weight:800;font-size:15px}
+.mtypes{font-size:12px;font-weight:700;color:#7c3aed;margin-left:6px}
+@media (prefers-color-scheme: dark){.mtypes{color:#c4b5fd}}
+.mtg{font-size:13px;margin-top:3px;line-height:1.5}
+.msub{font-size:12px;color:var(--sub);margin-top:2px}
+.pc{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;background:linear-gradient(135deg,#fff8e6,var(--panel) 70%);border:2px solid #f5b83d;border-radius:var(--radius);padding:9px 11px}
+@media (prefers-color-scheme: dark){.pc{background:linear-gradient(135deg,#2f2614,var(--panel) 70%);border-color:#a7731c}}
+.pc.rare{background:linear-gradient(135deg,#f1ebff,var(--panel) 70%);border-color:#8b5cf6}
+@media (prefers-color-scheme: dark){.pc.rare{background:linear-gradient(135deg,#251c3d,var(--panel) 70%);border-color:#6d48c9}}
+.pc img{width:56px;height:56px;object-fit:contain}
+.pc .ph{width:56px;height:56px;border-radius:12px;background:var(--bg)}
+.pn{font-size:17px;font-weight:800;line-height:1.3}
+.why{font-size:12.5px;margin-top:1px}
+.src{font-size:11.5px;color:var(--sub);margin-top:2px}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.b-hit{background:#ffe3a3;color:#7a4a00}
+.b-rare{background:#e9ddff;color:#5b21b6}
+.b-time{background:#dbeafe;color:#1e40af}
+@media (prefers-color-scheme: dark){.b-hit{background:#5a3f0b;color:#ffd27a}.b-rare{background:#3b2a66;color:#d8c8ff}.b-time{background:#1e2f55;color:#bcd2ff}}
+.timeln{font-size:12px;color:#1e40af;margin-top:2px}
+@media (prefers-color-scheme: dark){.timeln{color:#9dbbff}}
+/* その他 */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ch{display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px 9px 3px 4px;font-size:13px;line-height:1.25}
+.ch img{width:30px;height:30px;object-fit:contain}
+.ch.noimg{padding-left:9px}
+.ch.miss{opacity:.42;filter:grayscale(1)}
+.ch .t{display:block;font-size:10.5px;color:#1e40af}
+@media (prefers-color-scheme: dark){.ch .t{color:#9dbbff}}
+.sh{font-size:11px}
+.legend{font-size:11.5px;color:var(--sub);margin:6px 2px 0}
+.empty{color:var(--sub);font-size:14px;background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius);padding:14px;text-align:center}
+details.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-top:16px}
+details.box>summary{cursor:pointer;font-weight:700}
+.crit{font-size:13px;line-height:1.7;margin:8px 0 0;padding-left:1.2em}
+footer{margin-top:24px;font-size:12px;color:var(--sub);line-height:1.7}
+footer a{color:var(--sub)}
+
+/* PCなど画面が広いときは、横スクロールではなく折り返して全部見せる（マウスでは横スクロールしにくいため） */
+@media (min-width: 600px){
+  .nav, .chips, .days{flex-wrap:wrap; overflow-x:visible}
+}
+/* 押しやすさ：開閉ボタン・リンクの押せる範囲を広げる（高さ40px前後） */
+details.box>summary{padding:10px 0}
+
+/* 色違い */
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.fb{appearance:none;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer}
+.fb.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.sl{display:grid;gap:8px;margin-top:8px}
+.sc{display:grid;grid-template-columns:44px 1fr;gap:9px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.sc.boost{border:2px solid #f5b83d;background:linear-gradient(135deg,#fff8e6,var(--panel) 70%)}
+@media (prefers-color-scheme: dark){.sc.boost{background:linear-gradient(135deg,#2f2614,var(--panel) 70%);border-color:#a7731c}}
+.sc img{width:44px;height:44px;object-fit:contain}
+.sc .ph{width:44px;height:44px;border-radius:10px;background:var(--bg)}
+.sn{font-weight:800;font-size:15px}
+.rt{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.ro{font-size:11.5px;border-radius:6px;padding:1px 7px;background:var(--bg);border:1px solid var(--line)}
+.ro.w{border-color:#86efac}.ro.r{border-color:#fca5a5}.ro.e{border-color:#fcd34d}.ro.q{border-color:#93c5fd}
+.ro.up{background:#ffe3a3;color:#7a4a00;border-color:#f5b83d;font-weight:700}
+@media (prefers-color-scheme: dark){.ro.up{background:#5a3f0b;color:#ffd27a}}
+.jw{font-size:11.5px;color:var(--sub);margin-top:2px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><a href="index.html">📅 イベント</a><a href="search.html">🔍 検索</a><a href="iv.html">⚖️ 育成判定</a><a href="spawns.html">🌿 野生</a><a href="eggs.html">🥚 タマゴ</a><a href="shiny.html" class="cur">✨ 色違い</a><a href="raids.html">🐉 レイド</a><a href="rocket.html">🚀 ロケット団</a><a href="research.html">📋 リサーチ</a><a href="gbl.html">⚔️ バトルリーグ</a><a href="shop.html">🛒 ボックス判定</a><a href="ranks.html">🏆 育成TOP10</a></nav>
+  <header class="top">
+    <div><h1>今、色違いを狙えるポケモン</h1><p class="lead">野生（イベント）・レイド・タマゴ・リサーチで今色違いが出るポケモンを、まとめて一覧に</p></div>
+    <button class="btn" id="reload" type="button">↻ 更新</button>
+  </header>
+  <div id="notice"></div>
+  <div id="stale"></div>
+  <div class="fl" id="filters"></div>
+  <main id="main"><div class="empty">読み込み中…</div></main>
+
+  <details class="box">
+    <summary>見方</summary>
+    <ul class="crit">
+      <li><b>色違いが出やすい（黄色の枠）</b>：コミュニティ・デイの主役と、イベントのボーナスに「色違いが出やすい」と書かれているものです。確率そのものは公開されていないことが多いので、数字は出していません。</li>
+      <li><b>入手方法の色</b>：緑＝野生（今開催中か今日このあと始まるイベント）、赤＝レイド、黄＝タマゴ、青＝フィールドリサーチ。</li>
+      <li><b>🎯</b>：野生ページと同じ基準で「捕まえるべき」ポケモンです（色違いかどうかとは別に、育てて役立つもの）。</li>
+      <li>色違いが出るかどうかは LeekDuck の印（色違いあり）によります。ふだんの野生（イベント以外）は調べていません。</li>
+    </ul>
+  </details>
+  <footer>
+    <div>※ 非公式のファンツールです。イベント・レイド・タマゴ・リサーチの情報は <a href="https://leekduck.com/" target="_blank" rel="noopener">LeekDuck</a> の内容を <a href="https://github.com/bigfoott/ScrapedDuck" target="_blank" rel="noopener">ScrapedDuck</a> 経由で取得しています。</div>
+    <div id="lastUpdated"></div>
+  </footer>
+</div>
+
+<script src="names-ja.js"></script>
+<script src="common.js"></script>
+<script>
+"use strict";
+const SD = "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/";
+const D = "https://raw.githubusercontent.com/Shin632/pokego-today/data/";
+const KINDS = [["all", "すべて"], ["w", "🌿 野生"], ["r", "🐉 レイド"], ["e", "🥚 タマゴ"], ["q", "📋 リサーチ"]];
+let filter = "all", SRC = {}, fetchedAt = null;
+
+async function getJson(url){
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 15000);
+  try { const r = await fetch(url, {cache: "no-cache", signal: ctl.signal}); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
+  finally { clearTimeout(timer); }
+}
+function parseTime(s){
+  if (!s) return null;
+  if (/Z$|[+-]\d{2}:?\d{2}$/.test(s)){ const d = new Date(s); return isNaN(d) ? null : d; }
+  const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) : null;
+}
+// レイドのメガ・ゲンシは、捕まえると元の姿なので、元の姿としてまとめる。シャドウは別のポケモンとして扱う
+const baseName = (n) => String(n || "").replace(/^(Mega|Primal) /, "").replace(/ [XY]$/, "").replace(/ \d+$/, "").trim();
+const SHINY_UP_RE = /(increased|boosted|higher|better)[^.]*shiny|shiny[^.]*(rate|chance|odds)[^.]*(increased|boosted|higher)/i;
+
+function collect(now = new Date()){
+  const mons = new Map();
+  const add = (name, image, route) => {
+    const k = baseName(name);
+    if (!mons.has(k)) mons.set(k, {name: k, image: safeUrl(image), routes: []});
+    const m = mons.get(k);
+    if (!m.image && image) m.image = safeUrl(image);
+    if (!m.routes.some(r => r.kind === route.kind && r.text === route.text)) m.routes.push(route);
+  };
+  // 野生（イベント）：今開催中か、今日このあと始まるもの
+  const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const evById = {};
+  for (const e of SRC.events || []) evById[e.eventID] = e;
+  for (const [id, b] of Object.entries((SRC.bonuses && SRC.bonuses.events) || {})){
+    const e = evById[id];
+    if (!e || !Array.isArray(b.spawns)) continue;
+    const s = parseTime(e.start), en = parseTime(e.end);
+    if (!s || !en || en <= now || s >= todayEnd) continue;
+    const evName = translateName({name: e.name, type: e.eventType});
+    const texts = [...(b.bonuses || []).map(x => x.text), ...(b.notes || []), ...b.spawns.flatMap(g => g.context || [])].join(" ");
+    const cd = e.eventType === "community-day";
+    const up = cd || SHINY_UP_RE.test(texts);
+    for (const g of b.spawns) for (const p of g.pokemon || []){
+      if (!p.shiny) continue;
+      add(p.name, p.image, {kind: "w", text: `野生：${evName}${s > now ? `（${fmtT(s)}から）` : ""}`, up});
+    }
+  }
+  // レイド（★5・メガ・シャドウ）
+  for (const b of (SRC.raids && SRC.raids.bosses) || []){
+    if (!b.shiny) continue;
+    const tier = /Shadow/i.test(b.tier) || b.shadow ? "シャドウレイド" : b.mega ? "メガレイド" : "★5レイド";
+    add(b.name, b.image, {kind: "r", text: tier, up: false});
+  }
+  // タマゴ
+  for (const p of SRC.eggs || []){
+    if (!p.canBeShiny) continue;
+    add(p.name, p.image, {kind: "e", text: `タマゴ（${String(p.eggType).replace(/\s+km$/, "km")}${p.isAdventureSync ? "・冒険モードの報酬" : ""}）`, up: false});
+  }
+  // フィールドリサーチ
+  for (const c of (SRC.research && SRC.research.categories) || []){
+    if (c.end && parseTime(c.end) && parseTime(c.end) < now) continue;
+    for (const t of c.tasks || []) for (const r of t.rewards || []){
+      if (r.type !== "encounter" || !r.shiny) continue;
+      add(r.name, r.image, {kind: "q", text: `リサーチ：${translateTask(t.text).ja}`, up: false});
+    }
+  }
+  for (const m of mons.values()){
+    m.up = m.routes.some(r => r.up);
+    m.j = SRC.megas ? judgeMon(m.name, SRC.megas, false) : {cls: "", why: []};
+  }
+  return [...mons.values()];
+}
+function render(){
+  document.getElementById("filters").innerHTML = KINDS.map(([k, l]) => `<button type="button" class="fb${k === filter ? " sel" : ""}" data-f="${k}">${l}</button>`).join("");
+  document.getElementById("lastUpdated").textContent = fetchedAt ? `データ取得：${fmtD(fetchedAt)} ${fmtT(fetchedAt)}` : "";
+  const dates = [SRC.bonuses && SRC.bonuses.updatedAt, SRC.raids && SRC.raids.generatedAt, SRC.research && SRC.research.updatedAt].filter(Boolean).map(d => new Date(d)).filter(d => !isNaN(d));
+  showStale(dates.length ? staleText(new Date(Math.max(...dates)), 12, "イベント・レイド・リサーチの情報") : "");
+  const main = document.getElementById("main");
+  if (!SRC.loaded) return;
+  let list = collect().filter(m => filter === "all" || m.routes.some(r => r.kind === filter));
+  if (filter !== "all") list.forEach(m => m.shown = m.routes.filter(r => r.kind === filter)); else list.forEach(m => m.shown = m.routes);
+  list.sort((a, b) => (b.up - a.up) || ((b.j.cls === "hit") - (a.j.cls === "hit")) || (b.routes.length - a.routes.length) || nameJa(a.name).localeCompare(nameJa(b.name), "ja"));
+  if (!list.length){ main.innerHTML = `<div class="empty">今この方法で色違いを狙えるポケモンは見つかりませんでした</div>`; return; }
+  const up = list.filter(m => m.up), hit = list.filter(m => !m.up && m.j.cls === "hit"), rest = list.filter(m => !m.up && m.j.cls !== "hit");
+  const card = (m) => `<div class="sc${m.up ? " boost" : ""}">${m.image ? `<img src="${esc(m.image)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph></div>'">` : `<div class="ph"></div>`}
+    <div><div class="sn">${m.j.cls === "hit" ? "🎯 " : ""}${esc(nameJa(m.name.replace(/^Shadow (.+)$/, "$1 (Shadow)").replace(/^(Alolan|Galarian|Hisuian|Paldean) (.+)$/, "$2 ($1)")))}✨${m.up ? ` <span class="ro up">色違いが出やすい</span>` : ""}</div>
+    <div class="rt">${m.shown.map(r => `<span class="ro ${r.kind}">${esc(r.text)}</span>`).join("")}</div>
+    ${m.j.cls === "hit" && m.j.why.length ? `<div class="jw">${esc(m.j.why[0])}</div>` : ""}</div></div>`;
+  main.innerHTML = `<div class="sub2" style="margin:6px 2px">${list.length}種類（色違いが出やすいもの ${up.length}種類）</div>` +
+    (up.length ? `<section><h2>✨ 色違いが出やすい</h2><div class="sl">${up.map(card).join("")}</div></section>` : "") +
+    (hit.length ? `<section><h2>🎯 育てても役立つ色違い <span class="count">${hit.length}種類</span></h2><div class="sl">${hit.map(card).join("")}</div></section>` : "") +
+    (rest.length ? `<details class="box"><summary>そのほかの色違いが出るポケモン（${rest.length}種類）</summary><div class="sl">${rest.map(card).join("")}</div></details>` : "");
+}
+async function refresh(){
+  const btn = document.getElementById("reload"); btn.disabled = true; btn.textContent = "更新中…";
+  const keep = (k) => (d) => d;
+  const [ev, bo, ra, eg, re, me] = await Promise.all([
+    fetchWithCache("pogo-shiny-events-v1", () => getJson(SD + "events.json"), d => Array.isArray(d)),
+    fetchWithCache("pogo-bonuses-cache-v1", () => getJson(D + "bonuses.json"), d => d && d.events),
+    fetchWithCache("pogo-raids-cache-v1", () => getJson(D + "raids.json"), d => d && Array.isArray(d.bosses)),
+    fetchWithCache("pogo-eggs-cache-v1", () => getJson(SD + "eggs.json"), d => Array.isArray(d), x => x && x.data, d => ({data: d, at: Date.now()})),
+    fetchWithCache("pogo-research-cache-v1", () => getJson(D + "research.json"), d => d && Array.isArray(d.categories)),
+    fetchWithCache("pogo-megas-cache-v1", () => getJson(D + "megas.json"), d => d && d.evoUse),
+  ]);
+  SRC = {events: ev.data, bonuses: bo.data, raids: ra.data, eggs: eg.data, research: re.data, megas: me.data, loaded: true};
+  fetchedAt = new Date();
+  const miss = [[ev, "イベント"], [ra, "レイド"], [eg, "タマゴ"], [re, "リサーチ"]].filter(([x]) => !x.data).map(([, n]) => n);
+  const cached = [ev, bo, ra, eg, re].some(x => x.cached);
+  document.getElementById("notice").innerHTML = miss.length === 4 ? `<div class="notice err">データを取得できませんでした。「更新」を押してください。</div>`
+    : (miss.length ? `<div class="notice">${miss.join("・")}のデータを読み込めなかったため、その分は出ていません。</div>` : "") + (cached ? `<div class="notice">一部、前回取得したデータを表示しています。</div>` : "");
+  if (miss.length === 4){ SRC.loaded = false; document.getElementById("main").innerHTML = ""; }
+  btn.disabled = false; btn.textContent = "↻ 更新";
+  render();
+}
+document.getElementById("filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b){ filter = b.dataset.f; render(); } });
+document.getElementById("reload").addEventListener("click", refresh);
+refresh();
+</script>
+</body>
+</html>

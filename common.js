@@ -13,6 +13,7 @@ const FORM_WORDS = {
   "Dawn Wings":"あかつきのつばさ","Dusk Mane":"たそがれのたてがみ","Ultra":"ウルトラ",
   "Black":"ブラック","White":"ホワイト","Kyurem":"キュレム",
   "Busted":"ばれたすがた","Disguised":"ばけたすがた",
+  "White Striped":"しろすじのすがた","Red Striped":"あかすじのすがた","Blue Striped":"あおすじのすがた",
 };
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
 let MON_RE = null;
@@ -73,7 +74,7 @@ const FORMS = {
   "Black": ["pre", "ブラック"], "White": ["pre", "ホワイト"],
   "Alolan": ["suf", "アローラ"], "Galarian": ["suf", "ガラル"], "Hisuian": ["suf", "ヒスイ"], "Paldean": ["suf", "パルデア"],
   "Galarian Standard": ["suf", "ガラル"], "Standard": ["drop"],
-  "Busted": ["suf", "ばれたすがた"], "Disguised": ["suf", "ばけたすがた"],
+  "Busted": ["suf", "ばれたすがた"], "White Striped": ["suf", "しろすじのすがた"], "Red Striped": ["suf", "あかすじのすがた"], "Blue Striped": ["suf", "あおすじのすがた"], "Disguised": ["suf", "ばけたすがた"],
   "Origin": ["suf", "オリジンフォルム"], "Altered": ["suf", "アナザーフォルム"], "Incarnate": ["suf", "けしんフォルム"], "Therian": ["suf", "れいじゅうフォルム"],
   "Dawn Wings": ["suf", "あかつきのつばさ"], "Dusk Mane": ["suf", "たそがれのたてがみ"],
   "Crowned Sword": ["suf", "けんのおう"], "Crowned Shield": ["suf", "たてのおう"],
@@ -390,6 +391,36 @@ function mainMegaForms(dex){
     for (const suf of table[dex] || []) out.push({suffix: suf, game});
   return out;
 }
+// ===== ポケモンの当たり・ハズレ（野生・イベント・タマゴ・色違いのページで共通） =====
+// M：megas.json（evoUse：進化・メガ後の役立ち度、catchDust：捕まえたときのほしのすなが特別に多い分）
+// floor10：個体値が最低10になる入手方法（タマゴ・リサーチ・レイド）なら true。その場合、ジム防衛・スーパー／ハイパーリーグ向きなだけのものは
+//          当たりにしない（個体値が低いほうが良い・野生で捕まえても同じため）。リサーチのページと同じ基準
+const JUDGE = {HIT_U: 0.55, ML_HIT: 30, DUST_HIT: 400};
+const monKeyOf = (n) => String(n || "").replace(/ wearing .*$/i, "").replace(/ \(.*\)$/, "").replace(/ \d+$/, "").trim();
+function judgeMon(name, M, floor10 = false){
+  const k = monKeyOf(name), base = k.replace(/^(Alolan|Galarian|Hisuian|Paldean) /, "");
+  const ev = M && M.evoUse ? M.evoUse[k] || null : null;
+  const prize = PRIZE_MONS.has(base), u = ev ? ev.u : 0, ua = ev ? ev.ua || 0 : 0, pvp = ev && ev.pvp ? ev.pvp : null;
+  const ml = ev && ev.ml && ev.ml.rank <= JUDGE.ML_HIT ? ev.ml : null;
+  const dust = M && M.catchDust ? M.catchDust[k] || 0 : 0;
+  const coll = COLLECTION_ONLY.get(base) || "";
+  const strong = floor10 ? (ua >= JUDGE.HIT_U || !!ml) : u >= JUDGE.HIT_U;
+  const cls = coll ? "miss" : prize || strong || dust >= JUDGE.DUST_HIT ? "hit" : (M && M.evoUse && !prize && u === 0 && !pvp ? "miss" : "");
+  const why = [];
+  if (coll) why.push(coll);
+  if (prize) why.push("人気・貴重なポケモン");
+  if (dust >= JUDGE.DUST_HIT) why.push(`ほしのすな稼ぎ：捕まえたときのほしのすながふつうより +${dust} 多い`);
+  if (floor10){
+    if (ev && ev.useA && ua >= JUDGE.HIT_U) why.push(`${nameJa(ev.bestA)}：${ev.useA}`);
+    if (ml) why.push(`PvP：${nameJa(ml.best)}がマスターリーグ ${ml.rank}位`);
+  } else if (ev && ev.use) why.push(`${nameJa(ev.best)}：${ev.use}`);
+  if (pvp && !(floor10 && ml && pvp.league === "マスターリーグ")) why.push(`PvP：${nameJa(pvp.best)}（${pvp.league} ${pvp.rank}位）`);
+  if (cls === "miss" && !coll) why.push("進化しても育成ランキング上位30位に入らず、PvPでも上位に入らない");
+  const notForTask = floor10 && cls === "" && (u >= JUDGE.HIT_U || (pvp && pvp.league !== "マスターリーグ"));
+  if (notForTask) why.push("ジム防衛やスーパー・ハイパーリーグ向きだが、個体値が最低10なので野生で捕まえた個体のほうが向く");
+  return {cls, why, u, prize, dust, coll, ev, ml, pvp, notForTask};
+}
+
 // ===== 地域限定ポケモン（決まった地域でしか野生で出ない） =====
 // [出る地域, 日本で野生で出るか]。日本："yes" 出る／"no" ふだんは出ない／"varies" 時期で入れ替わる・情報源で食い違う／"part:説明" 一部だけ
 // 2026/11 にウェブ上の複数の攻略サイトで調べた内容（公式の一覧は無い）。サイトによって範囲の書き方が違うものは広めに書いている

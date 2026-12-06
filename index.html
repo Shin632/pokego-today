@@ -107,6 +107,10 @@ section.block>h2 .count{font-size:12px;font-weight:500;color:var(--sub)}
 .mon img{width:26px;height:26px;object-fit:contain}
 .mon .sh{font-size:11px}
 .mon.noimg{padding-left:9px}
+.mon.hit{border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 14%,var(--panel));font-weight:700}
+.mon.miss{opacity:.5}
+.order{margin-top:8px;font-size:13px;line-height:1.55;background:color-mix(in srgb,#f59e0b 9%,var(--panel));border-radius:10px;padding:7px 10px}
+.order .s{display:block;font-size:12px;color:var(--sub)}
 .legacy{margin-top:8px;font-size:13.5px;line-height:1.5;background:color-mix(in srgb,#0ea5e9 10%,transparent);border-left:3px solid #0ea5e9;border-radius:6px;padding:6px 9px}
 .legacy .lw{display:block;font-size:12px;color:var(--sub)}
 .paid.legacy-t{background:#0284c7}
@@ -177,7 +181,7 @@ details.small>summary,details.fold>summary{padding:10px 0}
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav"><a href="index.html" class="cur">📅 イベント</a><a href="search.html">🔍 検索</a><a href="iv.html">⚖️ 育成判定</a><a href="spawns.html">🌿 野生</a><a href="raids.html">🐉 レイド</a><a href="rocket.html">🚀 ロケット団</a><a href="research.html">📋 リサーチ</a><a href="gbl.html">⚔️ バトルリーグ</a><a href="shop.html">🛒 ボックス判定</a><a href="ranks.html">🏆 育成TOP10</a></nav>
+  <nav class="nav"><a href="index.html" class="cur">📅 イベント</a><a href="search.html">🔍 検索</a><a href="iv.html">⚖️ 育成判定</a><a href="spawns.html">🌿 野生</a><a href="eggs.html">🥚 タマゴ</a><a href="shiny.html">✨ 色違い</a><a href="raids.html">🐉 レイド</a><a href="rocket.html">🚀 ロケット団</a><a href="research.html">📋 リサーチ</a><a href="gbl.html">⚔️ バトルリーグ</a><a href="shop.html">🛒 ボックス判定</a><a href="ranks.html">🏆 育成TOP10</a></nav>
   <header class="top">
     <div>
       <h1>今日のポケGOイベント</h1>
@@ -601,15 +605,32 @@ function stateOf(ev, now){
   return "live";
 }
 
-function monChips(list){
+/** ポケモンの札。judge = true なら、野生と同じ基準で 🎯（捕まえるべき）を前に、ハズレをグレーで後ろに並べ、
+ *  4種類以上出るイベント（コミュニティ・デイなど）では「優先して狙う順」も出す */
+function monChips(list, judge = false){
   if (!Array.isArray(list) || !list.length) return "";
   const seen = new Set();
-  const chips = list.filter(p => p && p.name && !seen.has(p.name) && seen.add(p.name)).map(p => {
-    const img = safeUrl(p.image);
+  let ps = list.filter(p => p && p.name && !seen.has(p.name) && seen.add(p.name));
+  const J = new Map();
+  if (judge && MEGAS && MEGAS.evoUse) for (const p of ps) J.set(p.name, judgeMon(p.name, MEGAS, false));
+  const rank = (p) => { const c = (J.get(p.name) || {}).cls; return c === "hit" ? 0 : c === "miss" ? 2 : 1; };
+  if (J.size) ps = ps.map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
+  const chips = ps.map(p => {
+    const img = safeUrl(p.image), j = J.get(p.name);
     const shiny = p.canBeShiny ? `<span class="sh" title="色違いあり">✨</span>` : "";
-    return `<span class="mon${img ? "" : " noimg"}">${img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove();this.parentNode&&this.parentNode.classList.add('noimg')">` : ""}${esc(jaMons(p.name))}${shiny}</span>`;
+    const cls = j && j.cls ? ` ${j.cls}` : "";
+    return `<span class="mon${img ? "" : " noimg"}${cls}"${j && j.why.length ? ` title="${esc(j.why.join(" ／ "))}"` : ""}>${j && j.cls === "hit" ? "🎯" : ""}${img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove();this.parentNode&&this.parentNode.classList.add('noimg')">` : ""}${esc(jaMons(p.name))}${shiny}</span>`;
   });
-  return `<div class="mons">${chips.join("")}</div>`;
+  let order = "";
+  if (J.size && ps.length >= 4){
+    const hits = ps.filter(p => rank(p) === 0), miss = ps.filter(p => rank(p) === 2);
+    // 理由はスマホでも見えるように、名前の後ろに短く書く
+    const short = (p) => { const w = (J.get(p.name).why[0] || "").replace(/^ほしのすな稼ぎ：.*$/, "ほしのすな稼ぎ").replace(/^人気・貴重なポケモン$/, "人気・貴重"); return w ? `${esc(jaMons(p.name))}（${esc(w)}）` : esc(jaMons(p.name)); };
+    order = `<div class="order">${hits.length ? `🎯 <b>優先して狙う順</b>：${hits.slice(0, 5).map(short).join(" → ")}` : "🎯 特に優先して狙うべきポケモンはいません"}` +
+      (miss.length ? `<span class="s">スルーしてよい：${miss.map(p => esc(jaMons(p.name))).join("・")}（育成ランキングにもPvPにも入らない）</span>` : "") +
+      `<span class="s">野生ページと同じ基準です。限定技があるときは、技を覚えられる時間内に進化させるのを忘れずに</span></div>`;
+  }
+  return `<div class="mons">${chips.join("")}</div>${order}`;
 }
 
 // ===== アメを増やすメガシンカのおすすめ =====
@@ -709,8 +730,8 @@ function cardHtml(ev, now, opts = {}){
   let mons = "";
   // シャドウレイドは、元データのボス名に「Shadow」が付いていないことがある（「ディアルガ」とだけ出てしまう）
   if (x.raidbattles && x.raidbattles.bosses) mons += monChips(/Shadow Raids?/i.test(ev.name) ? x.raidbattles.bosses.map(p => p && p.name && !/^Shadow /i.test(p.name) ? {...p, name: "Shadow " + p.name} : p) : x.raidbattles.bosses);
-  if (x.communityday && x.communityday.spawns) mons += monChips(x.communityday.spawns);
-  if (x.spotlight) mons += monChips(x.spotlight.list && x.spotlight.list.length ? x.spotlight.list : [x.spotlight]);
+  if (x.communityday && x.communityday.spawns) mons += monChips(x.communityday.spawns, true);
+  if (x.spotlight) mons += monChips(x.spotlight.list && x.spotlight.list.length ? x.spotlight.list : [x.spotlight], true);
   const megaHtml = st !== "cancel" && st !== "over" ? megaSuggestHtml(ev) : "";
 
   const bl = ev.bonuses || [];

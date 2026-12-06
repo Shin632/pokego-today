@@ -86,7 +86,7 @@ details.box>summary{padding:10px 0}
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav"><a href="index.html">📅 イベント</a><a href="search.html">🔍 検索</a><a href="iv.html">⚖️ 育成判定</a><a href="spawns.html" class="cur">🌿 野生</a><a href="raids.html">🐉 レイド</a><a href="rocket.html">🚀 ロケット団</a><a href="research.html">📋 リサーチ</a><a href="gbl.html">⚔️ バトルリーグ</a><a href="shop.html">🛒 ボックス判定</a><a href="ranks.html">🏆 育成TOP10</a></nav>
+  <nav class="nav"><a href="index.html">📅 イベント</a><a href="search.html">🔍 検索</a><a href="iv.html">⚖️ 育成判定</a><a href="spawns.html" class="cur">🌿 野生</a><a href="eggs.html">🥚 タマゴ</a><a href="shiny.html">✨ 色違い</a><a href="raids.html">🐉 レイド</a><a href="rocket.html">🚀 ロケット団</a><a href="research.html">📋 リサーチ</a><a href="gbl.html">⚔️ バトルリーグ</a><a href="shop.html">🛒 ボックス判定</a><a href="ranks.html">🏆 育成TOP10</a></nav>
   <header class="top">
     <div><h1>今の野生ポケモン</h1><p class="lead">開催中のイベントで野生に出るポケモンと、捕まえるべきポケモン</p></div>
     <button class="btn" id="reload" type="button">↻ 更新</button>
@@ -136,20 +136,10 @@ const T12 = (h, m, ap) => `${(+h % 12) + (/p/i.test(ap) ? 12 : 0)}:${m}`;
 
 // ===== ポケモンの評価（リサーチと同じ基準） =====
 const monKey = (n) => String(n || "").replace(/ \(.*\)$/, "").replace(/ \d+$/, "").trim();
+// 判定そのものは common.js の judgeMon（野生は個体値の下限が無いので floor10 = false）
 function judge(name){
-  const k = monKey(name), base = k.replace(/^(Alolan|Galarian|Hisuian|Paldean) /, "");
-  const ev = MEGAS && MEGAS.evoUse ? MEGAS.evoUse[k] || null : null;
-  const prize = PRIZE_MONS.has(base), u = ev ? ev.u : 0, pvp = ev && ev.pvp;
-  const dust = MEGAS && MEGAS.catchDust ? MEGAS.catchDust[k] || 0 : 0;
-  const coll = COLLECTION_ONLY.get(base) || "";
-  const cls = coll ? "miss" : prize || u >= HIT_U || dust >= DUST_HIT ? "hit" : (MEGAS && MEGAS.evoUse && !prize && u === 0 && !pvp ? "miss" : "");
-  const why = [];
-  if (coll) why.push(coll);
-  if (dust >= DUST_HIT) why.push(`ほしのすな稼ぎ：捕まえたときのほしのすながふつうより +${dust} 多い`);
-  if (ev && ev.use) why.push(`${nameJa(ev.best)}：${ev.use}`);
-  if (prize) why.unshift("人気・貴重なポケモン");
-  if (pvp) why.push(`PvP：${nameJa(pvp.best)}（${pvp.league} ${pvp.rank}位）`);
-  return {cls, why, u, prize};
+  const j = judgeMon(name, MEGAS, false);
+  return {cls: j.cls, why: j.why.filter(w => !/育成ランキング上位30位に入らず/.test(w)), u: j.u, prize: j.prize};
 }
 
 // ===== 出現しにくい・時間帯の読み取り =====

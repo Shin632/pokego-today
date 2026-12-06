@@ -7,7 +7,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const CACHE = path.join(__dirname, '.cache');
 const FILES = {
-  'ScrapedDuck/data/events.json': 'sd_events.json', 'ScrapedDuck/data/research.json': 'sd_research.json',
+  'ScrapedDuck/data/events.json': 'sd_events.json', 'ScrapedDuck/data/research.json': 'sd_research.json', 'ScrapedDuck/data/eggs.json': 'sd_eggs.json',
   '/data/bonuses.json': 'bonuses.json', '/data/research.json': 'research.json', '/data/rankings.json': 'rankings.json',
   '/data/megas.json': 'megas.json', '/data/raids.json': 'raids.json', '/data/pokedex.json': 'pokedex.json', '/data/gbl.json': 'gbl.json',
 };
@@ -312,6 +312,45 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     check('raids: 4つ目の日付からはたたむ', /さらに先の予定/.test(r.folded), r.folded.slice(0, 40));
     check('raids: JavaScriptエラーなし', !p.errors.length, p.errors.join(' / '));
     await close(p, 'raids schedule');
+  }
+
+  // ===== 12/6 追加：タマゴ（A）・色違い（D）・イベントの狙う順（E）・リサーチの説明をたたむ（J） =====
+  {
+    const p = await open(b, 'eggs.html');
+    const t = await p.$eval('#main', e => e.innerText);
+    check('eggs: 距離ごとのタマゴが出る', /1kmのタマゴ/.test(t) && /10kmのタマゴ/.test(t), t.slice(0, 80));
+    check('eggs: 「割る価値」と当たり・ハズレの数が出る', /割る価値：/.test(t) && /種類のうち当たり \d+種類/.test(t), '');
+    check('eggs: ミニリュウ（人気・貴重）が当たり', await p.evaluate(() => [...document.querySelectorAll('.ch.hit')].some(e => /ミニリュウ/.test(e.innerText))), '');
+    check('eggs: おすすめは自分で選べるタマゴから（冒険モードの報酬・ギフト交換は除く）', !/いちばん割る価値が高いのは[^。]*（いつでも冒険モード|いちばん割る価値が高いのは[^。]*ギフト交換/.test(t), (t.match(/いちばん割る価値が高いのは[^。]*/) || [''])[0]);
+    check('eggs: 「1 km」の空白・「〜」だけのCP・英語のフォルム名が無い', !/\d km/.test(t) && !/CP (\d+)〜\1(?!\d)/.test(t) && !/Striped/.test(t), '');
+    check('eggs: JavaScriptエラーなし', !p.errors.length, p.errors.join(' / '));
+    await close(p, 'eggs');
+  }
+  {
+    const p = await open(b, 'shiny.html', { time: new Date('2026-12-12T15:00:00+09:00') });
+    const r = await p.evaluate(() => { const l = collect(); return { n: l.length, up: l.filter(m => m.up).map(m => m.name), kinds: ['w', 'r', 'e', 'q'].map(k => l.filter(m => m.routes.some(x => x.kind === k)).length) }; });
+    check('shiny: 野生・レイド・タマゴ・リサーチの色違いをまとめる', r.kinds.every(n => n > 0), JSON.stringify(r.kinds));
+    check('shiny: コミュニティ・デイの主役は「色違いが出やすい」', r.up.includes('Grookey'), r.up.join(','));
+    for (const [f, k] of [['w', '野生'], ['r', 'レイド'], ['e', 'タマゴ'], ['q', 'リサーチ']]) {
+      await p.click(`[data-f="${f}"]`); await p.waitForTimeout(150);
+      const ok = await p.evaluate((k) => [...document.querySelectorAll('.sc .rt')].every(e => [...e.querySelectorAll('.ro')].every(x => x.textContent.startsWith(k) || (k === 'レイド' && /レイド/.test(x.textContent)))), k);
+      check(`shiny: 絞り込み「${k}」ではその入手方法だけ出す`, ok, '');
+    }
+    check('shiny: JavaScriptエラーなし', !p.errors.length, p.errors.join(' / '));
+    await close(p, 'shiny');
+  }
+  {
+    const p = await open(b, 'index.html', { time: new Date('2026-12-12T15:00:00+09:00') });
+    await p.waitForTimeout(800);
+    const t = await p.$eval('body', e => e.innerText);
+    check('index: 種類の多いコミュニティ・デイに「優先して狙う順」が出る', /優先して狙う順：.+→/.test(t), (t.match(/優先して狙う順[^\n]*/) || [''])[0].slice(0, 80));
+    check('index: 狙う順の札は 🎯 が先頭に並ぶ', await p.evaluate(() => { const m = [...document.querySelectorAll('.mons')].find(x => x.querySelector('.mon.hit')); if (!m) return false; const c = [...m.querySelectorAll('.mon')].map(x => x.classList.contains('hit')); return c.indexOf(false) === -1 || c.slice(c.indexOf(false)).every(x => !x); }), '');
+    await close(p, 'index order');
+  }
+  {
+    const p = await open(b, 'research.html');
+    check('research: 🎯・グレーの説明は最初はたたんである', await p.evaluate(() => { const d = document.querySelector('details.legend'); return !!d && !d.open; }), '');
+    await close(p, 'research legend');
   }
 
   // ===== research.html =====
