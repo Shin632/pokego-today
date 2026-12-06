@@ -426,7 +426,7 @@ function setNotice(html, isErr){
  *         （PvP：スーパー・ハイパーリーグ100位以内、マスターリーグ50位以内なら「使える」としてハズレにしない） */
 const ML_HIT = 30;
 const HIT_U = 0.55;
-const DUST_HIT = 400;   // 捕まえたときの追加のほしのすながこれ以上なら当たり（ほしのすな稼ぎ。+400で通常の100と合わせて500。12/6 ユーザーの判断でキノココなども当たりに）
+const DUST_HIT = 400;   // 捕まえたときの追加のほしのすながこれ以上なら当たり（ほしのすな稼ぎ。値は「同じ進化段階のふつうの量より多い分」。進化した姿ほど多いのはどのポケモンでも同じなので含めない。12/6 ユーザーの判断でキノココ +400 なども当たりに）
 let CATCH_DUST = null;
 // 検索用にそろえる：全角・半角（NFKC）、ひらがな→カタカナ、大文字→小文字。空白は残す（英語名の「rare candy」用）
 const normQ = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
@@ -466,7 +466,7 @@ function rewardHtml(r, hit, low, prize){
     // 当たりにした理由を先に。そのほかの使い道は「ほかに」として後ろに
     const atk = i && i.e && i.e.useA && i.e.ua >= HIT_U;
     if (i && i.prize) parts.push("人気・貴重なポケモン");
-    if (i && i.dust >= DUST_HIT) parts.push(`ほしのすな稼ぎ：捕まえるとほしのすな +${i.dust}（ふつうの100と合わせて${100 + i.dust}）`);
+    if (i && i.dust >= DUST_HIT) parts.push(`ほしのすな稼ぎ：捕まえたときのほしのすながふつうより +${i.dust} 多い`);
     if (atk) parts.push(`${nameJa(i.e.bestA)}：${i.e.useA}`);
     if (i && i.ml) parts.push(`PvP：${nameJa(i.ml.best)}がPvPokeのマスターリーグ ${i.ml.rank}位`);
     const other = [];

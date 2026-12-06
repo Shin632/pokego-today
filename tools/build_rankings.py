@@ -701,7 +701,14 @@ def build_megas(pokemon, mega_cost, levels, boosts=None, catch_dust=None):
                 buddy.setdefault(f"{form} {base}", p.get("buddyDistance"))
             types.setdefault(base, t)   # フォルム違いは最初に見つかったものを代表に
             buddy.setdefault(base, p.get("buddyDistance"))
-    # 捕まえたときに追加でもらえるほしのすな（英語名 → 量）
+    # 捕まえたときに追加でもらえるほしのすな（英語名 → 量）。
+    # ゲームデータの値は、進化した姿ほど多い（進化1回で200、2回で400）。これはどのポケモンでも同じなので、
+    # その進化段階のふつうの量を引いた「特別に多い分」だけを残す（キノココ +400、シェルダー +900 など。ルンパッパの400はふつう）
+    STAGE_DUST = {0: 0, 1: 200, 2: 400}
+
+    def stage(dex, depth=0):
+        par = EVO.get(dex)
+        return 0 if not par or depth > 3 or par[0] == dex else 1 + stage(par[0], depth + 1)
     dust = {}
     for p in pokemon:
         tags = p.get("tags", [])
@@ -712,7 +719,9 @@ def build_megas(pokemon, mega_cost, levels, boosts=None, catch_dust=None):
         key, region = (f"{m.group(2)} {m.group(1)}", m.group(2)) if m else (name.split(" (")[0], None)
         v = (catch_dust or {}).get((p["dex"], region)) or (None if region else (catch_dust or {}).get((p["dex"], None)))
         if v and key not in dust:
-            dust[key] = v
+            extra = v - STAGE_DUST.get(stage(p["dex"]), 400)
+            if extra > 0:
+                dust[key] = extra
     return {"schema": SCHEMA, "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
             "levels": levels, "megas": megas, "types": types, "buddyKm": buddy, "catchDust": dust}
 

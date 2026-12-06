@@ -389,7 +389,7 @@ function show(id){
   const memo = [];
   if (sp.buddy) memo.push(`🚶 相棒でアメ1個に ${sp.buddy}km`);
   const dust = M.catchDust && M.catchDust[key];
-  if (dust) memo.push(`✨ 捕まえたときのほしのすな +${dust}${dust >= 400 ? "（通常より多い・ほしのすな稼ぎ向き）" : ""}`);
+  if (dust) memo.push(`✨ 捕まえたときのほしのすながふつうより +${dust} 多い${dust >= 400 ? "（ほしのすな稼ぎ向き）" : ""}`);
   const megas = (M.megas || []).filter(m => baseId(m.id) === baseId(sp.id));
   if (megas.length) memo.push(`⚡ メガシンカ・ゲンシカイキ：${megas.map(m => esc(nameJa(m.name)) + (m.level4 ? "（メガレベル4対応）" : "")).join("、")}${/_shadow$/.test(sp.id) ? "（シャドウのままではできません。リトレーンしてから）" : ""}`);
   const ev = M.evoUse && M.evoUse[key];
