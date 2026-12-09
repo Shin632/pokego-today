@@ -113,6 +113,8 @@ section.block>h2 .count{font-size:12px;font-weight:500;color:var(--sub)}
 .order .s{display:block;font-size:12px;color:var(--sub)}
 .legacy{margin-top:8px;font-size:13.5px;line-height:1.5;background:color-mix(in srgb,#0ea5e9 10%,transparent);border-left:3px solid #0ea5e9;border-radius:6px;padding:6px 9px}
 .legacy .lw{display:block;font-size:12px;color:var(--sub)}
+.lglist{margin:4px 0 0;padding-left:1.2em}
+.lglist li{margin:2px 0}
 .paid.legacy-t{background:#0284c7}
 .lgmark{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#0369a1;white-space:nowrap}
 @media (prefers-color-scheme: dark){.lgmark{color:#7dd3fc}}
@@ -261,12 +263,16 @@ const TYPES = {
   "location-specific":    ["地域限定", "event"],
   "potential-ultra-unlock":["ウルトラアンロック", "event"],
   "twitch-drops":         ["Twitch ドロップ", "event"],
+  "choose-your-path":     ["えらべる道", "event"],
 };
 const BG_TYPES = new Set(["season", "go-pass", "go-battle-league", "research", "research-breakthrough", "update"]);
 function typeInfo(ev){
   const t = TYPES[ev.type];
   if (t) return {label: t[0], cat: t[1]};
-  return {label: ev.heading || ev.type || "イベント", cat: "event"};
+  // 知らない種類は、英語の見出しのままにせず、ことばを日本語に置き換えて出す（全部英語なら「イベント」）
+  const raw = ev.heading || ev.type || "";
+  const ja = raw ? translateName({name: raw.replace(/-/g, " "), type: "event"}) : "";
+  return {label: ja && !/^[\x00-\x7F]+$/.test(ja) ? ja : "イベント", cat: "event"};
 }
 
 // ===== ボーナス文の翻訳 =====
@@ -822,7 +828,14 @@ function parseLegacy(ev, texts){
     m = t.match(/Gyms and raids: (\d+) power/i); if (m && out.length){ out[out.length - 1].raidPower = +m[1]; continue; }
     m = t.match(/Trainer Battles: (\d+) power/i); if (m && out.length){ out[out.length - 1].pvpPower = +m[1]; continue; }
   }
-  return out;
+  // 同じ説明が見出しの下と本文の両方にあることがあるので、同じ進化（捕まえる）・同じ枠の技は1つに（技の名前が取れたほうを残す）
+  const uniq = new Map();
+  for (const l of out){
+    const k = `${l.kind}|${l.from || l.mon}|${l.to || ""}|${l.slot}`;
+    const cur = uniq.get(k);
+    if (!cur || (!cur.move && l.move)) uniq.set(k, cur ? {...l, raidPower: l.raidPower || cur.raidPower, pvpPower: l.pvpPower || cur.pvpPower} : l);
+  }
+  return [...uniq.values()];
 }
 function legacyText(l){
   const mv = l.move ? `「${esc(moveJaName(l.move))}」（${SLOT_JA[l.slot] || ""}）` : `限定の${SLOT_JA[l.slot] || "技"}（技の名前はイベントの詳細で確認）`;
@@ -843,11 +856,25 @@ function legacyPower(l){
   if (l.pvpPower) p.push(`トレーナーバトルで威力${l.pvpPower}`);
   return p.join("・");
 }
+/** 進化前 → 進化後：技（短い形。何匹もまとめて出すとき用） */
+function legacyShort(l){
+  const mv = l.move ? `${esc(moveJaName(l.move))}（${SLOT_JA[l.slot] || ""}）` : `限定の${SLOT_JA[l.slot] || "技"}`;
+  return l.kind === "evolve" ? `${esc(jaMons(l.from))} → <b>${esc(jaMons(l.to))}</b>：${mv}` : `${esc(jaMons(l.mon))}を捕まえる：${mv}`;
+}
+/** 同じ時間に覚えられるものをまとめる（コミュニティ・デイのように何匹もあるとき、時間を何度も書かない） */
+function legacyGroups(ev, list){
+  const g = new Map();
+  for (const l of list){ const k = legacyWhen(ev, l); if (!g.has(k)) g.set(k, []); g.get(k).push(l); }
+  return [...g.entries()].map(([when, ls]) => ({when, ls}));
+}
 function legacyCardHtml(ev, now){
   const list = (ev.legacy || []).filter(l => !l.until || l.until > now);
   if (!list.length) return "";
-  return list.map(l => `<div class="legacy">📚 <b>レガシー技</b>：${legacyText(l)}
-    <span class="lw">⏰ ${esc(legacyWhen(ev, l))}${legacyPower(l) ? ` ・ ${esc(legacyPower(l))}` : ""}</span></div>`).join("");
+  return legacyGroups(ev, list).map(({when, ls}) => ls.length >= 3
+    ? `<div class="legacy">📚 <b>レガシー技を覚えられる進化（${ls.length}匹）</b>
+        <span class="lw">⏰ ${esc(when)}</span><ul class="lglist">${ls.map(l => `<li>${legacyShort(l)}${legacyPower(l) ? `<span class="lw">${esc(legacyPower(l))}</span>` : ""}</li>`).join("")}</ul></div>`
+    : ls.map(l => `<div class="legacy">📚 <b>レガシー技</b>：${legacyText(l)}
+        <span class="lw">⏰ ${esc(when)}${legacyPower(l) ? ` ・ ${esc(legacyPower(l))}` : ""}</span></div>`).join("")).join("");
 }
 
 function bonusPanel(dayEvents, now, isToday){
@@ -871,14 +898,16 @@ function bonusPanel(dayEvents, now, isToday){
   const legacyRows = [];
   for (const ev of dayEvents){
     if (ev.canceled) continue;
-    for (const l of ev.legacy || []){
-      if (isToday && l.until && l.until <= now) continue;
-      const st = l.start || ev.start;
+    const ls0 = (ev.legacy || []).filter(l => !(isToday && l.until && l.until <= now));
+    for (const {when, ls} of legacyGroups(ev, ls0)){
+      const l = ls[0], st = l.start || ev.start;
       const live = st <= now && now < (l.until || ev.end);
+      // 3匹以上同じ時間なら1行にまとめる（詳しい技はイベントのカードに）
+      const text = ls.length >= 3 ? `${ls.length}匹が進化でレガシー技を覚える（${ls.slice(0, 6).map(x => esc(jaMons(x.to || x.mon))).join("・")}${ls.length > 6 ? "など" : ""}）。技は下のイベントのカードに` : legacyText(l);
       legacyRows.push(`<div class="brow"><span class="bicon" aria-hidden="true">📚</span><div class="btext">
-        <div class="bj"><span class="paid legacy-t">レガシー技</span>${legacyText(l)}</div>
-        <div class="bsrc"><span class="bsrc1">${isToday ? (live ? `<span class="bst live">今できる</span>` : `<span class="bst soon">${fmtT(st)}から</span>`) : ""}${esc(legacyWhen(ev, l))}</span>
-        <span class="bsrc1">${esc(ev.ja)}${legacyPower(l) ? ` ・ ${esc(legacyPower(l))}` : ""}</span></div></div></div>`);
+        <div class="bj"><span class="paid legacy-t">レガシー技</span>${text}</div>
+        <div class="bsrc"><span class="bsrc1">${isToday ? (live ? `<span class="bst live">今できる</span>` : `<span class="bst soon">${fmtT(st)}から</span>`) : ""}${esc(when)}</span>
+        <span class="bsrc1">${esc(ev.ja)}${ls.length < 3 && legacyPower(l) ? ` ・ ${esc(legacyPower(l))}` : ""}</span></div></div></div>`);
     }
   }
   let body;
@@ -887,12 +916,15 @@ function bonusPanel(dayEvents, now, isToday){
     const t0 = addDays(startOfDay(now), 1), t1 = addDays(startOfDay(now), 2);
     for (const ev of EVENTS){
       if (ev.canceled || !ev.start || ev.start < t0 || ev.start >= t1) continue;
-      for (const l of ev.legacy || []){
-        const prep = l.kind === "evolve" ? `進化前の${esc(jaMons(l.from))}とアメを用意しておくと、当日すぐ進化できます（進化の条件はゲーム内で確認を）` : "当日に捕まえると覚えています";
+      for (const {when, ls} of legacyGroups(ev, ev.legacy || [])){
+        const l = ls[0], many = ls.length >= 3;
+        const prep = many ? `進化前（${ls.slice(0, 6).map(x => esc(jaMons(x.from || x.mon))).join("・")}${ls.length > 6 ? "など" : ""}）とアメを用意しておくと、当日すぐ進化できます`
+          : l.kind === "evolve" ? `進化前の${esc(jaMons(l.from))}とアメを用意しておくと、当日すぐ進化できます（進化の条件はゲーム内で確認を）` : "当日に捕まえると覚えています";
+        const text = many ? `${ls.length}匹が進化でレガシー技を覚える（${ls.slice(0, 6).map(x => esc(jaMons(x.to || x.mon))).join("・")}${ls.length > 6 ? "など" : ""}）` : legacyText(l);
         legacyRows.push(`<div class="brow"><span class="bicon" aria-hidden="true">📚</span><div class="btext">
-          <div class="bj"><span class="paid legacy-t">レガシー技</span>${legacyText(l)}</div>
-          <div class="bsrc"><span class="bsrc1"><span class="bst soon">明日</span>${esc(legacyWhen(ev, l))}</span>
-          <span class="bsrc1">${esc(ev.ja)}${legacyPower(l) ? ` ・ ${esc(legacyPower(l))}` : ""}</span>
+          <div class="bj"><span class="paid legacy-t">レガシー技</span>${text}</div>
+          <div class="bsrc"><span class="bsrc1"><span class="bst soon">明日</span>${esc(when)}</span>
+          <span class="bsrc1">${esc(ev.ja)}${!many && legacyPower(l) ? ` ・ ${esc(legacyPower(l))}` : ""}</span>
           <span class="bsrc1">💡 ${prep}</span></div></div></div>`);
       }
     }
