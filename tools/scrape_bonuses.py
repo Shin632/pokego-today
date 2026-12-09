@@ -132,7 +132,7 @@ def parse_moves(root):
             for sent in re.split(r"(?<=[.!])\s+", t):
                 if MOVE_SENT.search(sent):
                     add(sent, heading_of(el))
-    return out[:60]   # 12行では、コミュニティ・デイのように何匹も技を覚えるとき途中で切れていた（12月のエンペルト）
+    return out[:200]   # 12行・60行では、コミュニティ・デイのように何匹も技を覚えるとき途中で切れていた（12月のエンペルト）
 
 
 def parse_page(html):
