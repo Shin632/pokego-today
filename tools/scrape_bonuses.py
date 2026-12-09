@@ -109,9 +109,11 @@ def parse_moves(root):
     """レガシー技（イベント限定の技）についての文を集める。
     「Featured Attack」などの見出しの下の文と、本文中の「will know the Charged Attack ...」のような文。"""
     out = []
-    def add(t, section):
+    def add(t, section, dedupe=True):
         t = clean(t)
-        if t and len(t) <= 600 and not any(o["text"] == t for o in out):
+        # 見出しの下の行は、技の名前が次の行に分かれていることがある（「…that knows the Charged Attack」「Energy Ball」）。
+        # 同じ技を2匹が覚えることもあるので、そこでは重ねて同じ行があっても消さない
+        if t and len(t) <= 600 and (not dedupe or not any(o["text"] == t for o in out)):
             out.append({"section": section, "text": t})
     for h in root.find_all("h2"):
         title = clean(h.get_text(" "))
@@ -120,7 +122,7 @@ def parse_moves(root):
         sib = h.find_next_sibling()
         while sib is not None and sib.name != "h2":
             for line in sib.get_text("\n").split("\n"):
-                add(line, title)
+                add(line, title, dedupe=False)
             sib = sib.find_next_sibling()
     for el in root.find_all(["p", "li", "div"]):
         if el.find(["p", "li", "div"]):
@@ -130,7 +132,7 @@ def parse_moves(root):
             for sent in re.split(r"(?<=[.!])\s+", t):
                 if MOVE_SENT.search(sent):
                     add(sent, heading_of(el))
-    return out[:12]
+    return out[:60]   # 12行では、コミュニティ・デイのように何匹も技を覚えるとき途中で切れていた（12月のエンペルト）
 
 
 def parse_page(html):

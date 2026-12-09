@@ -777,15 +777,43 @@ function adventureJa(en){ return (typeof MEGAS !== "undefined" && MEGAS && MEGAS
 const SLOT_JA = {fast: "技1", charged: "技2"};
 const moveJaName = (en) => (MEGAS && MEGAS.moveJa && MEGAS.moveJa[en]) || en;
 /** イベントページの説明から「いつ・何をすると・どの技を覚えるか」を読み取る */
+// 「Saturday, December 12, 2026, at 9:00 a.m.」→ 端末の時刻の Date（現地時刻のイベントなので、そのまま端末の時刻として読む）
+const MON_IDX = {january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
+function localDateEn(s){
+  const m = String(s).match(/(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}),? (\d{4}),? at (\d{1,2}):(\d{2}) ?([ap])\.?m\.?/i);
+  if (!m) return null;
+  const h = (+m[4] % 12) + (/p/i.test(m[6]) ? 12 : 0);
+  return new Date(+m[3], MON_IDX[m[1].toLowerCase()], +m[2], h, +m[5]);
+}
 function parseLegacy(ev, texts){
   const out = [];
-  for (const raw of texts){
+  // 書き方のゆれ：技の名前が次の行に分かれている（「…that knows the Charged Attack」「Energy Ball」「.」）ものは1行につなぐ
+  const lines = [];
+  for (let i = 0; i < texts.length; i++){
+    const t = String(texts[i] || "").trim();
+    if (/knows the (Fast|Charged) Attack$/i.test(t) && texts[i + 1] && !/^Evolve /i.test(texts[i + 1])) { lines.push(`${t} ${String(texts[i + 1]).trim()}`); i++; continue; }
+    if (t === "." || !t) continue;
+    lines.push(t);
+  }
+  // 覚えられる時間が別の行にまとめて書かれているもの（「…available when evolving these Pokémon from Saturday, December 12, 2026, at 9:00 a.m. local time to Sunday, …」）
+  let win = null;
+  for (const t of lines){
+    const m = t.match(/available when evolving .*? from (.+?) to (.+?)(?: local time)?\.?$/i);
+    if (m){ const s = localDateEn(m[1]), e = localDateEn(m[2]); if (s && e) win = {from: s, until: e}; }
+  }
+  for (const raw of lines){
     const t = raw.trim().replace(/\.$/, "");
-    let m = t.match(/^Evolve (.+?) during the event(?: or (?:up to|within) (\w+) hours? after(?:wards?|ward| the event ends)?)? to (?:get|obtain|receive) (?:a |an )?(.+?) that knows the (Fast|Charged) Attack (.+)$/i);
+    // 「during the event」は無いこともある（時間を別の行にまとめて書くとき）
+    let m = t.match(/^Evolve (.+?)(?: during the event(?: or (?:up to|within) (\w+) hours? after(?:wards?|ward| the event ends)?)?)? to (?:get|obtain|receive) (?:a |an )?(.+?) that knows the (Fast|Charged) Attack (.+)$/i);
+    // 技の名前が取れなかったもの（元データで切れている）も、進化のタイミングだけは出す
+    if (!m){
+      const m2 = t.match(/^Evolve (.+?)(?: during the event(?: or (?:up to|within) (\w+) hours? after(?:wards?|ward| the event ends)?)?)? to (?:get|obtain|receive) (?:a |an )?(.+?) that knows the (Fast|Charged) Attack$/i);
+      if (m2) m = [m2[0], m2[1], m2[2], m2[3], m2[4], ""];
+    }
     if (m){
       const hours = Number(toNum(m[2] || 0)) || 0;
-      out.push({kind: "evolve", from: m[1].replace(/\s*\(.*?\)\s*/g, " ").trim(), to: m[3], slot: m[4].toLowerCase(), move: m[5].trim(), hours,
-                until: ev.end ? new Date(ev.end.getTime() + hours * 3600000) : null});
+      out.push({kind: "evolve", from: m[1].replace(/\s*\(.*?\)\s*/g, " ").trim(), to: m[3], slot: m[4].toLowerCase(), move: m[5].trim(), hours: win ? 0 : hours,
+                start: win ? win.from : null, until: win ? win.until : ev.end ? new Date(ev.end.getTime() + hours * 3600000) : null, window: !!win});
       continue;
     }
     m = t.match(/^(.+?) (?:caught|encountered|obtained|that you catch|you catch)\b.*?will know the (Fast|Charged) Attack (.+)$/i)
@@ -797,13 +825,16 @@ function parseLegacy(ev, texts){
   return out;
 }
 function legacyText(l){
-  const mv = `「${esc(moveJaName(l.move))}」（${SLOT_JA[l.slot] || ""}）`;
+  const mv = l.move ? `「${esc(moveJaName(l.move))}」（${SLOT_JA[l.slot] || ""}）` : `限定の${SLOT_JA[l.slot] || "技"}（技の名前はイベントの詳細で確認）`;
   return l.kind === "evolve" ? `${esc(jaMons(l.from))}を進化させると、${mv}を覚えた${esc(jaMons(l.to))}になる`
     : `${esc(jaMons(l.mon))}を捕まえると、${mv}を覚えている`;
 }
 function legacyWhen(ev, l){
-  if (!ev.start || !l.until) return "";
-  const range = `${fmtD(ev.start)} ${fmtT(ev.start)}〜${sameDay(ev.start, l.until) ? "" : fmtD(l.until) + " "}${fmtT(l.until)}`;
+  const st = l.start || ev.start;
+  if (!st || !l.until) return "";
+  const range = `${fmtD(st)} ${fmtT(st)}〜${sameDay(st, l.until) ? "" : fmtD(l.until) + " "}${fmtT(l.until)}`;
+  // イベント本体の時間（例：14:00〜17:00）と、技を覚えられる時間（例：9:00〜翌日21:00）が違うときは、はっきり書く
+  if (l.window) return `${range}に進化させる（イベントの時間とは別。この時間なら進化させれば覚える）`;
   return l.kind === "evolve" && l.hours ? `${range}（イベント中と終了後${l.hours}時間）` : `${range}（イベント中）`;
 }
 function legacyPower(l){
@@ -842,10 +873,11 @@ function bonusPanel(dayEvents, now, isToday){
     if (ev.canceled) continue;
     for (const l of ev.legacy || []){
       if (isToday && l.until && l.until <= now) continue;
-      const live = ev.start <= now && now < (l.until || ev.end);
+      const st = l.start || ev.start;
+      const live = st <= now && now < (l.until || ev.end);
       legacyRows.push(`<div class="brow"><span class="bicon" aria-hidden="true">📚</span><div class="btext">
         <div class="bj"><span class="paid legacy-t">レガシー技</span>${legacyText(l)}</div>
-        <div class="bsrc"><span class="bsrc1">${isToday ? (live ? `<span class="bst live">今できる</span>` : `<span class="bst soon">${fmtT(ev.start)}から</span>`) : ""}${esc(legacyWhen(ev, l))}</span>
+        <div class="bsrc"><span class="bsrc1">${isToday ? (live ? `<span class="bst live">今できる</span>` : `<span class="bst soon">${fmtT(st)}から</span>`) : ""}${esc(legacyWhen(ev, l))}</span>
         <span class="bsrc1">${esc(ev.ja)}${legacyPower(l) ? ` ・ ${esc(legacyPower(l))}` : ""}</span></div></div></div>`);
     }
   }

@@ -353,6 +353,23 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     await close(p, 'research legend');
   }
 
+  // ===== 12/9：レガシー技の新しい書き方（技の名前が次の行・覚えられる時間が別の行）=====
+  {
+    const p = await open(b, 'index.html');
+    const r = await p.evaluate(() => {
+      const ev = {start: new Date(2026, 11, 12, 14, 0), end: new Date(2026, 11, 13, 17, 0)};
+      const L = parseLegacy(ev, ['The following featured attacks will be available when evolving these Pokémon from Saturday, December 12, 2026, at 9:00 a.m. local time to Sunday, December 13, 2026, at 9:00 p.m. local time.',
+        'Ninetales', 'Evolve Vulpix to get a Ninetales that knows the Charged Attack', 'Energy Ball', '.', 'Vulpix',
+        'Empoleon', 'Evolve Prinplup (Piplup’s Evolution) to get an Empoleon that knows the Charged Attack', 'Hydro Cannon', '.',
+        'Evolve Charmeleon during the event or up to two hours afterward to get a Charizard that knows the Fast Attack Dragon Breath']);
+      return L.map(l => ({from: l.from, move: l.move, s: l.start ? l.start.getHours() : null, u: l.until ? `${l.until.getDate()} ${l.until.getHours()}` : null, when: legacyWhen(ev, l)}));
+    });
+    check('index: レガシー技（技の名前が次の行）を読める', r.length === 3 && r[0].move === 'Energy Ball' && r[1].move === 'Hydro Cannon' && r[1].from === 'Prinplup', JSON.stringify(r));
+    check('index: レガシー技を覚えられる時間（別の行）を使う', r[0].s === 9 && r[0].u === '13 21' && /イベントの時間とは別/.test(r[0].when), JSON.stringify(r[0]));
+    check('index: 時間が書かれていないときはイベント中＋終了後の時間（従来の書き方）', r[2].move === 'Dragon Breath' && /12/.test(r[2].when), JSON.stringify(r[2]));
+    await close(p, 'legacy parse');
+  }
+
   // ===== research.html =====
   {
     const p = await open(b, 'research.html');
