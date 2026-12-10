@@ -131,6 +131,12 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     // 12/6：「ガブ」で「メ"ガブ"リガロン」が候補に出ない
     const gab = await p.evaluate(() => search('ガブ').map(x => x.ja));
     check('search: 「ガブ」でメガブリガロンが出ない', gab.length && !gab.some(x => /ブリガロン/.test(x)), gab.join(','));
+    // 12/10：PvP で使い道があるときは、おすすめ技（PvPoke）も出す
+    for (const id of ['vigoroth', 'medicham']) {
+      await p.evaluate(i => show(i), id); await p.waitForTimeout(150);
+      const act = (await p.$eval('#main', e => e.innerText)).split('📈 育成難易度')[0];
+      check(`search: ${id} の PvP の活躍の場におすすめ技が出る`, /PvP（[^\n]*\n?[\s\S]*おすすめ技[\s\S]*技1 .+／技2 /.test(act), act.slice(-200));
+    }
     // 11/30：シャドウのポケモンは、シャドウのままの使い道を活躍の場にし、メガシンカは「リトレーンすると」に分ける
     for (const id of ['gardevoir_shadow', 'gallade_shadow']) {
       await p.evaluate(i => show(i), id); await p.waitForTimeout(150);

@@ -227,6 +227,27 @@ function useForms(sp){
   return {fam, ids: new Set(SPECIES.filter(x => bases.has(baseId(x.id))).map(x => x.id))};
 }
 /** only："shadow" ならシャドウの姿だけ、"noShadow" ならシャドウ以外（通常の姿・メガ）だけで数える */
+/** PvP のおすすめ技（PvPoke）。「技1 ○○／技2 △△・□□」。2つ目の技2がある場合は「わざを追加」で覚えさせる */
+function pvpMoves(x, league){
+  const ms = x && x.pvpMoves && x.pvpMoves[league];
+  if (!ms || !ms.length) return "";
+  const nm = (m) => `${esc(m.ja || m.en)}${m.elite ? `<span class="el">★</span>` : ""}`;
+  return `技1 ${nm(ms[0])}／技2 ${ms.slice(1).map(nm).join("・")}`;
+}
+/** PvP の行の下に出すおすすめ技。リーグと技が同じもの（通常とシャドウなど）は1行にまとめる */
+function pvpMovesSub(sp, list){
+  const g = new Map();
+  for (const r of list){
+    const mv = pvpMoves(r.x, r.lg); if (!mv) continue;
+    const k = r.lg + "|" + mv;
+    if (!g.has(k)) g.set(k, {lg: r.lg, mv, who: []});
+    const who = nameJa(r.x.name);
+    if (!g.get(k).who.includes(who)) g.get(k).who.push(who);
+  }
+  const lines = [...g.values()].map(x => `<b>${esc(x.lg)}</b>${x.who.length === 1 && x.who[0] === nameJa(sp.name) ? "" : `／${x.who.map(esc).join("・")}`}：${x.mv}`);
+  const two = list.some(r => ((r.x.pvpMoves || {})[r.lg] || []).length > 2);
+  return (lines.length ? `おすすめ技<br>${lines.join("<br>")}<br>` : "") + (two ? "技2が2つあるものは、2つ目を「わざを追加」（ほしのすな・アメ）で覚えさせます。" : "") + "PvPoke のランキング・おすすめ技";
+}
 function activities(sp, only = ""){
   const {fam, ids: allIds} = useForms(sp);
   const ids = only ? new Set([...allIds].filter(i => /_shadow$/.test(i) === (only === "shadow"))) : allIds;
@@ -253,7 +274,9 @@ function activities(sp, only = ""){
   for (const x of SPECIES.filter(x => ids.has(x.id))) for (const [lg, rank] of Object.entries(x.pvpAll || {})) if (rank <= 100) pvp.push({lg, rank, x});
   pvp.sort((a, b) => a.rank - b.rank);
   if (pvp.length) rows.push({key: "pvp", m: pvp[0].rank <= 30 ? "◎" : "○", title: shadowOnly(sp, pvp.map(r => r.x)) ? "PvP（シャドウなら）" : "PvP（トレーナーバトル）",
-    body: pvp.slice(0, 3).map(r => `${esc(r.lg)} ${r.rank}位${nm(r.x)}`).join("、"), sub: "PvPoke のランキング"});
+    body: pvp.slice(0, 3).map(r => `${esc(r.lg)} ${r.rank}位${nm(r.x)}`).join("、"),
+    // 対戦で使うならこの技で（リーグごと。同じリーグが2つ出るときは順位の高いほう）
+    sub: pvpMovesSub(sp, pvp.slice(0, 3))});
   // マックスバトル（ダイマックス・キョダイマックス）
   const dm = only === "shadow" ? [] : fam.filter(x => x.dmax);
   if (dm.length){
@@ -367,7 +390,7 @@ function show(id){
   const stHtml = st.length ? st.map(r => `<div class="row"><b>${esc(r.label)} ${r.rank}位</b>${r.x.id !== sp.id ? `（${esc(nameJa(r.x.name))}）` : ""}
       <span class="s">技1 ${mv(r.x.fast)} ／ 技2 ${mv(r.x.charged)}${r.x.difficulty ? ` ・ 育成難易度 ${"★".repeat(r.x.difficulty.level)}${"☆".repeat(5 - r.x.difficulty.level)}` : ""}</span></div>`).join("")
     : `<div class="none">レイド・ジムのランキング（各60位以内）には入っていません</div>`;
-  const pvpRows = SPECIES.filter(x => baseId(x.id) === baseId(sp.id) && x.pvp).map(x => `<div class="row"><b>PvP：${esc(x.pvp[0])} ${x.pvp[1]}位</b>${x.id !== sp.id ? `（${esc(nameJa(x.name))}）` : ""}<span class="s">PvPoke のランキング</span></div>`).join("");
+  const pvpRows = SPECIES.filter(x => baseId(x.id) === baseId(sp.id) && x.pvp).map(x => `<div class="row"><b>PvP：${esc(x.pvp[0])} ${x.pvp[1]}位</b>${x.id !== sp.id ? `（${esc(nameJa(x.name))}）` : ""}<span class="s">${pvpMoves(x, x.pvp[0]) ? `おすすめ技：${pvpMoves(x, x.pvp[0])}<br>` : ""}PvPoke のランキング</span></div>`).join("");
   // 弱点と対策
   const wk = weaknesses(sp.types).filter(([, m]) => m > 1.001).sort((a, b) => b[1] - a[1]);
   const res = weaknesses(sp.types).filter(([, m]) => m < 0.999).sort((a, b) => a[1] - b[1]);
