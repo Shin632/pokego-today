@@ -1,0 +1,978 @@
+{
+ "events": {
+  "choose-your-path-daydream-destinations-2026-12-15": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:10Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "clone-special-raid-day-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Remote Raid limit increased to 20 from Friday, December 18, at 2:00 a.m. to Sunday, December 20, 2026, at 1:59 a.m. PST"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Receive up to six free Raid Passes from spinning Gym Photo Discs from 12:00 a.m. to 11:59 p.m. local time"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "Receive up to 14 Raid Passes from spinning Gym Photo Discs"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "Increased chance to get Rare Candy XL from Raid Battles"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "50% more XP from Raid Battles"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "2× Stardust from Raid Battles"
+    }
+   ],
+   "fetchedAt": "2026-12-12T02:39:09Z",
+   "moves": [
+    {
+     "section": "Psystrike",
+     "text": "Armored Mewtwo caught from five-star raids will know the Charged Attack Psystrike ."
+    }
+   ],
+   "notes": [
+    "Tickets can be gifted to Great Friends or higher. Purchases, including gifts, are non-refundable, subject to applicable law and the Terms of Service. Tickets cannot be purchased with PokéCoins.",
+    "The in-game ticket is available until December 19, 2026 at 11:59 p.m. local time."
+   ],
+   "spawns": []
+  },
+  "december-communityday2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Increased Spawns"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2x XP for catching Pokémon"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2x Stardust for catching Pokémon"
+    },
+    {
+     "section": "Bonuses",
+     "text": "1/2 Hatch Distance when Eggs are placed into Incubators during the event period"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2x Catch Candy"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon"
+    },
+    {
+     "section": "Bonuses",
+     "text": "3-hour Incense**"
+    },
+    {
+     "section": "Bonuses",
+     "text": "1-hour Lures*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Up to two Special Trades can be made per day*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Trades made will require 50% less Stardust*"
+    }
+   ],
+   "fetchedAt": "2026-12-12T02:38:59Z",
+   "moves": [
+    {
+     "section": "Moves",
+     "text": "The following featured attacks will be available when evolving these Pokémon from Saturday, December 12, 2026, at 9:00 a.m. local time to Sunday, December 13, 2026, at 9:00 p.m. local time."
+    },
+    {
+     "section": "Moves",
+     "text": "Ninetales"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Vulpix to get a Ninetales that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Energy Ball"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Vulpix"
+    },
+    {
+     "section": "Moves",
+     "text": "Ninetales"
+    },
+    {
+     "section": "Moves",
+     "text": "Alolan Ninetales"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Alolan Vulpix to get an Alolan Ninetales that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Chilling Water"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Alolan Vulpix"
+    },
+    {
+     "section": "Moves",
+     "text": "Alolan Ninetales"
+    },
+    {
+     "section": "Moves",
+     "text": "Empoleon"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Prinplup (Piplup’s Evolution) to get an Empoleon that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Hydro Cannon"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Piplup"
+    },
+    {
+     "section": "Moves",
+     "text": "Prinplup"
+    },
+    {
+     "section": "Moves",
+     "text": "Empoleon"
+    },
+    {
+     "section": "Moves",
+     "text": "Garchomp"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Gabite (Gible’s Evolution) to get a Garchomp that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Earth Power"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Gible"
+    },
+    {
+     "section": "Moves",
+     "text": "Gabite"
+    },
+    {
+     "section": "Moves",
+     "text": "Garchomp"
+    },
+    {
+     "section": "Moves",
+     "text": "Zoroark"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Zorua to get a Zoroark that knows the Fast Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Sucker Punch"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Zorua"
+    },
+    {
+     "section": "Moves",
+     "text": "Zoroark"
+    },
+    {
+     "section": "Moves",
+     "text": "Hydreigon"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Zweilous (Deino’s Evolution) to get a Hydreigon that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Brutal Swing"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Deino"
+    },
+    {
+     "section": "Moves",
+     "text": "Zweilous"
+    },
+    {
+     "section": "Moves",
+     "text": "Hydreigon"
+    },
+    {
+     "section": "Moves",
+     "text": "Rillaboom"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Thwackey (Grookey’s Evolution) to get a Rillaboom that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Frenzy Plant"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Grookey"
+    },
+    {
+     "section": "Moves",
+     "text": "Thwackey"
+    },
+    {
+     "section": "Moves",
+     "text": "Rillaboom"
+    },
+    {
+     "section": "Moves",
+     "text": "Cinderace"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Raboot (Scorbunny’s Evolution) to get a Cinderace that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Blast Burn"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Scorbunny"
+    },
+    {
+     "section": "Moves",
+     "text": "Raboot"
+    },
+    {
+     "section": "Moves",
+     "text": "Cinderace"
+    },
+    {
+     "section": "Moves",
+     "text": "Inteleon"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Drizzile (Sobble’s Evolution) to get an Inteleon that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Hydro Cannon"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Sobble"
+    },
+    {
+     "section": "Moves",
+     "text": "Drizzile"
+    },
+    {
+     "section": "Moves",
+     "text": "Inteleon"
+    },
+    {
+     "section": "Moves",
+     "text": "Thievul"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Nickit to get a Thievul that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Icy Wind"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Nickit"
+    },
+    {
+     "section": "Moves",
+     "text": "Thievul"
+    },
+    {
+     "section": "Moves",
+     "text": "Oinkologne"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Lechonk to get an Oinkologne that knows the Fast Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Mud Slap"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Lechonk"
+    },
+    {
+     "section": "Moves",
+     "text": "Oinkologne"
+    },
+    {
+     "section": "Moves",
+     "text": "Oinkologne"
+    },
+    {
+     "section": "Moves",
+     "text": "Tinkaton"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Tinkatuff (Tinkatink’s Evolution) to get a Tinkaton that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Gigaton Hammer"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Tinkatink"
+    },
+    {
+     "section": "Moves",
+     "text": "Tinkatuff"
+    },
+    {
+     "section": "Moves",
+     "text": "Tinkaton"
+    },
+    {
+     "section": "Moves",
+     "text": "Kingambit"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Bisharp (Pawniard’s Evolution) to get a Kingambit that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Kowtow Cleave"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Pawniard"
+    },
+    {
+     "section": "Moves",
+     "text": "Bisharp"
+    },
+    {
+     "section": "Moves",
+     "text": "Kingambit"
+    },
+    {
+     "section": "Moves",
+     "text": "Baxcalibur"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Arctibax (Frigibax’s Evolution) to get a Baxcalibur that knows the Charged Attack"
+    },
+    {
+     "section": "Moves",
+     "text": "Glaive Rush"
+    },
+    {
+     "section": "Moves",
+     "text": "."
+    },
+    {
+     "section": "Moves",
+     "text": "Frigibax"
+    },
+    {
+     "section": "Moves",
+     "text": "Arctibax"
+    },
+    {
+     "section": "Moves",
+     "text": "Baxcalibur"
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Vulpix to get a Ninetales that knows the Charged Attack Energy Ball ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Alolan Vulpix to get an Alolan Ninetales that knows the Charged Attack Chilling Water ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Prinplup (Piplup’s Evolution) to get an Empoleon that knows the Charged Attack Hydro Cannon ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Gabite (Gible’s Evolution) to get a Garchomp that knows the Charged Attack Earth Power ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Zorua to get a Zoroark that knows the Fast Attack Sucker Punch ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Zweilous (Deino’s Evolution) to get a Hydreigon that knows the Charged Attack Brutal Swing ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Thwackey (Grookey’s Evolution) to get a Rillaboom that knows the Charged Attack Frenzy Plant ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Raboot (Scorbunny’s Evolution) to get a Cinderace that knows the Charged Attack Blast Burn ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Drizzile (Sobble’s Evolution) to get an Inteleon that knows the Charged Attack Hydro Cannon ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Nickit to get a Thievul that knows the Charged Attack Icy Wind ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Lechonk to get an Oinkologne that knows the Fast Attack Mud Slap ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Tinkatuff (Tinkatink’s Evolution) to get a Tinkaton that knows the Charged Attack Gigaton Hammer ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Bisharp (Pawniard’s Evolution) to get a Kingambit that knows the Charged Attack Kowtow Cleave ."
+    },
+    {
+     "section": "Moves",
+     "text": "Evolve Arctibax (Frigibax’s Evolution) to get a Baxcalibur that knows the Charged Attack Glaive Rush ."
+    }
+   ],
+   "notes": [
+    "* While most bonuses are only active on December 12 and 13 from 2:00 p.m. to 5:00 p.m. local time, these bonuses will be active from Saturday, December 12, at 9:00 a.m. to Sunday, December 13, at 9:00 p.m. local time.",
+    "** The three-hour Incense bonus excludes Daily Adventure Incense."
+   ],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2><p>A different set of Pokémon will be featured on each event day—Saturday, December 12, and Sunday, December 13, 2026—from 2:00 p.m. to 5:00 p.m. local time.</p><p>The Pokémon that appear during this time will have the same chance of appearing as a Shiny Pokémon as those that appeared during their original Community Days, and they may also appear with a Special Background. Outside of these times, any of the featured Pokémon may appear from 9:00 a.m. to 9:00 p.m. local time on either Saturday or Sunday!</p><p><strong>The following Pokémon will be featured on Saturday, December 12, 2026, from 2:00 p.m. to 5:00 p.m. local time.</strong></p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img fire\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Vulpix</div></li><li class=\"pkmn-list-item\" style=\"z-index: 255;\"><div class=\"pkmn-list-img ice\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Alolan Vulpix</div></li><li class=\"pkmn-list-item\" style=\"z-index: 254;\"><div class=\"pkmn-list-img grass\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons<p><strong>You might even encounter Piplup!</strong></p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img water\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Piplup</div></li></ul><hr/><p><br/><strong>The following Pokémon will be featured on Sunday, December 13, 2026, from 2:00 p.m. to 5:00 p.m. local time.</strong></p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img dark\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.icon.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Zorua</div></li><li class=\"pkmn-list-item\" style=\"z-index: 255",
+   "spawns": [
+    {
+     "context": [
+      "A different set of Pokémon will be featured on each event day—Saturday, December 12, and Sunday, December 13, 2026—from 2:00 p.m. to 5:00 p.m. local time.",
+      "The Pokémon that appear during this time will have the same chance of appearing as a Shiny Pokémon as those that appeared during their original Community Days, and they may also appear with a Special Background. Outside of these times, any of the featured Pokémon may appear from 9:00 a.m. to 9:00 p.",
+      "The following Pokémon will be featured on Saturday, December 12, 2026, from 2:00 p.m. to 5:00 p.m. local time."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00.png",
+       "name": "Vulpix",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png",
+       "name": "Alolan Vulpix",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.icon.png",
+       "name": "Grookey",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm813.icon.png",
+       "name": "Scorbunny",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm915.icon.png",
+       "name": "Lechonk",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm957.icon.png",
+       "name": "Tinkatink",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    },
+    {
+     "context": [
+      "You might even encounter Piplup!"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00.png",
+       "name": "Piplup",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    },
+    {
+     "context": [
+      "The following Pokémon will be featured on Sunday, December 13, 2026, from 2:00 p.m. to 5:00 p.m. local time."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.icon.png",
+       "name": "Zorua",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_624_00.png",
+       "name": "Pawniard",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm816.icon.png",
+       "name": "Sobble",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm827.icon.png",
+       "name": "Nickit",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm996.icon.png",
+       "name": "Frigibax",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    },
+    {
+     "context": [
+      "You might even encounter the following Pokémon!"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00.png",
+       "name": "Gible",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_633_00.png",
+       "name": "Deino",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    }
+   ]
+  },
+  "duolingo-timed-research-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:14Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:02Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:11Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "go-pass-december-2026": {
+   "bonuses": [
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "1.5× XP from increasing Friendship levels"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Friendship bonus damage in raids"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 40 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 125 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold 10 more Gifts in your Item Bag"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Daily Adventure Incense duration"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Increased XP and Stardust from hatching Eggs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 50 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 150 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold up to 20 more Gifts in your Item Bag"
+    }
+   ],
+   "fetchedAt": "2026-12-12T02:39:16Z",
+   "moves": [],
+   "notes": [
+    "Upgrade to the GO Pass Deluxe to strengthen the following bonus:"
+   ],
+   "spawns": []
+  },
+  "ho-oh-in-5-star-raid-battles-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:12Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "max-mondays-2026-12-14": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:01Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "mega-gengar-in-mega-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:03Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "mega-skarmory-in-mega-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:13Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "minior-showers-geminids-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Increased Stardust for catching Minior"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day"
+    }
+   ],
+   "fetchedAt": "2026-12-12T02:39:07Z",
+   "moves": [],
+   "notes": [],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2>",
+   "spawns": [
+    {
+     "context": [
+      "You may encounter Minior in its Meteor Form in the wild during the event. You’ll receive 1,000 Stardust for catching Minior ."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_000_uk_n_00000000_f_n.png",
+       "name": "Minior (Meteor Form)",
+       "shiny": false
+      }
+     ],
+     "section": "Wild Encounters"
+    }
+   ]
+  },
+  "pokemon-champions-celebration-5-star-raid-battles-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:05Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "pokemon-champions-celebration-event-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Increased chance to encounter Kecleon at PokéStops"
+    },
+    {
+     "section": "Bonuses",
+     "text": "7× GO Transporter Energy gained per hour to send a Pokémon from Pokémon GO to Pokémon HOME"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2× Candy for catching Pokémon*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "3,000 additional XP from completing Raid Battles"
+    },
+    {
+     "section": "Bonuses",
+     "text": "GO Pass Deluxe: Receive up to two free Raid Passes per day from spinning Gym Photo Discs"
+    }
+   ],
+   "fetchedAt": "2026-12-12T02:39:00Z",
+   "moves": [
+    {
+     "section": "Featured Pokémon and Rewards",
+     "text": "Elite Charged TM"
+    },
+    {
+     "section": "GO Pass Rewards",
+     "text": "Elite Charged TM ×1"
+    }
+   ],
+   "notes": [
+    "Reach Major Milestones on your event GO Pass to unlock the following bonuses.",
+    "Upgrade to the GO Pass Deluxe to also get the following bonus:",
+    "Keep an eye out for additional bonus tasks for this GO Pass during the event!"
+   ],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2>",
+   "spawns": [
+    {
+     "context": [
+      "During the event, Trainers may encounter the following Pokémon and more in the wild."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_004_00.png",
+       "name": "Charmander",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_137_00.png",
+       "name": "Porygon",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_258_00.png",
+       "name": "Mudkip",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_371_00.png",
+       "name": "Bagon",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_396_00.png",
+       "name": "Starly",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_546_00.png",
+       "name": "Cottonee",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm767.icon.png",
+       "name": "Wimpod",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.icon.png",
+       "name": "Grookey",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm973.icon.png",
+       "name": "Flamigo",
+       "shiny": true
+      }
+     ],
+     "section": "Wild Encounters"
+    },
+    {
+     "context": [
+      "If you’re lucky, you might even encounter the following and others!"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_326_00.png",
+       "name": "Grumpig",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_330_00.png",
+       "name": "Flygon",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_359_00.png",
+       "name": "Absol",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00.png",
+       "name": "Gible",
+       "shiny": true
+      }
+     ],
+     "section": "Wild Encounters"
+    }
+   ]
+  },
+  "pokemon-x-adidas-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:18Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "pokemonspotlighthour2026-12-17": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:08Z",
+   "moves": [],
+   "notes": [],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2><p>The following Pokémon will appear more frequently in the wild.</p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img ice\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pm712.icon.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Bergmite</div></li></ul>",
+   "spawns": [
+    {
+     "context": [
+      "The following Pokémon will appear more frequently in the wild."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm712.icon.png",
+       "name": "Bergmite",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    }
+   ]
+  },
+  "raidhour20261216": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:06Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "season-25-daydream-destinations": {
+   "bonuses": [
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased XP from going up a Friendship level"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "2× Friendship bonus damage in raids"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased limits on opening Gifts, receiving Gifts from PokéStop and Gym Photo Discs, and storing Gifts"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "2× Daily Adventure Incense duration"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased XP and Stardust from hatching Eggs"
+    }
+   ],
+   "fetchedAt": "2026-12-12T02:39:19Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "shadow-dialga-in-shadow-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-12T02:39:17Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  }
+ },
+ "updatedAt": "2026-12-12T02:39:19Z"
+}
