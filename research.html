@@ -183,14 +183,21 @@ function splitCatDate(raw, now = new Date()){
   const start = new Date(y, m1 - 1, d1), end = new Date(m2 < m1 ? y + 1 : y, m2 - 1, d2 + 1);
   return {base: m[1].trim(), range: [start.getTime(), end.getTime() - 1], label: `${m1}/${d1}${m[5] ? `〜${m2 !== m1 ? m2 + "/" : ""}${d2}` : ""}`};
 }
+// イベントのタスクの見出しの後ろに付く言葉
+const CAT_EXTRA_JA = {"special backgrounds": "特別な背景", "special background": "特別な背景", "timed research": "期間限定リサーチ", "field research": "フィールドリサーチ"};
 function catInfo(name){
   if (CATS[name]) return {ja: CATS[name][0], icon: CATS[name][1], event: name === "Event Tasks"};
   const m = String(name).match(/^(.+?) Tasks$/);
   // イベント名はイベントページと同じ訳し方（translateName）にそろえる
   const raw = m ? m[1] : (name || "");
   const sd = splitCatDate(raw);
-  const ja = sd.base ? translateName({name: sd.base, type: "event"}) : "その他";
-  return {ja: sd.range ? `${ja}（${sd.label}）` : ja, icon: "🎉", event: true, base: sd.base, range: sd.range};
+  // 日付ではない後ろの言葉（「December Community Day 2026 - Special backgrounds」など）は、イベント名と分けて照らし合わせる
+  let base = sd.base, extra = "";
+  const sm = !sd.range && String(base).match(/^(.+?)\s+[-–—]\s+(.+)$/);
+  if (sm){ base = sm[1]; extra = CAT_EXTRA_JA[sm[2].toLowerCase()] || translateName({name: sm[2], type: "event"}); }
+  const ja = base ? translateName({name: base, type: "event"}) : "その他";
+  const label = sd.range ? sd.label : extra;
+  return {ja: label ? `${ja}（${label}）` : ja, icon: "🎉", event: true, base, range: sd.range};
 }
 
 // ===== 報酬名の翻訳 =====

@@ -376,6 +376,52 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     await close(p, 'legacy parse');
   }
 
+  // ===== 12/13：切り替わり前後（A〜D）。データを作った後に日程が進んでも正しく出るか（作った日程で確かめる）=====
+  {
+    const p = await open(b, 'raids.html');
+    const r = await p.evaluate(() => {
+      const H = 3600000, now = Date.now(), iso = (t) => { const d = new Date(t); const z = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:00.000`; };
+      const mk = (id, name, tier, extra = {}) => ({id, name, speciesName: name, tier, shadow: false, mega: /Mega/.test(tier), types: ['dragon'], counters: [], rating: {stars: 3, reasons: []}, ...extra});
+      DATA.generatedAt = new Date(now - 30 * H).toISOString();
+      DATA.bosses = [mk('latias', 'Latias', '5-Star Raids'), mk('gengar_mega', 'Gengar (Mega)', 'Mega Raids'), mk('dialga_shadow', 'Dialga (Shadow)', '5-Star Shadow Raids', {shadow: true})];
+      DATA.schedule = [
+        {type: 'raid-battles', name: 'Champions 5-star Raid Battles', tier: '5-Star Raids', start: iso(now - 100 * H), end: iso(now - 2 * H), bosses: []},
+        {type: 'raid-battles', name: 'Mega Gengar in Mega Raids', tier: 'Mega Raids', start: iso(now - 100 * H), end: iso(now - 2 * H), bosses: [{id: 'gengar_mega'}]},
+        {type: 'raid-battles', name: 'Ho-Oh in 5-star Raid Battles', tier: '5-Star Raids', start: iso(now - H), end: iso(now + 100 * H), bosses: [mk('ho_oh', 'Ho-Oh', '5-Star Raids')]},
+        {type: 'raid-battles', name: 'Shadow Dialga in Shadow Raids', tier: '5-Star Shadow Raids', start: iso(now - 200 * H), end: iso(now + 200 * H), bosses: [{id: 'dialga_shadow'}]},
+      ];
+      render();
+      const names = [...document.querySelectorAll('article.boss .bname')].map(e => e.innerText);
+      // B：名前の無い★5の日程が開催中なら、その終わりを当てはめる
+      DATA.schedule[0].end = iso(now + 5 * H); DATA.schedule[2].start = iso(now + 10 * H);
+      const sp = bossSpan(DATA.bosses[0]);
+      return {names: names.join(','), note: (document.querySelector('#main > .notice') || {}).innerText || '', guessed: !!(sp && sp.guessed)};
+    });
+    check('raids(A): 日程で始まったボス（ホウオウ）を足す', /ホウオウ/.test(r.names), r.names);
+    check('raids(A): 日程で終わったボス（ラティアス・メガゲンガー）を外す', !/ラティアス|メガゲンガー/.test(r.names) && /シャドウディアルガ/.test(r.names), r.names);
+    check('raids(A): 入れ替えたことを知らせる', /日程に合わせて/.test(r.note), r.note.slice(0, 60));
+    check('raids(B): 名前の無い★5の日程の終わりを当てはめる（推定と明記）', r.guessed, '');
+    check('raids: JavaScriptエラーなし', !p.errors.length, p.errors.join(' / '));
+    await close(p, 'raids switch');
+  }
+  {
+    const p = await open(b, 'research.html');
+    const r = await p.evaluate(() => { const i = catInfo('December Community Day 2026 - Special backgrounds Tasks'); return {ja: i.ja, base: i.base}; });
+    check('research(C): 後ろに言葉の付いたイベントの見出しを日本語にし、イベント名で照らし合わせる', r.ja === '12月のコミュニティ・デイ 2026（特別な背景）' && r.base === 'December Community Day 2026', JSON.stringify(r));
+    await close(p, 'research suffix');
+  }
+  {
+    const p = await open(b, 'gbl.html');
+    const r = await p.evaluate(() => {
+      const H = 3600000, now = Date.now();
+      DATA.events = [{name: 'x', start: new Date(now - H).toISOString(), end: new Date(now + 50 * H).toISOString(), link: '', leagues: [{label: 'Ultra League: Mega Edition', key: Object.keys(DATA.leagues)[0], kind: 'mega'}, {label: 'Holiday Cup: Great League Edition', key: null, kind: 'unknown'}]}];
+      render();
+      return [...document.querySelectorAll('.lname')].map(e => e.innerText);
+    });
+    check('gbl(D): ランキングがまだ無い特別ルールのカップを先頭に出す', /ホリデーカップ/.test(r[0] || ''), r.join(' / '));
+    await close(p, 'gbl pending');
+  }
+
   // ===== research.html =====
   {
     const p = await open(b, 'research.html');

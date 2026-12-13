@@ -196,6 +196,21 @@ function leagueCard(lg, label, ev, now){
     ${ev.link ? `<a class="lk" href="${esc(safeUrl(ev.link))}" target="_blank" rel="noopener">イベントの詳細（LeekDuck・英語）↗</a>` : ""}
   </article>`;
 }
+/** PvPoke にまだランキングが無いリーグ（新しい特別ルールのカップなど）。開催中であることとルールの確認先だけ出す */
+function pendingCard(label, ev, now){
+  const w = (String(label).match(/(Little|Great|Ultra|Master) League/i) || [])[1];
+  const cp = {little: 500, great: 1500, ultra: 2500, master: 10000}[String(w || "").toLowerCase()] || 1500;
+  const special = !/^(Great|Ultra|Master|Little) League(: Mega Edition)?$/i.test(String(label).trim());
+  const st = parseTime(ev.start), en = parseTime(ev.end);
+  const live = st && en && st <= now && now < en;
+  return `<article class="lg${special ? " special" : ""}">
+    <div class="lh"><span class="kind ${special ? "special" : "normal"}">${special ? KIND_JA.special || "特別ルール" : "リーグ"}</span><span class="lname">${esc(leagueName({kind: "special", cp, title: label}, label))}</span></div>
+    <div class="en">${esc(label)}</div>
+    <div class="meta">${live ? "開催中 ・ " : ""}${st ? `${fmtD(st)} ${fmtT(st)}` : ""}〜${en ? `${fmtD(en)} ${fmtT(en)}` : ""}${live && en - now < DAY_MS ? ` <span class="soon end">まもなく終了</span>` : live && now - st < DAY_MS ? ` <span class="soon new">新しく始まった</span>` : ""}</div>
+    <div class="rules"><b>おすすめポケモンはまだ出せません</b><div class="meta">PvPoke にまだこのカップのランキングがありません。使えるタイプなどのルールは、下のイベントの詳細で確認してください。ランキングが出ると、このページにも自動で出ます（データの更新は数時間おき）。</div></div>
+    ${ev.link ? `<a class="lk" href="${esc(safeUrl(ev.link))}" target="_blank" rel="noopener">イベントの詳細（LeekDuck・英語）↗</a>` : ""}
+  </article>`;
+}
 // 並び順：特別ルール → メガエディションなど・通常（CP上限の低い順：スーパー → ハイパー → マスター）
 const DAY_MS = 86400000;
 const ORDER = (x) => (x.lg.kind === "special" ? 0 : 1) * 100000 + x.lg.cp;
@@ -210,14 +225,16 @@ function render(){
   const next = (DATA.events || []).filter(e => { const s = parseTime(e.start); return s && s > now; }).sort((a, b) => parseTime(a.start) - parseTime(b.start));
   let html = `<h2>⚔️ 今開催中のリーグ</h2>`;
   const cur = live.flatMap(items).sort((a, b) => ORDER(a) - ORDER(b));
-  html += cur.length ? cur.map(x => leagueCard(x.lg, x.label, x.ev, now)).join("") : `<div class="empty">今開催中のリーグの情報がありません</div>`;
-  const unknown = live.flatMap(e => e.leagues.filter(l => !l.key || !DATA.leagues[l.key]).map(l => l.label));
-  if (unknown.length) html += `<div class="meta" style="margin-top:8px">ランキングが見つからなかったリーグ：${unknown.map(l => esc(translateName({name: l, type: "go-battle-league"}))).join("、")}</div>`;
+  // ランキングがまだ無いリーグも、特別ルールのカップなら最優先なので先頭に出す（12/13：ホリデーカップが下の小さな欄にしか出なかった）
+  const pend = (ev) => ev.leagues.filter(l => !l.key || !DATA.leagues[l.key]).map(l => pendingCard(l.label, ev, now));
+  const pendLive = live.flatMap(pend);
+  html += pendLive.join("");
+  html += cur.length ? cur.map(x => leagueCard(x.lg, x.label, x.ev, now)).join("") : pendLive.length ? "" : `<div class="empty">今開催中のリーグの情報がありません</div>`;
   if (next.length){
     html += `<details class="box"><summary>🔜 次に始まるリーグ（${next.length}件）</summary>`;
     for (const e of next){
       const st = parseTime(e.start);
-      html += `<h2>${esc(fmtD(st))} ${esc(fmtT(st))}から</h2>` + items(e).sort((a, b) => ORDER(a) - ORDER(b)).map(x => leagueCard(x.lg, x.label, x.ev, now)).join("");
+      html += `<h2>${esc(fmtD(st))} ${esc(fmtT(st))}から</h2>` + pend(e).join("") + items(e).sort((a, b) => ORDER(a) - ORDER(b)).map(x => leagueCard(x.lg, x.label, x.ev, now)).join("");
     }
     html += `</details>`;
   }

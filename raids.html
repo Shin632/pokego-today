@@ -43,6 +43,7 @@ h1{font-size:20px;margin:0}
 .meta{font-size:12px;color:var(--sub);margin-top:3px}
 .until{display:inline-block;font-size:12.5px;font-weight:700;margin-top:4px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#1f6feb 12%,var(--panel));color:var(--text)}
 .until.soon{background:color-mix(in srgb,#dc2626 16%,var(--panel))}
+.until + .lw{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
 .until.unk{font-weight:400;color:var(--sub);background:transparent;padding:0}
 h2.sch{font-size:16px;margin:22px 2px 4px}
 .week{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-top:10px}
@@ -152,18 +153,60 @@ function tierBadge(b){
 // 日時は ScrapedDuck の書き方（末尾に Z が無いものは各地の現地時刻）をそのままブラウザの時刻として読む
 const tOf = (s) => { const t = new Date(s || "").getTime(); return isNaN(t) ? NaN : t; };
 const fmtDT = (t) => { const d = new Date(t); return `${fmtD(d)} ${fmtT(d)}`; };
-/** 今のボスが出ている期間（日程の中で、今開催中でこのボスを含むもの）。見つからなければ null */
+/** レイドの種類（日程とボスを結びつけるため）：シャドウ・メガ・エリート・★5 など */
+function tierKey(x){
+  const t = String(x.tier || "");
+  if (x.shadow || /Shadow/i.test(t)) return "shadow";
+  if (x.mega || /Mega|Primal/i.test(t)) return "mega";
+  if (/Elite/i.test(t)) return "elite";
+  const m = t.match(/(\d)-Star/i); return m ? "s" + m[1] : "s5";
+}
+const raidSched = () => ((DATA && DATA.schedule) || []).filter(x => x.type === "raid-battles");
+const named = (x) => x.bosses.some(y => y.id);
+/** 今のボスが出ている期間。見つからなければ null
+ *  1) 開催中の日程にこのボスが名前で載っている → その日程
+ *  2) 開催中の日程に同じ種類（★5など）でボスの名前が書かれていないもの（「記念イベントの★5レイド」など）がある → その日程（推定） */
 function bossSpan(b, now = Date.now()){
-  const hits = ((DATA && DATA.schedule) || []).filter(x => x.type === "raid-battles" && tOf(x.start) <= now && now < tOf(x.end) && x.bosses.some(y => y.id && y.id === b.id));
-  if (!hits.length) return null;
-  return hits.reduce((a, x) => tOf(x.end) > tOf(a.end) ? x : a);
+  const liveS = raidSched().filter(x => tOf(x.start) <= now && now < tOf(x.end));
+  const hits = liveS.filter(x => x.bosses.some(y => y.id && y.id === b.id));
+  if (hits.length) return hits.reduce((a, x) => tOf(x.end) > tOf(a.end) ? x : a);
+  const anon = liveS.filter(x => !named(x) && tierKey(x) === tierKey(b));
+  if (anon.length) return {...anon.reduce((a, x) => tOf(x.end) > tOf(a.end) ? x : a), guessed: true};
+  return null;
+}
+/** 今のボスの一覧。データは数時間おきにしか作り直されないので、発表済みの日程で入れ替える
+ *  ・日程で終わったボス（このボスを名前で含む日程がすべて終わり、開催中のものに無い）は外す
+ *  ・同じ種類の新しい日程が始まっていて、それに載っていない「名前の無い日程」のボスも外す（入れ替わった）
+ *  ・日程で始まったのにデータに無いボスは、日程の情報で足す */
+function currentBosses(now = Date.now()){
+  const sch = raidSched(), liveS = sch.filter(x => tOf(x.start) <= now && now < tOf(x.end));
+  const out = [], dropped = [], added = [];
+  for (const b of DATA.bosses || []){
+    if (bossSpan(b, now)){ out.push(b); continue; }
+    const mine = sch.filter(x => x.bosses.some(y => y.id && y.id === b.id));
+    const endedNamed = mine.length && mine.every(x => tOf(x.end) <= now);
+    // 同じ種類で、名前つきの新しい日程が始まっている（＝入れ替わった）
+    const replaced = liveS.some(x => named(x) && tierKey(x) === tierKey(b) && tOf(x.start) > tOf(DATA.generatedAt || 0));
+    // データを作った時点で「名前の無い日程」（記念イベントの★5レイドなど）のボスとみなせたもので、その日程が終わったもの
+    const gen = tOf(DATA.generatedAt || 0);
+    const anonEnded = !mine.length && sch.some(x => !named(x) && tierKey(x) === tierKey(b) && tOf(x.start) <= gen && gen < tOf(x.end) && tOf(x.end) <= now);
+    if (endedNamed || replaced || anonEnded){ dropped.push(b); continue; }
+    out.push(b);
+  }
+  for (const x of liveS) for (const y of x.bosses){
+    if (!y.id || y.unknown || out.some(b => b.id === y.id)) continue;
+    const nb = {...y, tier: y.tier || x.tier, counters: y.counters || [], fromSchedule: true};
+    out.push(nb); added.push(nb);
+  }
+  return {list: out, dropped, added};
 }
 function untilHtml(b, now = Date.now()){
   const sp = bossSpan(b, now);
   if (!sp) return `<div class="until unk">⏰ いつまでいるかは発表されていません（イベント中だけのボスなど）</div>`;
   const left = tOf(sp.end) - now, days = Math.floor(left / 86400000), hours = Math.floor(left / 3600000);
   const rest = days >= 1 ? `あと${days}日` : hours >= 1 ? `あと${hours}時間` : "まもなく終了";
-  return `<div class="until${left < 86400000 ? " soon" : ""}">⏰ ${fmtDT(tOf(sp.end))}まで（${rest}）</div>`;
+  const guess = sp.guessed ? `<span class="lw">「${esc(translateName({name: sp.name, type: "raid-battles"}))}」の期間（ボスの名前が日程に無いため推定）</span>` : "";
+  return `<div class="until${left < 86400000 ? " soon" : ""}">⏰ ${fmtDT(tOf(sp.end))}まで（${rest}）</div>${guess}`;
 }
 /** レイドアワーなどの時間。0:00〜23:59 は時間がまだ発表されていない仮の値（LeekDuck が日付だけ先に載せる）とみなす */
 function timeText(x){
@@ -225,8 +268,11 @@ function render(){
   showStale(DATA ? staleText(DATA.generatedAt, 12, "計算に使ったデータ") : "");
   const main = document.getElementById("main");
   if (!DATA) return;
-  if (!DATA.bosses.length){ main.innerHTML = `<div class="empty">今は高ランクのレイドボスの情報がありません</div>` + scheduleHtml(); return; }
-  main.innerHTML = DATA.bosses.map(b => {
+  const cb = currentBosses();
+  const swap = cb.dropped.length || cb.added.length
+    ? `<div class="notice">ボスの一覧のデータは ${fmtDT(tOf(DATA.generatedAt))} のものです。発表済みの日程に合わせて、${cb.added.length ? `始まった ${cb.added.map(b => esc(nameJa(b.speciesName || b.name))).join("・")} を足し` : ""}${cb.added.length && cb.dropped.length ? "、" : ""}${cb.dropped.length ? `終わった ${cb.dropped.map(b => esc(nameJa(b.speciesName))).join("・")} を外し` : ""}ています（次のデータ更新で正式に入れ替わります）。</div>` : "";
+  if (!cb.list.length){ main.innerHTML = swap + `<div class="empty">今は高ランクのレイドボスの情報がありません</div>` + scheduleHtml(); return; }
+  main.innerHTML = swap + cb.list.map(b => {
     const r = b.rating && b.rating.stars >= 1 && b.rating.stars <= 5 ? {reasons: [], ...b.rating} : {stars: 1, reasons: ["周回おすすめ度のデータがありません"]};
     const cp = b.cp && b.cp.max > 0 ? `捕獲CP ${b.cp.min}〜<b>${b.cp.max}</b>${b.cpBoosted && b.cpBoosted.max > 0 ? `（天候ブースト ${b.cpBoosted.min}〜<b>${b.cpBoosted.max}</b>）` : ""}` : "";
     const weather = b.weather && b.weather.length ? `ブーストする天候：${b.weather.map(esc).join("・")}` : "";
