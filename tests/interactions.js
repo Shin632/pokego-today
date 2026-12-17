@@ -333,8 +333,17 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     await close(p, 'eggs');
   }
   {
-    const p = await open(b, 'shiny.html', { time: new Date('2026-12-12T15:00:00+09:00') });
-    const r = await p.evaluate(() => { const l = collect(); return { n: l.length, up: l.filter(m => m.up).map(m => m.name), kinds: ['w', 'r', 'e', 'q'].map(k => l.filter(m => m.routes.some(x => x.kind === k)).length) }; });
+    const p = await open(b, 'shiny.html');
+    // 12/17：日時を固定すると、そのイベントが元データから消えたときに失敗するので、作ったデータで確かめる
+    const r = await p.evaluate(() => {
+      const H = 3600000, now = Date.now(), iso = (t) => new Date(t).toISOString();
+      SRC.events = [...(SRC.events || []), {eventID: 'test-cd', name: 'Test Community Day', eventType: 'community-day', start: iso(now - H), end: iso(now + 2 * H)}];
+      SRC.bonuses = {...(SRC.bonuses || {}), events: {...((SRC.bonuses || {}).events || {}), 'test-cd': {bonuses: [], spawns: [{pokemon: [{name: 'Grookey', shiny: true}, {name: 'Zorua', shiny: true}]}]}}};
+      SRC.raids = {...(SRC.raids || {}), bosses: [...(((SRC.raids || {}).bosses) || []), {name: 'Regidrago', shiny: true, tier: '5-Star Raids'}]};
+      const l = collect();
+      return { n: l.length, up: l.filter(m => m.up).map(m => m.name), kinds: ['w', 'r', 'e', 'q'].map(k => l.filter(m => m.routes.some(x => x.kind === k)).length) };
+    });
+    await p.evaluate(() => render());
     check('shiny: 野生・レイド・タマゴ・リサーチの色違いをまとめる', r.kinds.every(n => n > 0), JSON.stringify(r.kinds));
     check('shiny: コミュニティ・デイの主役は「色違いが出やすい」', r.up.includes('Grookey'), r.up.join(','));
     for (const [f, k] of [['w', '野生'], ['r', 'レイド'], ['e', 'タマゴ'], ['q', 'リサーチ']]) {
@@ -346,11 +355,18 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     await close(p, 'shiny');
   }
   {
-    const p = await open(b, 'index.html', { time: new Date('2026-12-12T15:00:00+09:00') });
+    const p = await open(b, 'index.html');
     await p.waitForTimeout(800);
-    const t = await p.$eval('body', e => e.innerText);
-    check('index: 種類の多いコミュニティ・デイに「優先して狙う順」が出る', /優先して狙う順：.+→/.test(t), (t.match(/優先して狙う順[^\n]*/) || [''])[0].slice(0, 80));
-    check('index: 狙う順の札は 🎯 が先頭に並ぶ', await p.evaluate(() => { const m = [...document.querySelectorAll('.mons')].find(x => x.querySelector('.mon.hit')); if (!m) return false; const c = [...m.querySelectorAll('.mon')].map(x => x.classList.contains('hit')); return c.indexOf(false) === -1 || c.slice(c.indexOf(false)).every(x => !x); }), '');
+    // 12/17：日時を固定せず、コミュニティ・デイのような並び（当たり・ふつう・ハズレの混ざった5種類）で確かめる
+    const r = await p.evaluate(() => {
+      const d = document.createElement('div');
+      d.innerHTML = monChips([{name: 'Zorua'}, {name: 'Vulpix'}, {name: 'Dratini'}, {name: 'Piplup'}, {name: 'Gible'}], true);
+      document.body.appendChild(d);
+      const c = [...d.querySelectorAll('.mon')].map(x => x.classList.contains('hit'));
+      return {t: d.innerText, order: c};
+    });
+    check('index: 種類の多いコミュニティ・デイに「優先して狙う順」が出る', /優先して狙う順：.+→/.test(r.t) && /スルーしてよい：ゾロア/.test(r.t), r.t.slice(0, 120));
+    check('index: 狙う順の札は 🎯 が先頭に並ぶ', r.order.indexOf(false) > 0 && r.order.slice(r.order.indexOf(false)).every(x => !x), JSON.stringify(r.order));
     await close(p, 'index order');
   }
   {
@@ -420,6 +436,30 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     });
     check('gbl(D): ランキングがまだ無い特別ルールのカップを先頭に出す', /ホリデーカップ/.test(r[0] || ''), r.join(' / '));
     await close(p, 'gbl pending');
+  }
+
+  // ===== 12/17：翻訳漏れ（新しいボーナスの書き方・イベント名・コスチューム・タスク）=====
+  {
+    const p = await open(b, 'index.html');
+    const r = await p.evaluate(() => ({
+      b: ['Explore (Hatch) — 1/2 Egg Hatch Distance', 'Catch (Candy) — Additional Candy for catching Pokémon with Nice Throws or better', 'Battle (Team GO Rocket) — Extra Mysterious Components from Team GO Rocket Grunts',
+        'Receive up to six free Raid Passes from spinning Gym Photo Discs from 12:00 a.m. to 11:59 p.m. local time', '50% more XP from Raid Battles', 'GO Pass Deluxe: One additional free Raid Pass per day from spinning Gym Photo Discs'].map(t => translateBonus(t).ja),
+      n: ['Holiday Gift Timed Research', 'Earn XP Every Day', 'Winter Marathon: Warming Up', 'Gone Fishing', 'Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027'].map(n => translateName({name: n, type: 'event'})),
+      m: [jaMons('Winter Attire Tangela'), jaMons('Winter Attire Paldean Wooper'), jaMons('Armored Mewtwo'), jaMons('Holiday Delibird'), jaMons('Winter Holiday 2026')],
+      t: translateTask('Catch 5 Pokémon while in a party').ja,
+    }));
+    const en = (xs) => xs.filter(x => /[A-Za-z]{4,}/.test(x.replace(/Pokémon GO Tour|GO|XP/g, '')));
+    check('index: 新しいボーナスの書き方（分類（〇〇）— 本文）なども日本語に', !en(r.b).length && /GOパス デラックス：/.test(r.b[5]), en(r.b).join(' / '));
+    check('index: 新しいイベント名が日本語に', !en(r.n).length, en(r.n).join(' / '));
+    check('common: 「Winter Attire」のコスチューム・アーマードミュウツー', r.m[0] === 'モンジャラ（冬の衣装）' && r.m[2] === 'アーマードミュウツー' && r.m[3] === 'デリバード（ホリデーの衣装）' && r.m[4] === 'Winter Holiday 2026', r.m.join(' / '));
+    check('common: 「パーティを組んで」のタスク', r.t === 'パーティを組んでポケモンを5匹捕まえる', r.t);
+    await close(p, 'translations 12/17');
+  }
+  {
+    const p = await open(b, 'gbl.html');
+    const r = await p.evaluate(() => { const k = Object.keys(DATA.leagues)[0]; DATA.leagues[k].kind = 'special'; DATA.leagues[k].rules = {...DATA.leagues[k].rules, excludeIds: ['shaymin', 'shaymin_sky'], excludeNames: ['shaymin', 'Shaymin (Sky)']}; return rulesHtml(DATA.leagues[k]); });
+    check('gbl: 使えないポケモンに英語の ID（shaymin）が出ない', !/shaymin/.test(r) && /シェイミ/.test(r), r.slice(0, 120));
+    await close(p, 'gbl exclude names');
   }
 
   // ===== research.html =====

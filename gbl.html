@@ -161,7 +161,9 @@ function rulesHtml(lg){
     if (tags.length) items.push(`${tags.map(t => TAG_JA[t]).join("・")}は使えない`);
     items.push(r.megaAllowed ? "メガシンカしたポケモンも使える" : "メガシンカしたポケモンは使えない");
     if (r.excludeIds.length){
-      const names = [...new Set((r.excludeNames || r.excludeIds.map(idToName)).map(n => nameJa(n)))];
+      // 名前の代わりに小文字の ID（「shaymin」など）が入っていることがあるので、そのときは ID から名前を探す
+      const fixName = (n, i) => /^[a-z0-9_]+$/.test(n) ? idToName(r.excludeIds[i] || n) : n;
+      const names = [...new Set((r.excludeNames || r.excludeIds.map(idToName)).map((n, i) => nameJa(fixName(n, i))))];
       items.push(`使えないポケモン（${names.length}種類）：${names.map(esc).join("、")}`);
     }
   }

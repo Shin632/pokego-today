@@ -3,7 +3,7 @@
 const PREFIXES = {
   "Gigantamax":"キョダイマックス","Dynamax":"ダイマックス","Eternamax":"ムゲンダイマックス","Mega":"メガ",
   "Shadow":"シャドウ","Primal":"ゲンシ","Alolan":"アローラ","Galarian":"ガラル","Hisuian":"ヒスイ","Paldean":"パルデア",
-  "Shiny":"色違い",
+  "Shiny":"色違い", "Armored":"アーマード",
 };
 const FORM_WORDS = {
   "Normal":"ノーマル","Attack":"アタック","Defense":"ディフェンス","Speed":"スピード","Incarnate":"けしん","Therian":"れいじゅう",
@@ -27,8 +27,15 @@ function buildMonRe(){
 // コスチューム（「wearing 〜」）の飾りの名前
 const COSTUME_JA = {"flower crown": "花かんむり"};
 /** 英語の文字列中のポケモン名・フォルム・接続語を日本語化 */
+// コスチュームの「◯◯ Attire」（Winter Attire Tangela など）
+const ATTIRE_JA = {winter: "冬の衣装", holiday: "ホリデーの衣装", party: "パーティーの衣装"};
 function jaMons(s){
   if (!s) return s;
+  // 「Winter Attire Tangela」→「Tangela」＋（冬の衣装）。名前を訳したあとで括弧を付ける
+  s = String(s).replace(/\b([A-Z][a-z]+) Attire ((?:(?:Alolan|Galarian|Hisuian|Paldean) )?[A-Z][\w'.é-]*)/g, (m, w, n) => `${n}\u0002${ATTIRE_JA[w.toLowerCase()] || "コスチューム"}\u0003`);
+  // 「Holiday Delibird」のように、季節の衣装の名前がポケモン名の前に付くもの（後ろがポケモン名のときだけ）
+  s = s.replace(/\b(Holiday|Winter|Party) ((?:(?:Alolan|Galarian|Hisuian|Paldean) )?[A-Z][\w'.é-]*)/g, (m, w, n) =>
+    typeof POKE_JA !== "undefined" && POKE_JA[n.replace(/^(Alolan|Galarian|Hisuian|Paldean) /, "")] ? `${n}\u0002${ATTIRE_JA[w.toLowerCase()]}\u0003` : m);
   if (MON_RE === null) MON_RE = buildMonRe() || /$^/;
   let out = s.replace(MON_RE, (m, lead, pre, name, xy) => {
     let ja = POKE_JA[name] || name;
@@ -50,6 +57,7 @@ function jaMons(s){
     return "\u0000（" + t + "）";
   });
   out = out.replace(/\s*\u0000/g, ""); // 「名前 （フォルム）」の空白を詰める
+  out = out.replace(/\u0002([^\u0003]*)\u0003/g, "（$1）");
   // 「Cottonee wearing a flower crown」→「モンメン（花かんむり）」。知らない飾りは「コスチューム」とだけ書く
   out = out.replace(/([぀-ヿ一-鿿）])\s+wearing (?:an? |a pair of )?([A-Za-z' -]+?)(?=$|[,.)]| and )/gi,
     (m, c, w) => `${c}（${COSTUME_JA[w.trim().toLowerCase()] || "コスチューム"}）`);
@@ -170,6 +178,9 @@ const NAME_RULES = [
   [/^Minior Showers: (.+?)(?: (\d{4}))?$/, (a,y)=>`メテノシャワー：${METEORS[a] || a}${y ? " " + y : ""}`],
   [/^Pokémon GO Wild Area (\d{4}): (.+)$/, (y,l)=>`GO Wild Area ${y}：${l === "Global" ? "グローバル" : l}`],
   [/^Pokémon GO Tour: (.+?) - (.+?) (\d{4})$/, (a,c,y)=>`Pokémon GO Tour：${a}（${CITIES[c] || c}） ${y}`],
+  // 12/17 追加
+  [/^Ultra Night at (Pokémon GO Tour: .+)$/, (a)=>`${translateName({name: a, type: "event"})}・ウルトラナイト`],
+  [/^Earn XP Every Day$/i, ()=>"毎日XPを獲得"],
   [/^(.+?) Timed Research$/, (a)=>`期間限定リサーチ：${jaMons(a)}`],
   [/^(.+?) Special Research$/, (a)=>`スペシャルリサーチ：${jaMons(a)}`],
   [/^(.+?) Returns$/, (a)=>`${jaMons(a)} 再登場`],
@@ -190,6 +201,8 @@ const EVENT_WORDS = [
   [/\bDaydream Destinations\b/g, "デイドリーム・デスティネーション"], [/\bWinter Holiday\b/g, "ウィンターホリデー"], [/\bNew Year's\b/g, "ニューイヤー"],
   [/\bClone Special\b/g, "コピーポケモン"], [/\bHoliday Cup\b/g, "ホリデーカップ"], [/\bFighting Cup\b/g, "ファイティングカップ"],
   [/\bJungle Cup\b/g, "ジャングルカップ"], [/\bLove Cup\b/g, "ラブカップ"],
+  [/\bHoliday Gift\b/g, "ホリデーギフト"], [/\bWinter Marathon\b/g, "ウィンターマラソン"], [/\bWarming Up\b/g, "ウォーミングアップ"],
+  [/^Gone Fishing$/g, "ゴーン・フィッシング"],
   [/\bAlola\b/g, "アローラ"], [/\bTwilight\b/g, "トワイライト"], [/\bTrails\b/g, "トレイル"], [/\bWishes\b/g, "ウィッシュ"], [/\bDynamax\b/g, "ダイマックス"],
 ];
 function eventWordsJa(s){ for (const [re, ja] of EVENT_WORDS) s = s.replace(re, ja); return s.replace(/([^\x00-\x7F]): /g, "$1："); }
@@ -258,6 +271,7 @@ const TASK_RULES = [
   [/^Take (\d+|an?) snapshots? of (.+)$/i, (n, w) => `${jaMons(w)}のGOスナップショットを${N(n)}回撮る`],
   [/^Evolve (\d+|an?) Pokémon$/i, (n) => `ポケモンを${N(n)}匹進化させる`],
   [/^Power up Pokémon (\d+) times$/i, (n) => `ポケモンを${n}回強化する`],
+  [/^Catch (\d+|an?) Pokémon while in a party$/i, (n) => `パーティを組んでポケモンを${N(n)}匹捕まえる`],
   [/^Power up (\w+)-type Pokémon (\d+) times$/i, (t, n) => TYPES_JA[t] ? `${TYPES_JA[t]}タイプのポケモンを${n}回強化する` : null],
   [/^Send (\d+|an?) Gifts? and add a sticker to each$/i, (n) => `ステッカーを付けてギフトを${N(n)}個送る`],
   [/^Send (\d+|an?) Gifts? to friends$/i, (n) => `フレンドにギフトを${N(n)}個送る`],
