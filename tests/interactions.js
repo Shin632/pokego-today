@@ -462,6 +462,21 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     await close(p, 'gbl exclude names');
   }
 
+  // ===== 12/17：満月まであと何日（天文計算。2026/12/24 01:28 UTC が満月）=====
+  {
+    const p = await open(b, 'index.html', { time: new Date('2026-12-21T09:00:00+09:00') });
+    const r = await p.evaluate(() => ({
+      fm: nextFullMoon(new Date('2026-12-20T00:00:00Z')).toISOString(),
+      fm2: nextFullMoon(new Date('2027-01-01T00:00:00Z')).toISOString(),
+      pill: document.getElementById('summary').innerText,
+      p8: moonPill(new Date('2026-12-16T12:00:00+09:00'), true), p0: moonPill(new Date('2026-12-24T20:00:00+09:00'), true), other: moonPill(new Date('2026-12-24T00:00:00+09:00'), false),
+    }));
+    check('index: 満月の時刻の計算（2026/12/24 01:28 UTC・2027/1/22 12:17 UTC から2分以内）', Math.abs(new Date(r.fm) - new Date('2026-12-24T01:28:09Z')) < 120000 && Math.abs(new Date(r.fm2) - new Date('2027-01-22T12:17:18Z')) < 120000, r.fm + ' ' + r.fm2);
+    check('index: 1週間以内なら「満月まであと◯日」', /満月まであと3日（12\/24/.test(r.pill), r.pill);
+    check('index: 8日以上先なら出さない・当日は「今日は満月」・ほかの日を見ているときは「この日は満月」', r.p8 === '' && /今日は満月/.test(r.p0) && /この日は満月/.test(r.other), [r.p8, r.p0, r.other].join(' | '));
+    await close(p, 'full moon');
+  }
+
   // ===== research.html =====
   {
     const p = await open(b, 'research.html');
