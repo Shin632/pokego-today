@@ -1,0 +1,366 @@
+{
+ "events": {
+  "chingling-hatch-day-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "2× Candy from hatching Eggs*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "1/2 Egg Hatch Distance*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Increased chance of hatching Shiny Chingling"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Increased chance of receiving 2 km Eggs from spinning PokéStops"
+    },
+    {
+     "section": "Bonuses",
+     "text": "1/4 Egg Hatch Distance*"
+    }
+   ],
+   "fetchedAt": "2026-12-19T17:13:04Z",
+   "moves": [],
+   "notes": [
+    "*These bonuses do not stack with bonuses from other Pokémon GO events or GO Passes.",
+    "The optional paid Timed Research ticket grants the following bonus during the event.",
+    "*This bonus does not stack with bonuses from other Pokémon GO events or GO Passes."
+   ],
+   "spawns": []
+  },
+  "choose-your-path-daydream-destinations-2026-12-15": {
+   "bonuses": [
+    {
+     "section": "Choose a Path",
+     "text": "Explore (Hatch) — 1/2 Egg Hatch Distance"
+    },
+    {
+     "section": "Choose a Path",
+     "text": "Catch (Candy) — Additional Candy for catching Pokémon with Nice Throws or better"
+    },
+    {
+     "section": "Choose a Path",
+     "text": "Battle (Team GO Rocket) — Extra Mysterious Components from Team GO Rocket Grunts"
+    }
+   ],
+   "fetchedAt": "2026-12-19T17:12:56Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "clone-special-raid-day-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Remote Raid limit increased to 20 from Friday, December 18, at 2:00 a.m. to Sunday, December 20, 2026, at 1:59 a.m. PST"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Receive up to six free Raid Passes from spinning Gym Photo Discs from 12:00 a.m. to 11:59 p.m. local time"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "Receive up to 14 Raid Passes from spinning Gym Photo Discs"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "Increased chance to get Rare Candy XL from Raid Battles"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "50% more XP from Raid Battles"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "2× Stardust from Raid Battles"
+    }
+   ],
+   "fetchedAt": "2026-12-19T17:12:55Z",
+   "moves": [
+    {
+     "section": "Psystrike",
+     "text": "Armored Mewtwo caught from five-star raids will know the Charged Attack Psystrike ."
+    }
+   ],
+   "notes": [
+    "Tickets can be gifted to Great Friends or higher. Purchases, including gifts, are non-refundable, subject to applicable law and the Terms of Service. Tickets cannot be purchased with PokéCoins.",
+    "The in-game ticket is available until December 19, 2026 at 11:59 p.m. local time."
+   ],
+   "spawns": []
+  },
+  "duolingo-timed-research-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:12Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "earn-xp-every-day": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:13Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:08Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:12:58Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "go-pass-december-2026": {
+   "bonuses": [
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "1.5× XP from increasing Friendship levels"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Friendship bonus damage in raids"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 40 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 125 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold 10 more Gifts in your Item Bag"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Daily Adventure Incense duration"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Increased XP and Stardust from hatching Eggs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 50 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 150 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold up to 20 more Gifts in your Item Bag"
+    }
+   ],
+   "fetchedAt": "2026-12-19T17:13:14Z",
+   "moves": [],
+   "notes": [
+    "Upgrade to the GO Pass Deluxe to strengthen the following bonus:"
+   ],
+   "spawns": []
+  },
+  "ho-oh-in-5-star-raid-battles-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:00Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "holiday-gift-timed-research": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:06Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "lugia-in-5-star-raid-battles-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:10Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "max-mondays-2026-12-21": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:12:57Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "max-mondays-2026-12-28": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:07Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "mega-glalie-in-mega-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:11Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "mega-skarmory-in-mega-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:01Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "pokemon-x-adidas-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:16Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "pokemonspotlighthour2026-12-24": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:03Z",
+   "moves": [],
+   "notes": [],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2><p>The following Pokémon will appear more frequently in the wild.</p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img ice\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_225_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Delibird</div></li></ul>",
+   "spawns": [
+    {
+     "context": [
+      "The following Pokémon will appear more frequently in the wild."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_225_00.png",
+       "name": "Delibird",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    }
+   ]
+  },
+  "raidhour20261223": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:02Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "season-25-daydream-destinations": {
+   "bonuses": [
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased XP from going up a Friendship level"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "2× Friendship bonus damage in raids"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased limits on opening Gifts, receiving Gifts from PokéStop and Gym Photo Discs, and storing Gifts"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "2× Daily Adventure Incense duration"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased XP and Stardust from hatching Eggs"
+    }
+   ],
+   "fetchedAt": "2026-12-19T17:13:17Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "shadow-dialga-in-shadow-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2026-12-19T17:13:15Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "winter-holiday-2026": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "1/2 Egg Hatch Distance when Eggs are placed in an Incubator during the event"
+    },
+    {
+     "section": "Bonuses",
+     "text": "GO Pass Deluxe: 2× Stardust from opening Gifts"
+    },
+    {
+     "section": "Bonuses",
+     "text": "1.5× XP from Raid Battles"
+    },
+    {
+     "section": "Bonuses",
+     "text": "GO Pass Deluxe: One additional free Raid Pass per day from spinning Gym Photo Discs"
+    }
+   ],
+   "fetchedAt": "2026-12-19T17:13:05Z",
+   "moves": [],
+   "notes": [
+    "Additional GO Pass tasks become available on",
+    "December 25, 2026 at 10 am local time",
+    "."
+   ],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2>",
+   "spawns": [
+    {
+     "context": [
+      "Look for these Pokémon and other event-themed encounters in the wild."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm225.fWINTER_2020.icon.png",
+       "name": "Holiday Delibird",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_582_00.png",
+       "name": "Vanillite",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_615_00.png",
+       "name": "Cryogonal",
+       "shiny": true
+      }
+     ],
+     "section": "Wild Encounters"
+    },
+    {
+     "context": [
+      "You might also encounter Tangela wearing holiday attire and Paldean Wooper wearing holiday attire !"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-22-winter-holiday-2026/winter-attire-tangela-temp.png",
+       "name": "Winter Attire Tangela",
+       "shiny": false
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-22-winter-holiday-2026/winter-attire-paldean-wooper-temp.png",
+       "name": "Winter Attire Paldean Wooper",
+       "shiny": false
+      }
+     ],
+     "section": "Wild Encounters"
+    }
+   ]
+  }
+ },
+ "updatedAt": "2026-12-19T17:13:17Z"
+}
