@@ -282,3 +282,10 @@ node tests/edge_cases.js     # 狭い画面・文字拡大・空や壊れたデ�
 - イベントのページの上（「いま開催中」などの並び）に、1週間以内に満月があれば「🌕 満月まであと◯日（12/24(木) 10:28）」、当日は「🌕 今日は満月（10:28）」。ほかの日を選んだときは、その日が満月なら「この日は満月」。
 - 満月の時刻は外部のデータを使わず、天文計算（Meeus『Astronomical Algorithms』49章の式）で求める。天文計算ライブラリ（ephem）と2026〜2027年の24回の満月で比べ、ずれは最大12秒。時刻・日付は端末の時刻（日本なら日本時間）。
 - テスト3件追加。
+
+# 12/20 翻訳漏れ（ユーザーの依頼）
+
+- ボーナス「Increased chance of hatching Shiny Chingling」→ タマゴから色違いリーシャンがかえりやすい
+- ボーナス「Increased chance of receiving 2 km Eggs from spinning PokéStops」→ ポケストップを回したときに2kmのタマゴをもらいやすい
+- イベント名「[Makeup] Gigantamax Inteleon Max Battle Day」→ マックスバトル・デイ：キョダイマックスインテレオン（振り替え開催）
+- テスト1件追加

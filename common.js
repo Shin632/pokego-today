@@ -207,6 +207,9 @@ const EVENT_WORDS = [
 ];
 function eventWordsJa(s){ for (const [re, ja] of EVENT_WORDS) s = s.replace(re, ja); return s.replace(/([^\x00-\x7F]): /g, "$1："); }
 function translateName(ev){
+  // 「[Makeup] 〇〇」は中止になった回の振り替え開催
+  const makeup = /^\s*\[Make-?up\]\s*/i.test(ev.name);
+  if (makeup) return translateName({...ev, name: ev.name.replace(/^\s*\[Make-?up\]\s*/i, "")}) + "（振り替え開催）";
   let s = ev.name.replace(/^\s*\[(?:Canceled|Cancelled)\]\s*/i, "").trim();
   if (ev.type === "go-battle-league"){
     s = s.replace(/\s*\|\s*[^|]*$/, ""); // 末尾の「| シーズン名」を除去

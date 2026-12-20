@@ -339,6 +339,10 @@ function zonedDate(mon, d, h, mi, ap, off){
   return new Date(Date.UTC(y, M, +d, H + (+off), +mi));   // 現地時刻 = UTC − off 時間
 }
 const BONUS_RULES = [
+  // 12/20 追加
+  [/^Increased chance (?:of|to) hatch(?:ing)? (.+)$/i, (who) => `タマゴから${jaMons(who)}がかえりやすい`],
+  [/^Increased chance (?:of|to) (?:receive|receiving|get|getting) (\d+) ?km Eggs? (?:from|when|for) (.+)$/i,
+    (km, from) => { const a = findIn(ACTIONS, from) || from; return `${a}${/とき$/.test(a) ? "に" : "で"}${km}kmのタマゴをもらいやすい`; }],
   // 12/17 追加
   [/^(?:Additional|Extra|More) Candy for catching Pokémon with Nice Throws or better$/i, () => "ナイス以上のスローで捕まえると、アメが多くもらえる"],
   [/^(?:Additional|Extra|More) Mysterious Components? from Team GO Rocket Grunts?$/i, () => "GOロケット団のしたっぱに勝つと、ふしぎなパーツが多くもらえる"],

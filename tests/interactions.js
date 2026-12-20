@@ -452,6 +452,10 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
     check('index: 新しいボーナスの書き方（分類（〇〇）— 本文）なども日本語に', !en(r.b).length && /GOパス デラックス：/.test(r.b[5]), en(r.b).join(' / '));
     check('index: 新しいイベント名が日本語に', !en(r.n).length, en(r.n).join(' / '));
     check('common: 「Winter Attire」のコスチューム・アーマードミュウツー', r.m[0] === 'モンジャラ（冬の衣装）' && r.m[2] === 'アーマードミュウツー' && r.m[3] === 'デリバード（ホリデーの衣装）' && r.m[4] === 'Winter Holiday 2026', r.m.join(' / '));
+    {
+      const x = await p.evaluate(() => [translateBonus('Increased chance of hatching Shiny Chingling').ja, translateBonus('Increased chance of receiving 2 km Eggs from spinning PokéStops').ja, translateName({name: '[Makeup] Gigantamax Inteleon Max Battle Day', type: 'max-battles'})]);
+      check('index: 12/20 の翻訳漏れ（タマゴからかえりやすい・2kmのタマゴ・振り替え開催）', x[0] === 'タマゴから色違いリーシャンがかえりやすい' && x[1] === 'ポケストップを回したときに2kmのタマゴをもらいやすい' && /（振り替え開催）$/.test(x[2]) && !/Makeup/.test(x[2]), x.join(' / '));
+    }
     check('common: 「パーティを組んで」のタスク', r.t === 'パーティを組んでポケモンを5匹捕まえる', r.t);
     await close(p, 'translations 12/17');
   }
