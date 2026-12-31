@@ -289,3 +289,11 @@ node tests/edge_cases.js     # 狭い画面・文字拡大・空や壊れたデ�
 - ボーナス「Increased chance of receiving 2 km Eggs from spinning PokéStops」→ ポケストップを回したときに2kmのタマゴをもらいやすい
 - イベント名「[Makeup] Gigantamax Inteleon Max Battle Day」→ マックスバトル・デイ：キョダイマックスインテレオン（振り替え開催）
 - テスト1件追加
+
+# 12/31 翻訳漏れと、レイドの日程のボスの有利なポケモン（ユーザーの依頼・テストで発見）
+
+- レガシー技：技の名前の後ろに次の文が続く書き方（「Frenzy Plant. The evolution window ends at…」）で、文ごと技の名前にしていた → 最初の文の終わりで切る（ハードプラント）
+- ボーナス：「…from Field Research and Timed Research」→ フィールドリサーチ・期間限定リサーチで〇〇に出会いやすい／「Boosted Shiny odds for …」→ 〇〇の色違いが出やすい／「½ Egg Hatch Distance for Eggs incubated during the event with the free GO Pass」→ イベント中にふかそうちに入れたタマゴの孵化に必要な距離 1/2（無料のGOパス）、デラックスは 1/4
+- 色違いページ：「Delibird wearing a holiday ribbon」→ デリバード（ホリデーのリボン）
+- レイド：日程から足したボス（12/30〜 のトルネロスなど）の有利なポケモンが上位12匹だけで、メガ・シャドウ・伝説を全部外すと0匹になった（12/13 の A の修正の不具合）→ データを作るとき、日程のボスにもメガ・伝説以外・シャドウ以外の上位を残す
+- テスト1件追加

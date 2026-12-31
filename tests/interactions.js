@@ -456,6 +456,14 @@ const close = async (p, label) => { check(`${label}: JavaScriptエラーなし`,
       const x = await p.evaluate(() => [translateBonus('Increased chance of hatching Shiny Chingling').ja, translateBonus('Increased chance of receiving 2 km Eggs from spinning PokéStops').ja, translateName({name: '[Makeup] Gigantamax Inteleon Max Battle Day', type: 'max-battles'})]);
       check('index: 12/20 の翻訳漏れ（タマゴからかえりやすい・2kmのタマゴ・振り替え開催）', x[0] === 'タマゴから色違いリーシャンがかえりやすい' && x[1] === 'ポケストップを回したときに2kmのタマゴをもらいやすい' && /（振り替え開催）$/.test(x[2]) && !/Makeup/.test(x[2]), x.join(' / '));
     }
+    {
+      const x = await p.evaluate(() => { const ev = {start: new Date(2027, 0, 2, 14), end: new Date(2027, 0, 2, 17)};
+        const L = parseLegacy(ev, ['Evolve Grovyle (Treecko’s Evolution) during the event or up to four hours afterward to get a Sceptile that knows the Charged Attack Frenzy Plant. The evolution window ends at']);
+        return [L[0] && L[0].move, translateBonus('Increased chance to encounter Shiny Abra, Shiny Aipom, and Shiny Popplio from Field Research and Timed Research').ja, translateBonus('Boosted Shiny odds for Machop and Scraggy').ja,
+          translateBonus('½ Egg Hatch Distance for Eggs incubated during the event with the free GO Pass').ja, translateBonus('¼ Egg Hatch Distance for Eggs incubated during the event with GO Pass Deluxe').ja, jaMons('Delibird wearing a holiday ribbon')]; });
+      check('index: 12/31 の翻訳漏れ（レガシー技の名前の切り出し・リサーチの色違い・色違いが出やすい・GOパスの孵化距離・ホリデーのリボン）',
+        x[0] === 'Frenzy Plant' && !x.slice(1).some(t => /[A-Za-z]{4,}/.test(t.replace(/GO/g, ''))) && /（GOパス デラックス）/.test(x[4]) && x[5] === 'デリバード（ホリデーのリボン）', x.join(' / '));
+    }
     check('common: 「パーティを組んで」のタスク', r.t === 'パーティを組んでポケモンを5匹捕まえる', r.t);
     await close(p, 'translations 12/17');
   }

@@ -25,7 +25,7 @@ function buildMonRe(){
   return new RegExp("(^|[^A-Za-z])(?:(" + pre + ") )?(" + names.join("|") + ")(?: ([XY]))?(?=[^A-Za-z]|$)", "g");
 }
 // コスチューム（「wearing 〜」）の飾りの名前
-const COSTUME_JA = {"flower crown": "花かんむり"};
+const COSTUME_JA = {"flower crown": "花かんむり", "holiday ribbon": "ホリデーのリボン"};
 /** 英語の文字列中のポケモン名・フォルム・接続語を日本語化 */
 // コスチュームの「◯◯ Attire」（Winter Attire Tangela など）
 const ATTIRE_JA = {winter: "冬の衣装", holiday: "ホリデーの衣装", party: "パーティーの衣装"};

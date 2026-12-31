@@ -339,6 +339,12 @@ function zonedDate(mon, d, h, mi, ap, off){
   return new Date(Date.UTC(y, M, +d, H + (+off), +mi));   // 現地時刻 = UTC − off 時間
 }
 const BONUS_RULES = [
+  // 12/31 追加
+  [/^Increased chance (?:to|of) (?:encounter|encountering) (.+?) from (Field Research(?: and Timed Research)?|Timed Research(?: and Field Research)?|Research Breakthroughs?|Field Research Task Encounters?)$/i,
+    (who, where) => `${/Breakthrough/i.test(where) ? "リサーチブレイクスルー" : /Field/i.test(where) && /Timed/i.test(where) ? "フィールドリサーチ・期間限定リサーチ" : /Timed/i.test(where) ? "期間限定リサーチ" : "フィールドリサーチ"}で${jaMons(who)}に出会いやすい`],
+  [/^(?:Boosted|Increased) Shiny (?:odds|rates?|chances?) for (.+)$/i, (who) => `${jaMons(who)}の色違いが出やすい`],
+  [/^(½|¼|1\/2|1\/4) Egg Hatch Distance for Eggs (?:incubated|placed in Incubators?) during the event with (the free GO Pass|GO Pass Deluxe)$/i,
+    (f, pass) => `イベント中にふかそうちに入れたタマゴの孵化に必要な距離 ${({"½": "1/2", "¼": "1/4"})[f] || f}（${/Deluxe/i.test(pass) ? "GOパス デラックス" : "無料のGOパス"}）`],
   // 12/20 追加
   [/^Increased chance (?:of|to) hatch(?:ing)? (.+)$/i, (who) => `タマゴから${jaMons(who)}がかえりやすい`],
   [/^Increased chance (?:of|to) (?:receive|receiving|get|getting) (\d+) ?km Eggs? (?:from|when|for) (.+)$/i,
@@ -841,7 +847,9 @@ function parseLegacy(ev, texts){
     }
     if (m){
       const hours = Number(toNum(m[2] || 0)) || 0;
-      out.push({kind: "evolve", from: m[1].replace(/\s*\(.*?\)\s*/g, " ").trim(), to: m[3], slot: m[4].toLowerCase(), move: m[5].trim(), hours: win ? 0 : hours,
+      // 技の名前の後ろに次の文が続くことがある（「Frenzy Plant. The evolution window ends at…」）
+      const mvName = String(m[5] || "").split(/\.\s/)[0].replace(/\.$/, "").trim();
+      out.push({kind: "evolve", from: m[1].replace(/\s*\(.*?\)\s*/g, " ").trim(), to: m[3], slot: m[4].toLowerCase(), move: mvName, hours: win ? 0 : hours,
                 start: win ? win.from : null, until: win ? win.until : ev.end ? new Date(ev.end.getTime() + hours * 3600000) : null, window: !!win});
       continue;
     }

@@ -798,6 +798,19 @@ def parse_raid_event(name):
     return tier, out
 
 
+def trim_counters(c, n=12):
+    """日程のボスの有利なポケモンを短くする。上位 n 匹に加えて、画面で「メガ・シャドウ・伝説を含めない」にしても
+    3匹出せるよう、メガ・伝説以外とメガ・シャドウ・伝説以外の上位も残す（12/31：上位12匹だけだと全部外すと0匹になった）"""
+    leg = lambda x: x.get("legendary") or x.get("mythical") or x.get("ultrabeast")
+    p1 = [x for x in c if not x.get("mega") and not leg(x)][:5]
+    p2 = [x for x in c if not x.get("mega") and not x.get("shadow") and not leg(x)][:5]
+    out, seen = [], set()
+    for x in c[:n] + p1 + p2:
+        if x["id"] not in seen:
+            seen.add(x["id"]); out.append(x)
+    return out
+
+
 def build_raids(pokemon, pve, move_ja, move_en, lists, mega, events=None):
     raw = json.loads(get(RAIDS_URL))
     by_name = {}
@@ -907,7 +920,7 @@ def build_raids(pokemon, pve, move_ja, move_en, lists, mega, events=None):
                 for n in names:
                     b = next((x for x in bosses if x["name"] == n), None) or make_boss({"name": n, "tier": tier or "5-Star Raids"}, quiet=True)
                     if b:
-                        item["bosses"].append(b if b in bosses else {**b, "counters": b["counters"][:12]})
+                        item["bosses"].append(b if b in bosses else {**b, "counters": trim_counters(b["counters"])})
                     else:
                         print(f"::warning::日程のレイドボスが見つかりません: {n}（{e.get('name')}）")
                         item["bosses"].append({"name": n, "unknown": True})
@@ -919,7 +932,7 @@ def build_raids(pokemon, pve, move_ja, move_en, lists, mega, events=None):
     order = {"5": 0, "Mega": 1}
     bosses.sort(key=lambda b: (-b["rating"]["stars"], b["mega"], b["name"]))
     return {"schema": SCHEMA, "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-            "bosses": bosses, "schedule": [dict(x, bosses=[{k: v for k, v in b.items() if k != "counters"} | {"counters": b.get("counters", [])[:12]} if not b.get("unknown") else b for b in x["bosses"]]) for x in schedule]}
+            "bosses": bosses, "schedule": [dict(x, bosses=[{k: v for k, v in b.items() if k != "counters"} | {"counters": trim_counters(b.get("counters", []))} if not b.get("unknown") else b for b in x["bosses"]]) for x in schedule]}
 
 
 def parse_iso_local(s):

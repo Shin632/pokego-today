@@ -219,7 +219,7 @@ function render(){
   if (!list.length){ main.innerHTML = `<div class="empty">今この方法で色違いを狙えるポケモンは見つかりませんでした</div>`; return; }
   const up = list.filter(m => m.up), hit = list.filter(m => !m.up && m.j.cls === "hit"), rest = list.filter(m => !m.up && m.j.cls !== "hit");
   const card = (m) => `<div class="sc${m.up ? " boost" : ""}">${m.image ? `<img src="${esc(m.image)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph></div>'">` : `<div class="ph"></div>`}
-    <div><div class="sn">${m.j.cls === "hit" ? "🎯 " : ""}${esc(nameJa(m.name.replace(/^Shadow (.+)$/, "$1 (Shadow)").replace(/^(Alolan|Galarian|Hisuian|Paldean) (.+)$/, "$2 ($1)")))}✨${m.up ? ` <span class="ro up">色違いが出やすい</span>` : ""}</div>
+    <div><div class="sn">${m.j.cls === "hit" ? "🎯 " : ""}${esc(/ wearing |\bAttire\b/i.test(m.name) ? jaMons(m.name) : nameJa(m.name.replace(/^Shadow (.+)$/, "$1 (Shadow)").replace(/^(Alolan|Galarian|Hisuian|Paldean) (.+)$/, "$2 ($1)")))}✨${m.up ? ` <span class="ro up">色違いが出やすい</span>` : ""}</div>
     <div class="rt">${m.shown.map(r => `<span class="ro ${r.kind}">${esc(r.text)}</span>`).join("")}</div>
     ${m.j.cls === "hit" && m.j.why.length ? `<div class="jw">${esc(m.j.why[0])}</div>` : ""}</div></div>`;
   main.innerHTML = `<div class="sub2" style="margin:6px 2px">${list.length}種類（色違いが出やすいもの ${up.length}種類）</div>` +
