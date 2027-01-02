@@ -1,0 +1,426 @@
+{
+ "events": {
+  "earn-xp-every-day": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:26:58Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "froslass-super-mega-raid-day-2027": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Remote Raid limit increased to 20 from Friday, January 8, at 4:00 p.m. to Saturday, January 9, 2027, at 8:00 p.m. PST"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Receive up to six free Raid Passes from spinning Gym Photo Discs"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Froslass caught from Super Mega Raids will have Mega Level 1 unlocked"
+    },
+    {
+     "section": "Bonuses",
+     "text": "Increased chance of encountering Shiny Froslass from Super Mega Raids"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "Receive up to 14 Raid Passes from spinning Gym Photo Discs"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "Increased chance to get Rare Candy XL from Raid Battles"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "An additional 5,000 XP from Super Mega Raids"
+    },
+    {
+     "section": "Event Ticket",
+     "text": "An additional 5,000 Stardust from Super Mega Raids"
+    }
+   ],
+   "fetchedAt": "2027-01-02T16:27:09Z",
+   "moves": [],
+   "notes": [
+    "These bonuses will be effective on Saturday, January 9, 2027, from 2:00 p.m. to 5:00 p.m. local time.",
+    "Tickets can be gifted to friends at Great Friends or higher. Purchases, including gifts, are non-refundable, subject to applicable law and the Terms of Service. Tickets cannot be purchased with PokéCoins.",
+    "The in-game ticket will be available until Saturday, January 9, 2027, at 5:00 p.m. local time."
+   ],
+   "spawns": []
+  },
+  "gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:12Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:02Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "go-pass-december-2026": {
+   "bonuses": [
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "1.5× XP from increasing Friendship levels"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Friendship bonus damage in raids"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 40 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 125 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold 10 more Gifts in your Item Bag"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Daily Adventure Incense duration"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Increased XP and Stardust from hatching Eggs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 50 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 150 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold up to 20 more Gifts in your Item Bag"
+    }
+   ],
+   "fetchedAt": "2027-01-02T16:27:01Z",
+   "moves": [],
+   "notes": [
+    "Upgrade to the GO Pass Deluxe to strengthen the following bonus:"
+   ],
+   "spawns": []
+  },
+  "go-pass-january-2027": {
+   "bonuses": [
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Increased XP from increasing Friendship levels"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Friendship bonus damage in raids"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 40 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 125 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold 10 more Gifts in your Item Bag"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "2× Daily Adventure Incense duration"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Increased XP and Stardust from hatching Eggs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Open up to 50 Gifts per day"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Receive up to 150 Gifts per day from spinning PokéStop and Gym Photo Discs"
+    },
+    {
+     "section": "Major Milestone Bonuses",
+     "text": "Hold up to 20 more Gifts in your Item Bag"
+    }
+   ],
+   "fetchedAt": "2027-01-02T16:27:15Z",
+   "moves": [],
+   "notes": [
+    "Upgrade to the GO Pass Deluxe to strengthen the following bonus:"
+   ],
+   "spawns": []
+  },
+  "january-communitydayclassic2027": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Increased Spawns"
+    },
+    {
+     "section": "Bonuses",
+     "text": "3x Catch XP"
+    },
+    {
+     "section": "Bonuses",
+     "text": "3-hour Incense*"
+    },
+    {
+     "section": "Bonuses",
+     "text": "1-hour Lures**"
+    }
+   ],
+   "fetchedAt": "2027-01-02T16:26:57Z",
+   "moves": [
+    {
+     "section": "Featured Attack",
+     "text": "Evolve Grovyle (Treecko’s Evolution) during the event or up to four hours afterward to get a Sceptile that knows the Charged Attack Frenzy Plant. The evolution window ends at"
+    },
+    {
+     "section": "Featured Attack",
+     "text": "9:00 p.m. local time"
+    },
+    {
+     "section": "Featured Attack",
+     "text": "."
+    },
+    {
+     "section": "Featured Attack",
+     "text": "Frenzy Plant (Grass-type)"
+    },
+    {
+     "section": "Featured Attack",
+     "text": "Trainer Battles: 100 power"
+    },
+    {
+     "section": "Featured Attack",
+     "text": "Gyms and raids: 100 power"
+    },
+    {
+     "section": "Featured Attack",
+     "text": "Evolve Grovyle (Treecko’s Evolution) during the event or up to four hours afterward to get a Sceptile that knows the Charged Attack Frenzy Plant."
+    }
+   ],
+   "notes": [
+    "* Incense activated during the event lasts for three hours. This excludes Daily Adventure Incense.",
+    "** The one-hour Lure Module bonus runs from 2:00 p.m. to 9:00 p.m. local time."
+   ],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2><p>Treecko will appear more frequently in the wild. If you’re lucky, you might encounter a Shiny Treecko or one with a Special Background!</p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img grass\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_252_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Treecko</div></li></ul>",
+   "spawns": [
+    {
+     "context": [
+      "Treecko will appear more frequently in the wild. If you’re lucky, you might encounter a Shiny Treecko or one with a Special Background!"
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_252_00.png",
+       "name": "Treecko",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    }
+   ]
+  },
+  "max-mondays-2027-01-04": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:00Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "max-mondays-2027-01-11": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:11Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "mega-falinks-in-mega-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:04Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "mega-latios-in-mega-raids-january-2027": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:13Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "new-years-2027": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Increased chance to encounter Shiny Abra, Shiny Aipom, and Shiny Popplio from Field Research and Timed Research"
+    }
+   ],
+   "fetchedAt": "2027-01-02T16:26:59Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "pokemon-x-adidas-2026": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:14Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "pokemonspotlighthour2027-01-07": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:08Z",
+   "moves": [],
+   "notes": [],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img fighting\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_066_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Machop</div></li></ul><section class=\"author-box\"><img alt=\"Leek Duck\" class=\"author-img\" loading=\"lazy\" src=\"/assets/img/leekduck.jpg?v2\"/><div class=\"author-desc\"><h2>Leek Duck</h2><p>Hey, I'm LeekDuck. I create Pokémon GO graphics, resources and report Pokémon GO news. You can find them on X, Facebook, Instagram, Threads, and Bluesky. You can also find me on Twitch and YouTube!</p><ul><li><a href=\"https://x.com/leekduck\" target=\"_blank\"><svg><use href=\"#x-twitter\"></use></svg></a></li><li><a href=\"https://facebook.com/theleekduck\" target=\"_blank\"><svg><use href=\"#facebook\"></use></svg></a></li><li><a href=\"https://instagram.com/leekduck\" target=\"_blank\"><svg><use href=\"#instagram\"></use></svg></a></li><li><a href=\"https://threads.net/@leekduck\" target=\"_blank\"><svg><use href=\"#threads\"></use></svg></a></li><<div class=\"ad-label\" style=\"padding-top: 20px;\">Advertisement</div><div class=\"full-height\" data-cap=\"100\" data-channel=\"leekbeats\" data-expires=\"1779744760\" data-platform=\"twitch\" data-ramp=\"false\" data-start=\"1779571960\" id=\"stream-embed\"></div><script defer=\"\" src=\"https://embed.twitch.tv/embed/v1.js\"></script><script defer=\"\" src=\"/assets/js/stream-player.js?v260405\"></script><br/>",
+   "spawns": [
+    {
+     "context": [],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_066_00.png",
+       "name": "Machop",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    }
+   ]
+  },
+  "raidhour20270106": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:07Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "season-25-daydream-destinations": {
+   "bonuses": [
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased XP from going up a Friendship level"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "2× Friendship bonus damage in raids"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased limits on opening Gifts, receiving Gifts from PokéStop and Gym Photo Discs, and storing Gifts"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "2× Daily Adventure Incense duration"
+    },
+    {
+     "section": "GO Pass Major Milestone Bonuses",
+     "text": "Increased XP and Stardust from hatching Eggs"
+    }
+   ],
+   "fetchedAt": "2027-01-02T16:27:17Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "shadow-dialga-in-shadow-raids-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:03Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "shadow-palkia-in-shadow-raids-january-2027": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:16Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026": {
+   "bonuses": [],
+   "fetchedAt": "2027-01-02T16:27:05Z",
+   "moves": [],
+   "notes": [],
+   "spawns": []
+  },
+  "winter-marathon-warming-up-2027": {
+   "bonuses": [
+    {
+     "section": "Bonuses",
+     "text": "Boosted Shiny odds for Machop and Scraggy"
+    },
+    {
+     "section": "Bonuses",
+     "text": "2× XP for spinning PokéStops with the free GO Pass"
+    },
+    {
+     "section": "Bonuses",
+     "text": "3× XP for spinning PokéStops with GO Pass Deluxe"
+    },
+    {
+     "section": "Bonuses",
+     "text": "½ Egg Hatch Distance for Eggs incubated during the event with the free GO Pass"
+    },
+    {
+     "section": "Bonuses",
+     "text": "¼ Egg Hatch Distance for Eggs incubated during the event with GO Pass Deluxe"
+    }
+   ],
+   "fetchedAt": "2027-01-02T16:27:10Z",
+   "moves": [],
+   "notes": [
+    "Reach the following ranks on the",
+    "Winter Marathon GO Pass",
+    "to unlock the corresponding bonuses."
+   ],
+   "spawnSample": "<h2 class=\"event-section-header spawns\" id=\"spawns\">\nSpawns <img src=\"https://cdn.leekduck.com/assets/img/events/icons/wild.png\"/></h2><p>Look for these Pokémon and other event-themed encounters in the wild.</p><ul class=\"pkmn-list-flex\"><li class=\"pkmn-list-item\" style=\"z-index: 256;\"><div class=\"pkmn-list-img fighting\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_056_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Mankey</div></li><li class=\"pkmn-list-item\" style=\"z-index: 255;\"><div class=\"pkmn-list-img fighting\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_066_00.png\"/></div><img alt=\"shiny\" class=\"shiny-icon\" src=\"https://cdn.leekduck.com/assets/img/icons/shiny-icon.png\"/><div class=\"pkmn-name\">Machop</div></li><li class=\"pkmn-list-item\" style=\"z-index: 254;\"><div class=\"pkmn-list-img fighting\"><img src=\"https://cdn.leekduck.com/assets/img/pokemon_",
+   "spawns": [
+    {
+     "context": [
+      "Look for these Pokémon and other event-themed encounters in the wild."
+     ],
+     "pokemon": [
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_056_00.png",
+       "name": "Mankey",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_066_00.png",
+       "name": "Machop",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_296_00.png",
+       "name": "Makuhita",
+       "shiny": true
+      },
+      {
+       "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_559_00.png",
+       "name": "Scraggy",
+       "shiny": true
+      }
+     ],
+     "section": "Spawns"
+    }
+   ]
+  }
+ },
+ "updatedAt": "2027-01-02T16:27:17Z"
+}
